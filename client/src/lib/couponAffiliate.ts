@@ -1,32 +1,21 @@
 import type { Coupon } from "./catalog";
-import { outboundPath } from "./outbound";
-
-// Keep the saved affiliate URL intact, including its tracking parameters.
-export function couponAffiliateUrl(coupon: Pick<Coupon, "websiteUrl">): string | null {
-  if (!coupon.websiteUrl) return null;
-  try {
-    const url = new URL(coupon.websiteUrl);
-    return url.protocol === "https:" && url.hostname === "s.noon.com" ? coupon.websiteUrl : null;
-  } catch {
-    return null;
-  }
-}
+import { outboundPath, safeOutboundUrl } from "./outbound";
 
 type OutboundCoupon = Pick<Coupon, "websiteUrl" | "isDemo" | "store" | "id">;
 
 /**
- * Where a real (non-demo) coupon's copy button also takes the shopper, if anywhere:
- * Coponya's /go/<store> path, which counts the click and forwards to the saved
- * tracked link above unchanged.
+ * Where revealing a real (non-demo) coupon takes the shopper, if anywhere:
+ * Coponya's /go/<store> path, which counts the click and forwards to the store's
+ * saved affiliate link unchanged. Demo coupons and stores without a safe link open nothing.
  */
 export function couponCopyOpensUrl(coupon: OutboundCoupon): string | null {
-  return coupon.isDemo === false && couponAffiliateUrl(coupon) ? outboundPath(coupon.store, coupon.id) : null;
+  return coupon.isDemo === false && safeOutboundUrl(coupon.websiteUrl) ? outboundPath(coupon.store, coupon.id) : null;
 }
 
 type CopyDeps = { writeText?: (text: string) => Promise<void>; open?: (url: string) => void };
 
 /**
- * Copies the code and, for real Noon coupons, opens the tracked Noon link.
+ * Copies the code (when there is one) and opens the store's tracked link for real coupons.
  * The clipboard write starts first (while this page still has focus) and the tab opens
  * synchronously inside the click so popup blockers allow it.
  */
@@ -38,7 +27,11 @@ export async function copyCouponCode(
   }: CopyDeps = {},
 ): Promise<{ copied: boolean; opened: boolean }> {
   let pending: Promise<void>;
-  try { pending = Promise.resolve(writeText(coupon.code)); } catch (error) { pending = Promise.reject(error); }
+  if (!coupon.code) pending = Promise.reject(new Error("no code"));
+  else {
+    try { pending = Promise.resolve(writeText(coupon.code)); } catch (error) { pending = Promise.reject(error); }
+  }
+  pending.catch(() => {});
   const url = couponCopyOpensUrl(coupon);
   if (url) open(url);
   try { await pending; return { copied: true, opened: !!url }; }

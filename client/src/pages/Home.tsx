@@ -5,7 +5,8 @@ import OperatorFooter from "@/components/OperatorFooter";
 import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
-import CouponDialog from "@/components/CouponDialog";
+import CouponDialog, { type CouponReveal } from "@/components/CouponDialog";
+import { copyCouponCode } from "@/lib/couponAffiliate";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { StoreLogo } from "@/components/StoreLogo";
 import { RiyalAmount } from "@/components/RiyalAmount";
@@ -228,10 +229,21 @@ export default function Home() {
     }
   }, [location]);
   const couponTrigger = useRef<HTMLElement | null>(null);
+  const [revealResult, setRevealResult] = useState<CouponReveal | null>(null);
+  const revealing = useRef<(typeof coupons)[number] | null>(null);
+  // The code stays hidden until this click. For real coupons the same click copies the code
+  // and opens the store's affiliate link (through /go) in a new tab, while the code stays
+  // shown here so the shopper can come back and copy it again.
   const openCoupon = (coupon: (typeof coupons)[number]) => {
-
     couponTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    revealing.current = coupon;
+    setRevealResult(null);
     setModalCoupon(coupon);
+    if (coupon.isDemo === false) {
+      void copyCouponCode(coupon).then(result => {
+        if (revealing.current === coupon) setRevealResult(result);
+      });
+    }
   };
   const goSearch = () => {
     navigate("/search");
@@ -722,7 +734,7 @@ export default function Home() {
         </Link>
       </div>
 
-      <CouponDialog coupon={modalCoupon} onClose={() => setModalCoupon(null)} returnFocusTo={couponTrigger.current}/>
+      <CouponDialog coupon={modalCoupon} revealed={revealResult} onClose={() => { revealing.current = null; setModalCoupon(null); }} returnFocusTo={couponTrigger.current}/>
     </div>
   );
 }
