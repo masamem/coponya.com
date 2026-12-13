@@ -85,3 +85,10 @@ export function saveConsent(analytics: boolean, marketing: boolean) {
   } else trackPage(location.pathname, true);
   return true;
 }
+/** "Did this code work?" answers go to Google Analytics as an event, only with analytics consent. */
+export function trackCouponFeedback(couponId: string | undefined, store: string, worked: boolean) {
+  const c = readConsent();
+  if (!ga || !c?.analytics) return;
+  applyTrackingConsent();
+  window.gtag?.("event", "coupon_feedback", { send_to: ga, coupon_id: couponId || "", store, worked });
+}
