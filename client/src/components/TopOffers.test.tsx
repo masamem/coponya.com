@@ -11,7 +11,7 @@ describe("top offers", () => {
   it("renders live coupons with their store identity and code action without demo prices", () => {
     catalog.coupons = [{ store: "متجر حقيقي", code: "SAVE", discount: "10%", title: "خصم الطلب", description: "الشروط الفعلية", initial: "م", tone: "olive", uses: "", state: "published", verified: "", category: "أزياء" }];
     const html = render();
-    expect(html).toContain("متجر حقيقي"); expect(html).toContain("إظهار الكود"); expect(html).toContain("10%");
+    expect(html).toContain("متجر حقيقي"); expect(html).toContain("عرض الكوبون"); expect(html).toContain("10%");
     expect(html).not.toContain("عرض تجريبي"); expect(html).not.toContain("<del");
   });
   it("shows the load error instead of claiming no offers exist", () => {

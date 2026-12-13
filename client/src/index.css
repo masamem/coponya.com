@@ -870,3 +870,12 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .store-article p a,.store-article li a,.store-article td a { color:#E07B1F; font-weight:600; text-decoration:underline; text-decoration-color:rgba(224,123,31,.4); text-underline-offset:4px; }
 .store-article .store-table td { color:#1F2A27; }
 @media (max-width:700px) { .store-article { padding:22px 18px; } .store-article h2 { font-size:19px; } }
+
+/* Hidden coupon code: a "عرض الكوبون" cover with a diagonal cut showing only the first character. */
+.code-peek { position:relative; display:block; width:100%; min-height:48px; padding:0; border:1px dashed #9fb8ae; border-radius:10px; overflow:hidden; cursor:pointer; font:inherit; color:var(--ink); background:repeating-linear-gradient(-45deg,#f6f9f7 0 6px,#e4ece8 6px 8px); }
+.code-peek__code { position:absolute; inset-block:0; left:0; width:40px; display:grid; place-items:center; font-size:18px; font-weight:800; letter-spacing:.04em; }
+.code-peek__cover { position:absolute; inset-block:0; right:0; left:28px; display:flex; align-items:center; justify-content:center; padding-left:16px; color:#fff; background:var(--olive); font-size:14px; font-weight:700; clip-path:polygon(24px 0,100% 0,100% 100%,0 100%); transition:left .18s ease; }
+.code-peek:hover .code-peek__cover { left:38px; }
+.code-peek:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
+.code-peek.top-offer__cta { border-radius:10px; }
+@media (prefers-reduced-motion:reduce) { .code-peek__cover { transition:none; } }
