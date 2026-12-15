@@ -1,3 +1,4 @@
+import { isValidDiscount } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
 import { storeSeoDefaults, storeMetadata } from "@/lib/storeSeo";
 /* سوق الضوء: readable RTL administration with explicit publish controls. */
@@ -15,7 +16,7 @@ const submissionStatus = { new: "جديد", reviewing: "قيد المراجعة"
 type ContactMessage = { id: string; created_at: string; status: "new"|"read"|"replied"|"closed"; name: string; email: string; phone: string|null; subject: string; message: string };
 const messageStatus = { new: "جديدة", read: "مقروءة", replied: "تم الرد", closed: "مغلقة" } as const;
 const affiliateLabel = { yes: "نعم", no: "لا", unsure: "لا يعرف" } as const;
-const blankCoupon = { id: "", store_id: "", title: "", description: "", discount: "10%", code: "", category: categories[0][0], terms: "", expires_at: "", published: false, verified_at: null as string | null };
+const blankCoupon = { id: "", store_id: "", title: "", description: "", discount: "10%", code: "" as string | null, category: categories[0][0], terms: "", expires_at: "", published: false, verified_at: null as string | null };
 export default function Admin() {
   const { reload } = useCatalog();
   const [token, setToken] = useState("");
@@ -109,13 +110,13 @@ export default function Admin() {
         </form>
         <div className="admin-list">{!stores.length&&<p>لا توجد متاجر بعد. أضف أول متجر.</p>}{stores.map(s=><article className="content-panel" key={s.id}><h2>{s.name}</h2><p>{s.active?"ظاهر للزوار":"مخفي"}{clicks&&<> · {clicks[s.id]??0} ضغطة للمتجر آخر 30 يوم</>}</p><button disabled={busy} className="button button--outline" onClick={()=>setStore({...blankStore,...s,summary:s.summary||"",about:s.about||"",products:s.products||"",shipping:s.shipping||"",payment:s.payment||"",returns_policy:s.returns_policy||"",faq:s.faq||"",logo_url:s.logo_url||"",seo_title:s.seo_title||"",meta_description:s.meta_description||"",primary_keyword:s.primary_keyword||"",supporting_keywords:s.supporting_keywords||"",long_tail_keywords:s.long_tail_keywords||"",article_ideas:s.article_ideas||""})}>تعديل</button></article>)}</div>
       </> : <>
-        <form className="content-panel support-form" onSubmit={e=>{e.preventDefault();void run(async()=>{const {id,...values}=coupon;if(!stores.some(s=>s.id===values.store_id)) throw new Error("اختر متجراً أولاً."); if(!/^(100|\d{1,2})(\.\d{1,2})?%$/.test(values.discount)||parseFloat(values.discount)>100) throw new Error("أدخل نسبة صحيحة بين 0% و100%."); const body={...values,expires_at:values.expires_at||null}; await backendRequest(`/rest/v1/coupons${id?`?id=eq.${id}`:""}`,{method:id?"PATCH":"POST",token,body});setCoupon(blankCoupon);await load(token);setNotice("تم حفظ الكوبون.");});}}>
+        <form className="content-panel support-form" onSubmit={e=>{e.preventDefault();void run(async()=>{const {id,...values}=coupon;if(!stores.some(s=>s.id===values.store_id)) throw new Error("اختر متجراً أولاً."); const discount=values.discount.trim(); if(!isValidDiscount(discount)) throw new Error("أدخل الخصم كنسبة مثل 20% أو مبلغاً مثل 10 ريال، أو اتركه فارغاً لعرض بدون رقم."); const body={...values,discount,code:values.code?.trim()||null,expires_at:values.expires_at||null}; await backendRequest(`/rest/v1/coupons${id?`?id=eq.${id}`:""}`,{method:id?"PATCH":"POST",token,body});setCoupon(blankCoupon);await load(token);setNotice("تم حفظ الكوبون.");});}}>
           <h2>{coupon.id?"تعديل الكوبون":"كوبون جديد"}</h2>
           <label>المتجر<select required value={coupon.store_id} onChange={e=>setCoupon({...coupon,store_id:e.target.value})}><option value="">اختر المتجر</option>{stores.map(s=><option key={s.id} value={s.id}>{s.name}{s.active?"":" (مخفي)"}</option>)}</select></label>
           <label>العنوان<input required maxLength={160} value={coupon.title} onChange={e=>setCoupon({...coupon,title:e.target.value})}/></label>
           <label>وصف العرض<textarea rows={3} maxLength={2000} value={coupon.description} onChange={e=>setCoupon({...coupon,description:e.target.value})}/></label>
-          <label>كود الخصم<input required maxLength={80} pattern="\S+" dir="ltr" value={coupon.code} onChange={e=>setCoupon({...coupon,code:e.target.value})}/></label>
-          <label>نسبة الخصم — مثال 20%<input required dir="ltr" value={coupon.discount} onChange={e=>setCoupon({...coupon,discount:e.target.value})}/></label>
+          <label>كود الخصم — اتركه فارغاً لعرض بدون كود<input maxLength={80} pattern="\S+" dir="ltr" value={coupon.code||""} onChange={e=>setCoupon({...coupon,code:e.target.value})}/></label>
+          <label>الخصم — مثال 20% أو 10 ريال (اختياري)<input dir="auto" value={coupon.discount} onChange={e=>setCoupon({...coupon,discount:e.target.value})}/></label>
           <label>التصنيف<select value={coupon.category} onChange={e=>setCoupon({...coupon,category:e.target.value})}>{categories.map(c=><option key={c[0]}>{c[0]}</option>)}</select></label>
           <label>الشروط والاستثناءات<textarea required rows={4} maxLength={3000} value={coupon.terms} onChange={e=>setCoupon({...coupon,terms:e.target.value})}/></label>
           <label>تاريخ الانتهاء — اختياري<input type="date" value={coupon.expires_at} onChange={e=>setCoupon({...coupon,expires_at:e.target.value})}/></label>
@@ -124,7 +125,7 @@ export default function Admin() {
           <p>الكوبون المنتهي أو التابع لمتجر مخفي لا يظهر للزوار.</p>
           <button disabled={busy||!stores.length} className="button button--primary">حفظ الكوبون</button><button type="button" className="text-link" onClick={()=>setCoupon(blankCoupon)}>إلغاء التعديل</button>
         </form>
-        <div className="admin-list">{!coupons.length&&<p>لا توجد كوبونات بعد.</p>}{coupons.map(c=><article className="content-panel" key={c.id}><h2>{c.title}</h2><p>{stores.find(s=>s.id===c.store_id)?.name} · {c.published?"محدد للنشر":"مسودة"}</p><p dir="ltr">{c.code} · {c.discount}</p><button className="button button--outline" onClick={()=>setCoupon({...c,expires_at:c.expires_at||""})}>تعديل</button></article>)}</div>
+        <div className="admin-list">{!coupons.length&&<p>لا توجد كوبونات بعد.</p>}{coupons.map(c=><article className="content-panel" key={c.id}><h2>{c.title}</h2><p>{stores.find(s=>s.id===c.store_id)?.name} · {c.published?"محدد للنشر":"مسودة"}</p><p dir="auto">{c.code||"بدون كود"} · {c.discount||"بدون رقم"}</p><button className="button button--outline" onClick={()=>setCoupon({...c,expires_at:c.expires_at||""})}>تعديل</button></article>)}</div>
       </>}
       </div>
     </>}
