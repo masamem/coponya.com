@@ -1,7 +1,7 @@
 import { couponKey } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
-import { CategoryIcon } from "@/components/CategoryIcon";
 import PopularStores from "@/components/PopularStores";
+import CategoryStrip from "@/components/CategoryStrip";
 import OperatorFooter from "@/components/OperatorFooter";
 import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
@@ -488,6 +488,8 @@ export default function Home() {
               <PromoBanners />
             </section>
 
+            <CategoryStrip names={categories.map(([name]) => name)} />
+
             <PopularStores stores={stores} />
 
             <section className="section stores-section">
@@ -569,33 +571,6 @@ export default function Home() {
               </div>
             </section>
 
-            <section className="section categories-section">
-              <div className="container">
-                <SectionHeading
-                  eyebrow="تسوّق على طريقتك"
-                  title="تصفح حسب التصنيف"
-                  link="جميع التصنيفات"
-                  href="/categories"
-                />
-                <div className="category-grid">
-                  {categories.filter(([name]) => !isLive || coupons.some((c) => c.category === name)).map(([name]) => (
-                    <Link
-                      href={`/categories/${encodeURIComponent(name)}`}
-                      className="category-card"
-                      key={name}
-                    >
-                      <CategoryIcon name={name} />
-                      <strong>{name}</strong>
-                      <small>
-                        {coupons.filter((c) => c.category === name).length}{" "}
-                        كوبون
-                      </small>
-
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </section>
 
             <section className="section deals-section">
               <div className="container">
