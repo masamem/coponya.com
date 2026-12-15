@@ -923,10 +923,10 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .coupon-ticket__info h3 { margin:0 0 4px; font-size:18px; line-height:1.5; }
 .coupon-ticket__details summary { min-height:30px; font-size:12px; color:var(--ink); }
 .coupon-ticket__actions { gap:8px; }
-.coupon-ticket__reveal { min-height:48px; border-radius:999px; background:var(--ink); border-color:var(--ink); font-weight:700; }
-.coupon-ticket__reveal:hover { background:#0f2622; }
+.coupon-ticket__reveal { min-height:48px; border-radius:999px; background:var(--olive); border-color:var(--olive); font-weight:700; }
+.coupon-ticket__reveal:hover { background:var(--olive-dark); }
 .coupon-ticket__actions .code-peek { border-radius:999px; min-height:48px; }
-.coupon-ticket__actions .code-peek__cover { background:var(--ink); }
+.coupon-ticket__actions .code-peek:hover .code-peek__cover { background:var(--olive-dark); }
 .coupon-ticket__expiry { justify-content:flex-end; font-size:12px; }
 @media(max-width:900px) { .coupon-ticket__body { grid-template-columns:84px minmax(0,1fr) 170px; gap:16px; padding:18px 18px; } }
 @media(max-width:600px) {
