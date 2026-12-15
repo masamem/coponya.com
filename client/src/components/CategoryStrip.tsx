@@ -12,24 +12,38 @@ export default function CategoryStrip({ names }: { names: string[] }) {
   const [page, setPage] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  // Items per page and the distance between pages, read from the laid-out rail.
+  const layout = useCallback(() => {
+    const el = rail.current;
+    const first = el?.children[0] as HTMLElement | undefined;
+    const second = el?.children[1] as HTMLElement | undefined;
+    if (!el || !first) return null;
+    const step = second ? Math.abs(first.getBoundingClientRect().right - second.getBoundingClientRect().right) : first.offsetWidth;
+    const style = getComputedStyle(el);
+    const inner = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const perPage = Math.max(1, Math.floor((inner + 1 + (step - first.offsetWidth)) / step));
+    return { step, perPage, count: el.children.length };
+  }, []);
+
   // The rail is RTL, so scrollLeft runs from 0 to a negative value.
   const measure = useCallback(() => {
     const el = rail.current;
-    if (!el) return;
-    const total = Math.max(1, Math.ceil(el.scrollWidth / el.clientWidth - 0.05));
+    const info = layout();
+    if (!el || !info) return;
+    const total = Math.ceil(info.count / info.perPage);
     setPages(total);
     const max = el.scrollWidth - el.clientWidth;
-    const at = max > 0 ? Math.abs(el.scrollLeft) / max : 0;
-    setPage(Math.round(at * (total - 1)));
-  }, []);
+    const at = Math.abs(el.scrollLeft);
+    setPage(at >= max - 2 ? total - 1 : Math.min(total - 1, Math.round(at / (info.step * info.perPage))));
+  }, [layout]);
 
   const goTo = useCallback((target: number) => {
     const el = rail.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
+    const info = layout();
+    if (!el || !info) return;
     const next = ((target % pages) + pages) % pages;
-    el.scrollTo({ left: -(pages > 1 ? (max * next) / (pages - 1) : 0), behavior: "smooth" });
-  }, [pages]);
+    el.scrollTo({ left: -next * info.step * info.perPage, behavior: "smooth" });
+  }, [pages, layout]);
 
   useEffect(() => {
     measure();

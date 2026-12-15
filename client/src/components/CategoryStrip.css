@@ -16,8 +16,8 @@
   .category-strip { padding-top:22px; }
   .category-strip__head h2 { font-size:18px; }
   .category-strip__rail { margin-inline:-16px; padding-inline:16px; }
-  .category-strip__rail { gap:4px; }
-  .category-strip__item { flex-basis:80px; }
+  .category-strip__rail { gap:6px; scroll-padding-inline:16px; }
+  .category-strip__item { flex-basis:calc((100% - 18px) / 4); min-width:0; }
   .category-strip__item .category-icon.category-icon--3d { width:60px; }
   .category-strip__item span { font-size:12px; }
   .category-strip__arrow { display:none; }
