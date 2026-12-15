@@ -22,3 +22,9 @@
   .category-strip__item span { font-size:12px; }
   .category-strip__arrow { display:none; }
 }
+.category-strip__dots { display:flex; justify-content:center; gap:6px; margin-top:6px; }
+.category-strip__dots button { width:8px; height:8px; padding:0; border:0; border-radius:999px; background:#d5dfdb; cursor:pointer; transition:width .25s ease, background .25s ease; }
+.category-strip__dots button.is-active { width:22px; background:var(--olive); }
+.category-strip__dots button:focus-visible { outline:2px solid var(--olive); outline-offset:2px; }
+@media (max-width:700px) { .category-strip__dots button { width:7px; height:7px; } .category-strip__dots button.is-active { width:18px; } }
+@media (prefers-reduced-motion:reduce) { .category-strip__dots button { transition:none; } }
