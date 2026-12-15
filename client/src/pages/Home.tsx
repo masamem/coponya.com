@@ -246,6 +246,19 @@ export default function Home() {
       });
     }
   };
+  // A shared link (/stores/<store>?coupon=<id>) opens that coupon's window once the catalog is loaded.
+  const sharedCouponOpened = useRef(false);
+  useEffect(() => {
+    if (sharedCouponOpened.current || typeof window === "undefined") return;
+    const id = new URLSearchParams(window.location.search).get("coupon");
+    if (!id) return;
+    const shared = coupons.find((c) => c.id === id);
+    if (!shared) return;
+    sharedCouponOpened.current = true;
+    revealing.current = shared;
+    setRevealResult(null);
+    setModalCoupon(shared);
+  }, [coupons]);
   const goSearch = () => {
     navigate("/search");
     window.setTimeout(() => document.getElementById("discovery-search")?.focus(), 100);
