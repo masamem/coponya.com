@@ -913,7 +913,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 /* Offer rows modelled on the coupons.com store list: compact white rows on a soft
    background, big discount, verification time, pill button with the expiry under it. */
 .coupon-grid { gap:14px; }
-.coupon-card.coupon-ticket { border:0; border-radius:16px; background:#fff; box-shadow:0 1px 2px #17383210; }
+.coupon-card.coupon-ticket { border:1px solid #e3ebe7; border-radius:16px; background:#fff; box-shadow:0 1px 2px #17383210; }
 .coupon-card.coupon-ticket:hover { box-shadow:0 6px 18px #17383214; }
 .coupon-card.coupon-ticket--featured { background:#dcebe5; border:4px solid #dcebe5!important; }
 .coupon-ticket__body { grid-template-columns:110px minmax(0,1fr) 200px; gap:22px; padding:20px 28px; border-radius:14px; }

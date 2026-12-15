@@ -354,8 +354,8 @@ export default function CatalogPage({
             </select>
           </div>
           <p className="results-count results-summary" aria-live="polite">
-            <span><BadgeCheck size={16} aria-hidden="true" /> {filtered.length} {filtered.length === 1 ? "عرض متاح" : "عروض متاحة"}</span>
-            {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {addedThisWeek === 1 ? "عرض أضيف" : `${addedThisWeek} عروض أضيفت`} هذا الأسبوع</span>}
+            <span><BadgeCheck size={16} aria-hidden="true" /> {filtered.length === 1 ? "عرض واحد متاح" : `${filtered.length} عروض متاحة`}</span>
+            {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {addedThisWeek === 1 ? "عرض جديد هذا الأسبوع" : `${addedThisWeek} عروض جديدة هذا الأسبوع`}</span>}
           </p>
           <div className="coupon-grid">
             {filtered.map((c) => (
