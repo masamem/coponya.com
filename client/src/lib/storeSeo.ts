@@ -39,9 +39,15 @@ export function storeMetadata(store: Store) {
   };
 }
 
+/** The store's FAQ, or the default questions when none were written for it. */
+export function storeFaq(store: Store) {
+  const own = parseFaq(store.faq);
+  return own.length ? own : parseFaq(storeSeoDefaults(store.name).faq);
+}
+
 export function storeStructuredData(store: Store, origin: string) {
   const url = `${origin}${storePath(store.name)}`;
-  const faq = parseFaq(store.faq);
+  const faq = storeFaq(store);
   return {
     "@context": "https://schema.org",
     "@graph": [

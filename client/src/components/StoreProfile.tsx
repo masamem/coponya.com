@@ -1,19 +1,26 @@
 import { storePath } from "@/lib/storeSlug";
 import { outboundPath } from "@/lib/outbound";
-import { parseFaq } from "@/lib/storeSeo";
+import { storeFaq } from "@/lib/storeSeo";
+import { timeAgo } from "@/lib/couponTime";
 import { StoreLogo } from "./StoreLogo";
 import { Link } from "wouter";
-import { ArrowUpLeft, Tag, BookOpen } from "lucide-react";
+import { ArrowUpLeft, Tag, BookOpen, BadgeCheck, Plus } from "lucide-react";
 import type { Store } from "@/lib/catalog";
 import { RichText } from "@/lib/richText";
 
 /** "noon - نون" → "نون": the Arabic part of a bilingual store name, or the name itself. */
 function storeArabicName(name: string) { const ar = name.split(" - ").map(p => p.trim()).find(p => /[\u0600-\u06FF]/.test(p)); return ar || name; }
 
-export function StoreOverview({store,couponCount}: {store: Store; couponCount: number}) {
+const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+/** "ديسمبر 2026" for the current month in Saudi time. */
+export function currentMonthLabel(now = Date.now()) { const d = new Date(now + 3 * 3_600_000); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
+
+export function StoreOverview({store,couponCount,lastVerified}: {store: Store; couponCount: number; lastVerified?: string | null}) {
+  const checked = timeAgo(lastVerified);
   return <header className="store-overview">
     <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"/>
-    <div className="store-overview-copy"><span className="eyebrow">دليل متاجر كوبونيا</span><h1>كوبونات {store.name}</h1>
+    <div className="store-overview-copy"><span className="eyebrow">دليل متاجر كوبونيا</span><h1>أكواد خصم {store.name} لشهر {currentMonthLabel()}</h1>
+      <p className="store-overview-reviewed"><BadgeCheck size={16} aria-hidden="true"/> يراجعها فريق كوبونيا{checked ? ` · آخر تحقق ${checked}` : ""}</p>
       <p>{store.summary||`تصفح كوبونات ${store.name} واقرأ شروط العرض قبل استخدامه.`}</p>
       <div className="store-overview-actions"><a href="#store-coupons" className="button button--primary"><Tag size={18}/>الكوبونات المتاحة ({couponCount})</a>{store.websiteUrl&&<a className="button button--outline" href={outboundPath(store.name)} target="_blank" rel="noopener noreferrer sponsored">زيارة المتجر<ArrowUpLeft size={18}/></a>}{store.about&&<a href="#store-about" className="text-link"><BookOpen size={17}/>عن المتجر</a>}</div>
     </div>
@@ -21,14 +28,14 @@ export function StoreOverview({store,couponCount}: {store: Store; couponCount: n
 }
 export function StoreArticle({store,related}: {store: Store; related: Store[]}) {
   const sections = [{id:"store-about",title:`تفاصيل حول ${storeArabicName(store.name)} السعودية`,text:store.about},{id:"store-products",title:"المنتجات والأقسام",text:store.products},{id:"store-shipping",title:"الشحن والتوصيل",text:store.shipping},{id:"store-payment",title:"طرق الدفع",text:store.payment},{id:"store-returns",title:"الاستبدال والاسترجاع",text:store.returnsPolicy}].filter(s=>s.text?.trim());
-  const faq = parseFaq(store.faq);
+  const faq = storeFaq(store);
   return <div className="store-guide-layout">
-    <aside className="store-guide-nav" aria-label="دليل صفحة المتجر"><span className="eyebrow">تعرّف على المتجر</span><h2>دليلك للتسوق</h2><a href="#store-coupons">الكوبونات المتاحة</a>{sections.map(s=><a key={s.id} href={`#${s.id}`}>{s.title}</a>)}<a href="#store-how">طريقة استخدام الكوبون</a>{faq.length>0&&<a href="#store-faq">الأسئلة الشائعة</a>}</aside>
+    <aside className="store-guide-nav" aria-label="دليل صفحة المتجر"><span className="eyebrow">تعرّف على المتجر</span><h2>دليلك للتسوق</h2><a href="#store-coupons">الكوبونات المتاحة</a>{sections.map(s=><a key={s.id} href={`#${s.id}`}>{s.title}</a>)}<a href="#store-how">طريقة استخدام الكوبون</a>{faq.length>0&&<a href="#store-faq">الأسئلة الشائعة</a>}{related.length>0&&<a href="#store-similar">متاجر مشابهة</a>}</aside>
     <article className="store-article" aria-label={`دليل ${store.name}`}>
       {sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><RichText text={s.text!}/></section>)}
       <section id="store-how"><h2>كيف تستخدم كوبون {store.name}؟</h2><ol><li>اختر كوبوناً متاحاً واقرأ شروطه وتاريخ انتهائه.</li><li>انسخ الكود وانتقل إلى موقع المتجر.</li><li>أضف المنتجات المشمولة بالعرض إلى السلة.</li><li>أدخل الكود في خانة الخصم عند الدفع، وتأكد من تغير الإجمالي قبل إتمام الطلب.</li></ol><p className="store-guide-note">قبول الكود يعتمد على شروط المتجر والمنتجات والطلب. راجع سياسة المتجر الحالية قبل الشراء.</p></section>
-      {faq.length>0&&<section id="store-faq"><h2>الأسئلة الشائعة عن {store.name}</h2><div className="faq-list">{faq.map((f,i)=><details key={i}><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div></section>}
-      {related.length>0&&<section><h2>اكتشف متاجر أخرى</h2><div className="store-related">{related.map(s=><Link key={s.name} href={storePath(s.name)} className="store-related-card"><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{s.name}</strong><span>{s.count}</span></Link>)}</div></section>}
+      {faq.length>0&&<section id="store-faq"><h2>الأسئلة الشائعة عن {store.name}</h2><div className="faq-list faq-accordion">{faq.map((f,i)=><details key={i}><summary><span>{f.question}</span><Plus size={18} aria-hidden="true"/></summary><p>{f.answer}</p></details>)}</div></section>}
+      {related.length>0&&<section id="store-similar"><h2>متاجر مشابهة</h2><div className="store-related">{related.map(s=><Link key={s.name} href={storePath(s.name)} className="store-related-card"><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{s.name}</strong><span>{s.count}</span></Link>)}</div></section>}
     </article>
   </div>;
 }

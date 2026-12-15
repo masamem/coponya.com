@@ -1,20 +1,20 @@
 import { StoreLogo } from "@/components/StoreLogo";
-import { Heart, BadgeCheck, Clock3, ChevronDown, Award } from "lucide-react";
+import { Heart, BadgeCheck, Clock3, ChevronDown, Award, Trophy } from "lucide-react";
 import type { Coupon } from "@/lib/catalog";
 import { couponCopyOpensUrl } from "@/lib/couponAffiliate";
 import { CodePeekButton } from "@/components/CodePeekButton";
 import { endsIn, timeAgo } from "@/lib/couponTime";
 
-export function CouponCard({ coupon, onReveal, favorite, onFavorite }: {
-  coupon: Coupon; onReveal: (coupon: Coupon) => void; favorite: boolean; onFavorite: () => void;
+export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = false }: {
+  coupon: Coupon; onReveal: (coupon: Coupon) => void; favorite: boolean; onFavorite: () => void; best?: boolean;
 }) {
   const featured = coupon.state === "featured";
   const demo = coupon.isDemo !== false;
   const opensStore = !!couponCopyOpensUrl(coupon);
   const verified = demo ? "" : timeAgo(coupon.verifiedAt);
   const expiry = endsIn(coupon.expiresAt);
-  return <article className={`coupon-card coupon-ticket ${featured ? "coupon-ticket--featured" : ""}`}>
-    {featured && <div className="coupon-ticket__banner"><Award size={15} aria-hidden="true"/> عرض بارز{demo ? " · تجريبي" : ""}</div>}
+  return <article className={`coupon-card coupon-ticket ${best ? "coupon-ticket--best" : featured ? "coupon-ticket--featured" : ""}`}>
+    {best ? <div className="coupon-ticket__banner coupon-ticket__banner--best"><Trophy size={15} aria-hidden="true"/> أفضل عرض في {coupon.store}{demo ? " · تجريبي" : ""}</div> : featured && <div className="coupon-ticket__banner"><Award size={15} aria-hidden="true"/> عرض بارز{demo ? " · تجريبي" : ""}</div>}
     <div className="coupon-ticket__body">
       <div className="coupon-ticket__discount"><strong dir="auto">{coupon.discount || "عرض"}</strong><span>{coupon.discount ? "خصم" : "خاص"}</span></div>
       <div className="coupon-ticket__info">

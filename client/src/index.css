@@ -943,3 +943,24 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 }
 .results-summary { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin:0 0 12px; color:var(--ink); font-size:13px; }
 .results-summary span { display:inline-flex; align-items:center; gap:6px; }
+
+/* Store page: best offer, reviewed line, FAQ accordion, similar stores */
+.coupon-card.coupon-ticket--best { background:var(--olive); border:4px solid var(--olive)!important; }
+.coupon-ticket__banner--best { color:#fff; font-weight:700; }
+.coupon-ticket--best .coupon-ticket__body { border-radius:12px; }
+.store-overview .store-overview-reviewed { display:flex; align-items:center; gap:6px; margin:-4px 0 16px; font-size:14px; font-weight:600; color:var(--olive); }
+.store-overview .store-overview-reviewed svg { flex:none; }
+.faq-accordion { gap:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+.faq-accordion details { border:0; border-radius:0; padding:0; border-bottom:1px solid var(--line); }
+.faq-accordion details:last-child { border-bottom:0; }
+.faq-accordion summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; color:var(--ink,#1E2A28); line-height:1.7; }
+.faq-accordion summary::-webkit-details-marker { display:none; }
+.faq-accordion summary svg { flex:none; color:var(--olive); transition:transform .2s ease; }
+.faq-accordion details[open] summary svg { transform:rotate(45deg); }
+.faq-accordion details p { margin:0; padding:0 20px 20px; }
+.store-article .store-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.store-article .store-related-card { flex-direction:column; justify-content:center; text-align:center; gap:8px; padding:16px 10px; text-decoration:none; color:inherit; }
+.store-article .store-related-card .store-logo, .store-article .store-related-card img { width:56px; height:56px; }
+.store-article .store-related-card strong { font-size:14px; line-height:1.5; }
+@media (hover:hover) { .store-article .store-related-card:hover { border-color:var(--olive); } }
+@media(max-width:700px){ .store-article .store-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .store-article .store-related-card { padding:12px 6px; } .store-article .store-related-card>span:last-child { font-size:12px; } }

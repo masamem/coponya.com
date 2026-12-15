@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseFaq, storeMetadata, storeSeoDefaults, storeStructuredData } from "./storeSeo";
+import { parseFaq, storeFaq, storeMetadata, storeSeoDefaults, storeStructuredData } from "./storeSeo";
 import { mapCatalog } from "./liveCatalog";
 import type { Store } from "./catalog";
 import { storePath } from "./storeSlug";
@@ -22,7 +22,9 @@ describe("store SEO", () => {
     const data = storeStructuredData(profile, "https://coponya.com");
     expect(JSON.stringify(data)).toContain("https://coponya.com" + storePath(store.name));
     expect(data["@graph"].find(item => item["@type"] === "FAQPage")).toMatchObject({ mainEntity: [{ name: "كيف؟", acceptedAnswer: { text: "جواب\nتكملة" } }] });
-    expect(storeStructuredData(store, "https://coponya.com")["@graph"].some(item => item["@type"] === "FAQPage")).toBe(false);
+    const fallback = storeStructuredData(store, "https://coponya.com")["@graph"].find(item => item["@type"] === "FAQPage");
+    expect(fallback?.mainEntity.map(q => q.name)).toEqual(storeFaq(store).map(q => q.question));
+    expect(storeFaq(store).length).toBeGreaterThan(0);
   });
   it("maps persisted fields and remains compatible with missing SEO columns", () => {
     const record = { id: "1", name: store.name, initial: "م", tone: "olive", active: true, website_url: "https://example.com" };
