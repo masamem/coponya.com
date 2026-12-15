@@ -14,8 +14,10 @@ create table public.stores (
 create table public.coupons (
  id uuid primary key default gen_random_uuid(), store_id uuid not null references public.stores(id) on delete restrict,
  title text not null check(length(title) between 1 and 160), description text not null default '' check(length(description) <= 2000),
- discount text not null check(discount ~ '^(100|[0-9]{1,2})(\.[0-9]{1,2})?%$' and replace(discount,'%','')::numeric <= 100),
- code text not null unique check(length(code) between 1 and 80 and code !~ '[[:space:]]'), category text not null,
+ -- discount: a percent ("10%"), a fixed amount ("10 ريال") or '' for an offer without a figure.
+ discount text not null check(discount = '' or (discount ~ '^(100|[0-9]{1,2})(\.[0-9]{1,2})?%$' and replace(discount,'%','')::numeric <= 100) or discount ~ '^[0-9]{1,5}(\.[0-9]{1,2})? ريال$'),
+ -- code: NULL for an offer the shopper gets through the store link alone.
+ code text unique check(code is null or (length(code) between 1 and 80 and code !~ '[[:space:]]')), category text not null,
  terms text not null check(length(terms) between 1 and 3000), expires_at date, published boolean not null default false,
  verified_at timestamptz, created_at timestamptz not null default now()
 );

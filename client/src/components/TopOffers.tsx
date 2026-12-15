@@ -1,3 +1,4 @@
+import { couponKey } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
 import { CodePeekButton } from "./CodePeekButton";
 import { Link } from "wouter";
@@ -16,7 +17,7 @@ const imagery = [
 export default function TopOffers({ onReveal }: { onReveal: (coupon: Coupon) => void }) {
   const { coupons, deals, stores, isLive, loading, error, reload } = useCatalog();
   const offers = isLive ? coupons.map(c => ({
-    key: `${c.store}-${c.code}`, brand: c.store, title: c.title,
+    key: couponKey(c), brand: c.store, title: c.title,
     description: c.description, discount: c.discount, tone: c.tone,
     initial: c.initial, logoUrl: c.logoUrl, coupon: c,
     oldPrice: "", newPrice: "",

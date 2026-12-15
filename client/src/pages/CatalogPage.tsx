@@ -1,3 +1,4 @@
+import { couponKey, discountRank } from "@/lib/couponValue";
 import { findStoreBySegment, storePath } from "@/lib/storeSlug";
 import { OPEN_COOKIE_SETTINGS } from "@/components/CookieConsent";
 import ContactForm from "@/components/ContactForm";
@@ -278,14 +279,14 @@ export default function CatalogPage({
   const filtered = coupons
     .filter(
       (c) =>
-        (location !== "/favorites" || favorites.includes(c.code)) &&
+        (location !== "/favorites" || favorites.includes(couponKey(c))) &&
         (!store || c.store === store.name) &&
         (!categoryDetail || c.category === categoryDetail[0]) &&
         (category === "all" || c.category === category) &&
         matchesSearch(`${c.store} ${c.title} ${c.code}`, query),
     )
     .sort((a, b) =>
-      sort === "discount" ? parseFloat(b.discount) - parseFloat(a.discount) : 0,
+      sort === "discount" ? discountRank(b.discount) - discountRank(a.discount) : 0,
     );
   return (
     <section className="catalog-page container">
@@ -356,10 +357,10 @@ export default function CatalogPage({
           <div className="coupon-grid">
             {filtered.map((c) => (
               <CouponCard
-                key={c.code}
+                key={couponKey(c)}
                 coupon={c}
-                favorite={favorites.includes(c.code)}
-                onFavorite={() => onFavorite(c.code)}
+                favorite={favorites.includes(couponKey(c))}
+                onFavorite={() => onFavorite(couponKey(c))}
                 onReveal={onReveal}
               />
             ))}

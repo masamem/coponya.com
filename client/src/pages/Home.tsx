@@ -1,3 +1,4 @@
+import { couponKey } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import SupermarketStores from "@/components/SupermarketStores";
@@ -523,7 +524,7 @@ export default function Home() {
                         كوبون
                       </span>
                       <small>
-                        خصم يصل إلى <b>{store.discount}</b>
+                        {store.discount ? <>خصم يصل إلى <b>{store.discount}</b></> : "عروض متاحة"}
                       </small>
                     </Link>
                   ))}
@@ -550,11 +551,11 @@ export default function Home() {
                   {filteredCoupons.length ? (
                     filteredCoupons.map((coupon) => (
                       <CouponCard
-                        key={coupon.code}
+                        key={couponKey(coupon)}
                         coupon={coupon}
                         onReveal={openCoupon}
-                        favorite={favorites.includes(coupon.code)}
-                        onFavorite={() => toggleFavorite(coupon.code)}
+                        favorite={favorites.includes(couponKey(coupon))}
+                        onFavorite={() => toggleFavorite(couponKey(coupon))}
                       />
                     ))
                   ) : (

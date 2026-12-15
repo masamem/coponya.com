@@ -19,4 +19,9 @@ describe("public catalog",()=>{
   });
   it("does not substitute demo data for an empty real catalog",()=>expect(mapCatalog([],[],"2026-10-05")).toEqual({stores:[],coupons:[]}));
   it("calculates advertised discounts only from eligible coupons",()=>expect(mapCatalog([store],[coupon,{...coupon,discount:"90%",published:false}],"2026-10-05").stores[0].discount).toBe("20%"));
+  it("maps offers without a code and fixed-amount discounts",()=>{
+    const catalog=mapCatalog([store],[{...coupon,id:"2",code:null,discount:"10 ريال"}],"2026-10-05");
+    expect(catalog.coupons[0].code).toBe("");
+    expect(catalog.stores[0].discount).toBe("10 ريال");
+  });
 });

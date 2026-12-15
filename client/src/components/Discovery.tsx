@@ -1,3 +1,4 @@
+import { couponKey } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
@@ -50,7 +51,7 @@ export default function Discovery({ location, favorites, onFavorite, onReveal }:
       <p className="results-count" role="status">{query.trim() ? `${count} نتيجة` : "اكتب كلمة للبحث في جميع الأقسام"}</p>
       {foundStores.length > 0 && <><h2>المتاجر</h2><div className="discovery-links">{foundStores.map(s => <Link key={s.name} href={storePath(s.name)}>{s.name}</Link>)}</div></>}
       {foundCategories.length > 0 && <><h2>التصنيفات</h2><div className="discovery-links">{foundCategories.map(c => <Link key={c[0]} href={`/categories/${encodeURIComponent(c[0])}`}>{c[0]}</Link>)}</div></>}
-      {foundCoupons.length > 0 && <><h2>الكوبونات</h2><div className="coupon-grid">{foundCoupons.map(c => <CouponCard key={`${c.store}:${c.code}`} coupon={c} favorite={favorites.includes(c.code)} onFavorite={() => onFavorite(c.code)} onReveal={onReveal}/>)}</div></>}
+      {foundCoupons.length > 0 && <><h2>الكوبونات</h2><div className="coupon-grid">{foundCoupons.map(c => <CouponCard key={couponKey(c)} coupon={c} favorite={favorites.includes(couponKey(c))} onFavorite={() => onFavorite(couponKey(c))} onReveal={onReveal}/>)}</div></>}
       {query.trim() && foundArticles.length > 0 && <><h2>الأدلة</h2><ArticleCards items={foundArticles}/></>}
       {query.trim() && count === 0 && <div className="catalog-empty"><h2>لا توجد نتائج مطابقة</h2><p>جرّب اسم المتجر أو كلمة أقصر.</p><button className="button button--outline" onClick={() => { setQuery(""); window.history.replaceState(null, "", "/search"); }}>مسح البحث</button></div>}
     </> : article ? <>
