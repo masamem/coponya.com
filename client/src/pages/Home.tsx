@@ -578,7 +578,7 @@ export default function Home() {
                   href="/categories"
                 />
                 <div className="category-grid">
-                  {categories.map(([name]) => (
+                  {categories.filter(([name]) => !isLive || coupons.some((c) => c.category === name)).map(([name]) => (
                     <Link
                       href={`/categories/${encodeURIComponent(name)}`}
                       className="category-card"
