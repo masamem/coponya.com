@@ -12,38 +12,49 @@ export default function CategoryStrip({ names }: { names: string[] }) {
   const [page, setPage] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  // Items per page and the distance between pages, read from the laid-out rail.
+  // Items per page and the distance between items, read from the laid-out rail.
+  // The list is rendered twice so the rail can keep moving past the last
+  // category and land seamlessly back on the first one.
   const layout = useCallback(() => {
     const el = rail.current;
     const first = el?.children[0] as HTMLElement | undefined;
     const second = el?.children[1] as HTMLElement | undefined;
-    if (!el || !first) return null;
+    if (!el || !first || !names.length) return null;
     const step = second ? Math.abs(first.getBoundingClientRect().right - second.getBoundingClientRect().right) : first.offsetWidth;
     const style = getComputedStyle(el);
     const inner = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const perPage = Math.max(1, Math.floor((inner + 1 + (step - first.offsetWidth)) / step));
-    return { step, perPage, count: el.children.length };
-  }, []);
+    const pageWidth = step * perPage;
+    return { perPage, pageWidth, cycle: step * names.length, total: Math.ceil(names.length / perPage) };
+  }, [names.length]);
 
   // The rail is RTL, so scrollLeft runs from 0 to a negative value.
   const measure = useCallback(() => {
     const el = rail.current;
     const info = layout();
     if (!el || !info) return;
-    const total = Math.ceil(info.count / info.perPage);
-    setPages(total);
-    const max = el.scrollWidth - el.clientWidth;
-    const at = Math.abs(el.scrollLeft);
-    setPage(at >= max - 2 ? total - 1 : Math.min(total - 1, Math.round(at / (info.step * info.perPage))));
+    let at = Math.abs(el.scrollLeft);
+    if (at >= info.cycle - 1) {
+      at -= info.cycle;
+      el.scrollTo({ left: -at, behavior: "instant" as ScrollBehavior });
+    }
+    setPages(info.total);
+    setPage(Math.min(info.total - 1, Math.round(at / info.pageWidth)));
   }, [layout]);
 
   const goTo = useCallback((target: number) => {
     const el = rail.current;
     const info = layout();
     if (!el || !info) return;
-    const next = ((target % pages) + pages) % pages;
-    el.scrollTo({ left: -next * info.step * info.perPage, behavior: "smooth" });
-  }, [pages, layout]);
+    if (target < 0) {
+      // Step back from the first page through the copy at the end.
+      el.scrollTo({ left: -info.cycle, behavior: "instant" as ScrollBehavior });
+      el.scrollTo({ left: -(info.cycle - info.pageWidth), behavior: "smooth" });
+      return;
+    }
+    const left = target >= info.total ? info.cycle : target * info.pageWidth;
+    el.scrollTo({ left: -left, behavior: "smooth" });
+  }, [layout]);
 
   useEffect(() => {
     measure();
@@ -77,12 +88,18 @@ export default function CategoryStrip({ names }: { names: string[] }) {
             <ChevronRight size={18} />
           </button>
           <div className="category-strip__rail" ref={rail} onScroll={measure}>
-            {names.map((name) => (
-              <Link href={`/categories/${encodeURIComponent(name)}`} className="category-strip__item" key={name}>
+            {[0, 1].flatMap((copy) => names.map((name) => (
+              <Link
+                href={`/categories/${encodeURIComponent(name)}`}
+                className="category-strip__item"
+                key={`${copy}-${name}`}
+                aria-hidden={copy ? true : undefined}
+                tabIndex={copy ? -1 : undefined}
+              >
                 <CategoryIcon name={name} />
                 <span>{name}</span>
               </Link>
-            ))}
+            )))}
           </div>
           <button type="button" className="category-strip__arrow category-strip__arrow--next" aria-label="التصنيفات التالية" onClick={() => goTo(page + 1)}>
             <ChevronLeft size={18} />
