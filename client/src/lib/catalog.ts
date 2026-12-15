@@ -9,6 +9,7 @@ export type Coupon = {
   terms?: string;
   expiresAt?: string | null;
   verifiedAt?: string | null;
+  createdAt?: string | null;
   store: string;
   initial: string;
   title: string;

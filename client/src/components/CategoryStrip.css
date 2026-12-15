@@ -1,0 +1,30 @@
+.category-strip { padding-block:28px 8px; }
+.category-strip__head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.category-strip__head h2 { margin:0; font-size:20px; }
+.category-strip__body { position:relative; }
+.category-strip__rail { display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:4px 2px 8px; }
+.category-strip__rail::-webkit-scrollbar { display:none; }
+.category-strip__item { flex:0 0 112px; display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 4px; border-radius:16px; color:inherit; text-align:center; text-decoration:none; scroll-snap-align:start; }
+@media (hover:hover) { .category-strip__item:hover { background:var(--olive-soft); } }
+.category-strip__item:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
+.category-strip__item .category-icon.category-icon--3d { width:76px; margin:0; }
+.category-strip__item span { font-size:13px; font-weight:600; line-height:1.4; }
+.category-strip__arrow { position:absolute; top:38px; z-index:1; display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; color:var(--olive); background:#fff; box-shadow:0 4px 12px rgba(20,60,48,.1); cursor:pointer; }
+.category-strip__arrow--prev { right:-18px; }
+.category-strip__arrow--next { left:-18px; }
+@media (max-width:700px) {
+  .category-strip { padding-top:22px; }
+  .category-strip__head h2 { font-size:18px; }
+  .category-strip__rail { margin-inline:-16px; padding-inline:16px; }
+  .category-strip__rail { gap:6px; scroll-padding-inline:16px; }
+  .category-strip__item { flex-basis:calc((100% - 18px) / 4); min-width:0; }
+  .category-strip__item .category-icon.category-icon--3d { width:60px; }
+  .category-strip__item span { font-size:12px; }
+  .category-strip__arrow { display:none; }
+}
+.category-strip__dots { display:flex; justify-content:center; gap:6px; margin-top:6px; }
+.category-strip__dots button { width:8px; height:8px; padding:0; border:0; border-radius:999px; background:#d5dfdb; cursor:pointer; transition:width .25s ease, background .25s ease; }
+.category-strip__dots button.is-active { width:22px; background:var(--olive); }
+.category-strip__dots button:focus-visible { outline:2px solid var(--olive); outline-offset:2px; }
+@media (max-width:700px) { .category-strip__dots button { width:7px; height:7px; } .category-strip__dots button.is-active { width:18px; } }
+@media (prefers-reduced-motion:reduce) { .category-strip__dots button { transition:none; } }

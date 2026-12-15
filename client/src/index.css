@@ -909,3 +909,58 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .code-peek:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
 .code-peek.top-offer__cta { border-radius:10px; }
 @media (prefers-reduced-motion:reduce) { .code-peek__cover { transition:none; } }
+
+/* Offer rows modelled on the coupons.com store list: compact white rows on a soft
+   background, big discount, verification time, pill button with the expiry under it. */
+.coupon-grid { gap:14px; }
+.coupon-card.coupon-ticket { border:1px solid #e3ebe7; border-radius:16px; background:#fff; box-shadow:0 1px 2px #17383210; }
+.coupon-card.coupon-ticket:hover { box-shadow:0 6px 18px #17383214; }
+.coupon-card.coupon-ticket--featured { background:#dcebe5; border:4px solid #dcebe5!important; }
+.coupon-ticket__body { grid-template-columns:110px minmax(0,1fr) 200px; gap:22px; padding:20px 28px; border-radius:14px; }
+.coupon-ticket__discount strong { font-size:30px; font-weight:800; line-height:1.1; }
+.coupon-ticket__discount > span { margin-top:2px; font-size:20px; font-weight:800; }
+.coupon-ticket__meta { margin-bottom:6px; gap:10px; font-size:12px; }
+.coupon-ticket__info h3 { margin:0 0 4px; font-size:18px; line-height:1.5; }
+.coupon-ticket__details summary { min-height:30px; font-size:12px; color:var(--ink); }
+.coupon-ticket__actions { gap:8px; }
+.coupon-ticket__reveal { min-height:48px; border-radius:999px; background:var(--olive); border-color:var(--olive); font-weight:700; }
+.coupon-ticket__reveal:hover { background:var(--olive-dark); }
+.coupon-ticket__actions .code-peek { border-radius:999px; min-height:48px; }
+.coupon-ticket__actions .code-peek:hover .code-peek__cover { background:var(--olive-dark); }
+.coupon-ticket__expiry { justify-content:flex-end; font-size:12px; }
+@media(max-width:900px) { .coupon-ticket__body { grid-template-columns:84px minmax(0,1fr) 170px; gap:16px; padding:18px 18px; } }
+@media(max-width:600px) {
+  .coupon-grid { gap:12px; }
+  .coupon-ticket__body { grid-template-columns:72px minmax(0,1fr); gap:6px 14px; padding:18px 14px 14px; align-items:center; }
+  .coupon-ticket__discount { padding-top:0; }
+  .coupon-ticket__discount strong { font-size:24px; }
+  .coupon-ticket__discount > span { font-size:16px; }
+  .coupon-ticket__meta { font-size:11px; gap:8px; margin-bottom:4px; }
+  .coupon-ticket__info h3 { font-size:15px; }
+  .coupon-ticket__actions { grid-column:1/-1; flex-direction:row; align-items:center; gap:12px; margin-top:6px; }
+  .coupon-ticket__actions > button { flex:1; }
+  .coupon-ticket__expiry { flex:none; }
+}
+.results-summary { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin:0 0 12px; color:var(--ink); font-size:13px; }
+.results-summary span { display:inline-flex; align-items:center; gap:6px; }
+
+/* Store page: best offer, reviewed line, FAQ accordion, similar stores */
+.coupon-card.coupon-ticket--best { background:var(--olive); border:4px solid var(--olive)!important; }
+.coupon-ticket__banner--best { color:#fff; font-weight:700; }
+.coupon-ticket--best .coupon-ticket__body { border-radius:12px; }
+.store-overview .store-overview-reviewed { display:flex; align-items:center; gap:6px; margin:-4px 0 16px; font-size:14px; font-weight:600; color:var(--olive); }
+.store-overview .store-overview-reviewed svg { flex:none; }
+.faq-accordion { gap:0; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+.faq-accordion details { border:0; border-radius:0; padding:0; border-bottom:1px solid var(--line); }
+.faq-accordion details:last-child { border-bottom:0; }
+.faq-accordion summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; color:var(--ink,#1E2A28); line-height:1.7; }
+.faq-accordion summary::-webkit-details-marker { display:none; }
+.faq-accordion summary svg { flex:none; color:var(--olive); transition:transform .2s ease; }
+.faq-accordion details[open] summary svg { transform:rotate(45deg); }
+.faq-accordion details p { margin:0; padding:0 20px 20px; }
+.store-article .store-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.store-article .store-related-card { flex-direction:column; justify-content:center; text-align:center; gap:8px; padding:16px 10px; text-decoration:none; color:inherit; }
+.store-article .store-related-card .store-logo, .store-article .store-related-card img { width:56px; height:56px; }
+.store-article .store-related-card strong { font-size:14px; line-height:1.5; }
+@media (hover:hover) { .store-article .store-related-card:hover { border-color:var(--olive); } }
+@media(max-width:700px){ .store-article .store-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .store-article .store-related-card { padding:12px 6px; } .store-article .store-related-card>span:last-child { font-size:12px; } }

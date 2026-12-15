@@ -13,7 +13,8 @@ import TopOffers from "@/components/TopOffers";
 import { useEffect, useState } from "react";
 import { pages } from "@/lib/pageInfo";
 import { Link } from "wouter";
-import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Mail, type LucideIcon } from "lucide-react";
+import { isRecent } from "@/lib/couponTime";
+import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, CalendarCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Mail, type LucideIcon } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
 import {
   type Coupon,
@@ -288,6 +289,23 @@ export default function CatalogPage({
     .sort((a, b) =>
       sort === "discount" ? discountRank(b.discount) - discountRank(a.discount) : 0,
     );
+  const addedThisWeek = filtered.filter((c) => isRecent(c.createdAt, 7)).length;
+  const storeCoupons = store ? coupons.filter((c) => c.store === store.name) : [];
+  const bestCoupon = store
+    ? storeCoupons.reduce<typeof storeCoupons[number] | undefined>((best, c) => !best || discountRank(c.discount) > discountRank(best.discount) ? c : best, undefined)
+    : undefined;
+  const bestKey = bestCoupon && discountRank(bestCoupon.discount) > 0 ? couponKey(bestCoupon) : "";
+  const shown = bestKey ? [...filtered.filter((c) => couponKey(c) === bestKey), ...filtered.filter((c) => couponKey(c) !== bestKey)] : filtered;
+  const lastVerified = storeCoupons.map((c) => c.verifiedAt || "").filter(Boolean).sort().pop() || null;
+  const storeCategories = new Set(storeCoupons.map((c) => c.category));
+  const similarStores = store
+    ? stores
+        .filter((s) => s.name !== store.name)
+        .map((s) => ({ s, overlap: coupons.filter((c) => c.store === s.name && storeCategories.has(c.category)).length }))
+        .sort((a, b) => b.overlap - a.overlap || Number(!!b.s.logoUrl) - Number(!!a.s.logoUrl))
+        .slice(0, 6)
+        .map(({ s }) => s)
+    : [];
   return (
     <section className="catalog-page container">
       <nav className="breadcrumbs" aria-label="مسار التصفح">
@@ -303,7 +321,7 @@ export default function CatalogPage({
         </div>
         
         
-      </div> : store ? <StoreOverview store={store} couponCount={coupons.filter(c=>c.store===store.name).length}/> : <div className="page-heading">
+      </div> : store ? <StoreOverview store={store} couponCount={storeCoupons.length} lastVerified={lastVerified}/> : <div className="page-heading">
         {location !== "/about" && <span className="eyebrow">كوبونيا · أوفر لك، أسرع لك</span>}
         <h1>{info?.[0] || "الصفحة غير موجودة"}</h1>
         {location !== "/about" && <p>
@@ -351,14 +369,16 @@ export default function CatalogPage({
               <option value="discount">الأعلى خصماً</option>
             </select>
           </div>
-          <p className="results-count" aria-live="polite">
-            {filtered.length} كوبون
+          <p className="results-count results-summary" aria-live="polite">
+            <span><BadgeCheck size={16} aria-hidden="true" /> {filtered.length === 1 ? "عرض واحد متاح" : `${filtered.length} عروض متاحة`}</span>
+            {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {addedThisWeek === 1 ? "عرض جديد هذا الأسبوع" : `${addedThisWeek} عروض جديدة هذا الأسبوع`}</span>}
           </p>
           <div className="coupon-grid">
-            {filtered.map((c) => (
+            {shown.map((c) => (
               <CouponCard
                 key={couponKey(c)}
                 coupon={c}
+                best={couponKey(c) === bestKey}
                 favorite={favorites.includes(couponKey(c))}
                 onFavorite={() => onFavorite(couponKey(c))}
                 onReveal={onReveal}
@@ -394,7 +414,7 @@ export default function CatalogPage({
           )}
         </>
       )}
-      {store&&<StoreArticle store={store} related={stores.filter(s=>s.name!==store.name).slice(0,4)}/>}
+      {store&&<StoreArticle store={store} related={similarStores}/>}
       {location === "/stores" && (
         <>
           <p className="results-count">{stores.length} متجر · {coupons.length} كوبون متاح</p>
