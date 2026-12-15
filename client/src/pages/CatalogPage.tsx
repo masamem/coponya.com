@@ -4,7 +4,6 @@ import { OPEN_COOKIE_SETTINGS } from "@/components/CookieConsent";
 import ContactForm from "@/components/ContactForm";
 import { legalPages, legalTextParts, legalUpdated, type LegalPage } from "@/lib/legal";
 import { navigate } from "wouter/use-browser-location";
-import { CategoryIcon } from "@/components/CategoryIcon";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { storeMetadata, storeStructuredData } from "@/lib/storeSeo";
 import { StoreLogo } from "@/components/StoreLogo";
@@ -24,6 +23,7 @@ import {
 } from "@/lib/catalog";
 import { CouponCard } from "@/components/CouponCard";
 import { StoreOverview, StoreArticle } from "@/components/StoreProfile";
+import { CategoryDirectory } from "@/components/CategoryDirectory";
 import SubmitCoupon from "@/components/SubmitCoupon";
 
 const faqs = [
@@ -273,8 +273,9 @@ export default function CatalogPage({
       structuredData: store && isLive ? storeStructuredData(store, window.location.origin) : undefined,
     });
   }, [location, isLive, store, info?.[0], info?.[1]]);
+  const isDirectory = location === "/coupons" || location === "/categories";
   const isCoupons =
-    ["/coupons", "/favorites"].includes(location) ||
+    location === "/favorites" ||
     !!store ||
     !!categoryDetail;
   const filtered = coupons
@@ -321,7 +322,7 @@ export default function CatalogPage({
         </div>
         
         
-      </div> : store ? <StoreOverview store={store} couponCount={storeCoupons.length} lastVerified={lastVerified}/> : <div className="page-heading">
+      </div> : isDirectory ? null : store ? <StoreOverview store={store} couponCount={storeCoupons.length} lastVerified={lastVerified}/> : <div className="page-heading">
         {location !== "/about" && <span className="eyebrow">كوبونيا · أوفر لك، أسرع لك</span>}
         <h1>{info?.[0] || "الصفحة غير موجودة"}</h1>
         {location !== "/about" && <p>
@@ -469,24 +470,7 @@ export default function CatalogPage({
           )}
         </>
       )}
-      {location === "/categories" && (
-        <div className="category-grid">
-          {categories.map(([name]) => (
-            <Link
-              href={`/categories/${encodeURIComponent(name)}`}
-              className="category-card"
-              key={name}
-            >
-              <CategoryIcon name={name} />
-              <strong>{name}</strong>
-              <small>
-                {coupons.filter((c) => c.category === name).length} كوبون
-              </small>
-
-            </Link>
-          ))}
-        </div>
-      )}
+      {isDirectory && <CategoryDirectory names={categories.map(([name]) => name)} coupons={coupons} />}
       {location === "/deals" && <TopOffers onReveal={onReveal}/>}
       {location === "/submit-coupon" && <SubmitCoupon />}
       {location === "/account" && <Profile />}
