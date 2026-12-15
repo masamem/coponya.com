@@ -909,3 +909,37 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .code-peek:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
 .code-peek.top-offer__cta { border-radius:10px; }
 @media (prefers-reduced-motion:reduce) { .code-peek__cover { transition:none; } }
+
+/* Offer rows modelled on the coupons.com store list: compact white rows on a soft
+   background, big discount, verification time, pill button with the expiry under it. */
+.coupon-grid { gap:14px; }
+.coupon-card.coupon-ticket { border:0; border-radius:16px; background:#fff; box-shadow:0 1px 2px #17383210; }
+.coupon-card.coupon-ticket:hover { box-shadow:0 6px 18px #17383214; }
+.coupon-card.coupon-ticket--featured { background:#dcebe5; border:4px solid #dcebe5!important; }
+.coupon-ticket__body { grid-template-columns:110px minmax(0,1fr) 200px; gap:22px; padding:20px 28px; border-radius:14px; }
+.coupon-ticket__discount strong { font-size:30px; font-weight:800; line-height:1.1; }
+.coupon-ticket__discount > span { margin-top:2px; font-size:20px; font-weight:800; }
+.coupon-ticket__meta { margin-bottom:6px; gap:10px; font-size:12px; }
+.coupon-ticket__info h3 { margin:0 0 4px; font-size:18px; line-height:1.5; }
+.coupon-ticket__details summary { min-height:30px; font-size:12px; color:var(--ink); }
+.coupon-ticket__actions { gap:8px; }
+.coupon-ticket__reveal { min-height:48px; border-radius:999px; background:var(--ink); border-color:var(--ink); font-weight:700; }
+.coupon-ticket__reveal:hover { background:#0f2622; }
+.coupon-ticket__actions .code-peek { border-radius:999px; min-height:48px; }
+.coupon-ticket__actions .code-peek__cover { background:var(--ink); }
+.coupon-ticket__expiry { justify-content:flex-end; font-size:12px; }
+@media(max-width:900px) { .coupon-ticket__body { grid-template-columns:84px minmax(0,1fr) 170px; gap:16px; padding:18px 18px; } }
+@media(max-width:600px) {
+  .coupon-grid { gap:12px; }
+  .coupon-ticket__body { grid-template-columns:72px minmax(0,1fr); gap:6px 14px; padding:18px 14px 14px; align-items:center; }
+  .coupon-ticket__discount { padding-top:0; }
+  .coupon-ticket__discount strong { font-size:24px; }
+  .coupon-ticket__discount > span { font-size:16px; }
+  .coupon-ticket__meta { font-size:11px; gap:8px; margin-bottom:4px; }
+  .coupon-ticket__info h3 { font-size:15px; }
+  .coupon-ticket__actions { grid-column:1/-1; flex-direction:row; align-items:center; gap:12px; margin-top:6px; }
+  .coupon-ticket__actions > button { flex:1; }
+  .coupon-ticket__expiry { flex:none; }
+}
+.results-summary { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin:0 0 12px; color:var(--ink); font-size:13px; }
+.results-summary span { display:inline-flex; align-items:center; gap:6px; }

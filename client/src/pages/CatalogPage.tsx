@@ -13,7 +13,8 @@ import TopOffers from "@/components/TopOffers";
 import { useEffect, useState } from "react";
 import { pages } from "@/lib/pageInfo";
 import { Link } from "wouter";
-import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Mail, type LucideIcon } from "lucide-react";
+import { isRecent } from "@/lib/couponTime";
+import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, CalendarCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Mail, type LucideIcon } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
 import {
   type Coupon,
@@ -288,6 +289,7 @@ export default function CatalogPage({
     .sort((a, b) =>
       sort === "discount" ? discountRank(b.discount) - discountRank(a.discount) : 0,
     );
+  const addedThisWeek = filtered.filter((c) => isRecent(c.createdAt, 7)).length;
   return (
     <section className="catalog-page container">
       <nav className="breadcrumbs" aria-label="مسار التصفح">
@@ -351,8 +353,9 @@ export default function CatalogPage({
               <option value="discount">الأعلى خصماً</option>
             </select>
           </div>
-          <p className="results-count" aria-live="polite">
-            {filtered.length} كوبون
+          <p className="results-count results-summary" aria-live="polite">
+            <span><BadgeCheck size={16} aria-hidden="true" /> {filtered.length} {filtered.length === 1 ? "عرض متاح" : "عروض متاحة"}</span>
+            {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {addedThisWeek === 1 ? "عرض أضيف" : `${addedThisWeek} عروض أضيفت`} هذا الأسبوع</span>}
           </p>
           <div className="coupon-grid">
             {filtered.map((c) => (
