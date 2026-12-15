@@ -1,7 +1,6 @@
 import { couponKey } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
 import { CategoryIcon } from "@/components/CategoryIcon";
-import SupermarketStores from "@/components/SupermarketStores";
 import OperatorFooter from "@/components/OperatorFooter";
 import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
@@ -487,8 +486,6 @@ export default function Home() {
               <h1 id="home-title" className="sr-only">كل توفير يبدأ بكوبونيا — أكواد خصم وكوبونات متاجر السعودية</h1>
               <PromoBanners />
             </section>
-
-            <SupermarketStores />
 
             <section className="section stores-section">
               <div className="container">
