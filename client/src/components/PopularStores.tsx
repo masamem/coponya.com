@@ -1,6 +1,5 @@
 import { Link } from "wouter";
 import { StoreLogo } from "@/components/StoreLogo";
-import { storePath } from "@/lib/storeSlug";
 import "./PopularStores.css";
 
 type PopularStore = { name: string; initial: string; tone?: string; logoUrl?: string };
@@ -40,7 +39,7 @@ export default function PopularStores({ stores }: { stores: PopularStore[] }) {
                     const repeat = copy === 1 || index >= own;
                     return (
                       <Link
-                        href={storePath(store.name)}
+                        href="/stores"
                         className="popular-store"
                         key={`${store.name}-${index}`}
                         tabIndex={repeat ? -1 : undefined}
