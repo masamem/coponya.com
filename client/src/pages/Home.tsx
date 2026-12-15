@@ -1,7 +1,7 @@
 import { couponKey } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
 import { CategoryIcon } from "@/components/CategoryIcon";
-import SupermarketStores from "@/components/SupermarketStores";
+import PopularStores from "@/components/PopularStores";
 import OperatorFooter from "@/components/OperatorFooter";
 import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
@@ -488,13 +488,13 @@ export default function Home() {
               <PromoBanners />
             </section>
 
-            <SupermarketStores />
+            <PopularStores stores={stores} />
 
             <section className="section stores-section">
               <div className="container">
                 <SectionHeading
                   eyebrow="ابدأ من هنا"
-                  title="أشهر المتاجر"
+                  title="تصفّح المتاجر والعروض"
                   link="عرض جميع المتاجر"
                   href="/stores"
                 />
