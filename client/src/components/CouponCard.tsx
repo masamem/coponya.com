@@ -42,6 +42,7 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = fals
 
   return <article className={`cpn ${best ? "cpn--best" : featured ? "cpn--featured" : ""}`}>
     {best ? <div className="cpn__banner"><Trophy size={14} aria-hidden="true"/> أفضل عرض في {coupon.store}{demo ? " · تجريبي" : ""}</div> : featured && <div className="cpn__banner"><Award size={14} aria-hidden="true"/> عرض بارز{demo ? " · تجريبي" : ""}</div>}
+    <div className="cpn__inner">
     <div className="cpn__body">
       <div className="cpn__discount"><strong dir="auto">{coupon.discount || "عرض"}</strong><span>{coupon.discount ? "خصم" : "خاص"}</span></div>
       <div className="cpn__meta"><span className="cpn__brand"><StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl}/>{coupon.store}</span>{demo ? <span>عرض تجريبي</span> : verified ? <span><BadgeCheck size={14} aria-hidden="true"/> تم التحقق {verified}</span> : coupon.verifiedAt ? <span><BadgeCheck size={14} aria-hidden="true"/> تم التحقق</span> : null}</div>
@@ -64,6 +65,7 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = fals
     <div id={detailsId} className="cpn__details" hidden={!open}>
       <p>{coupon.description}</p>
       <p>{demo ? "مثال توضيحي لتجربة الموقع، وليس عرضاً فعلياً." : coupon.terms || "راجع شروط المتجر قبل استخدام الكود."}</p>
+    </div>
     </div>
   </article>;
 }

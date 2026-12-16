@@ -1,9 +1,13 @@
 /* Coupon card in coponsa.com's list style, in Coponya green. */
-.cpn { --cpn-line:#1c6b5d; position:relative; overflow:hidden; border:1px solid var(--cpn-line); border-inline-start-width:6px; border-radius:6px; background:#fafffd; color:#373737; box-shadow:0 10px 28px -14px rgba(0,0,0,.22); }
-.cpn--best,.cpn--featured { border-color:var(--olive); }
-.cpn__banner { display:flex; align-items:center; justify-content:center; gap:6px; padding:7px 10px; color:#fff; background:var(--olive); font-size:13px; font-weight:700; }
-.cpn--featured .cpn__banner { color:var(--olive); background:var(--olive-soft); }
-
+/* Card shape kept from the earlier ticket card: rounded, light border, white. */
+.cpn { position:relative; overflow:hidden; border:1px solid #e3ebe7; border-radius:16px; background:#fff; color:var(--ink); box-shadow:0 1px 2px #17383210; transition:box-shadow .18s ease; }
+.cpn:hover { box-shadow:0 6px 18px #17383214; }
+.cpn--featured { background:#dcebe5; border:4px solid #dcebe5; }
+.cpn--best { background:var(--olive); border:4px solid var(--olive); }
+.cpn__banner { display:flex; align-items:center; justify-content:center; gap:6px; padding:9px; color:var(--olive); font-size:12px; font-weight:650; }
+.cpn--best .cpn__banner { color:#fff; font-weight:700; }
+.cpn--best .cpn__inner,.cpn--featured .cpn__inner { border-radius:12px; }
+.cpn__inner { background:#fff; border-radius:15px; overflow:hidden; }
 .cpn__body { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"discount side" "meta side" "title side"; align-items:center; column-gap:20px; row-gap:6px; padding:15px 16px; }
 .cpn__discount { grid-area:discount; display:flex; align-items:baseline; gap:6px; margin:0; line-height:1.3; }
 .cpn__discount strong { font-size:23px; font-weight:800; overflow-wrap:anywhere; }
@@ -12,7 +16,7 @@
 .cpn__meta > span { display:inline-flex; align-items:center; gap:5px; }
 .cpn__brand { color:var(--olive); font-weight:650; }
 .cpn__brand .store-logo { width:24px; height:24px; border-radius:6px; font-size:10px; }
-.cpn__title { grid-area:title; margin:0; font-size:17px; font-weight:500; line-height:1.75; color:#373737; }
+.cpn__title { grid-area:title; margin:0; font-size:17px; font-weight:700; line-height:1.6; color:var(--ink); }
 .cpn__side { grid-area:side; display:flex; flex-direction:column; align-items:stretch; gap:10px; width:210px; }
 
 .cpn__stats { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; color:#373737; font-size:13px; }
@@ -43,7 +47,6 @@
 /* Mobile (the site's main audience): button beside the discount, title full width,
    verified mark and users count move down into the footer bar. */
 @media (max-width:700px) {
-  .cpn { border-inline-start-width:1px; }
   .cpn__body { grid-template-areas:"discount side" "meta meta" "title title"; align-items:start; column-gap:10px; padding:12px 10px 12px 12px; }
   .cpn__discount strong { font-size:22px; }
   .cpn__discount span { font-size:19px; }
@@ -58,4 +61,4 @@
   .cpn__cta.code-peek .code-peek__code { display:none; }
   .cpn__cta.code-peek .code-peek__cover { position:static; display:flex; height:34px; padding:0; clip-path:none; font-size:14px; font-weight:500; background:transparent; }
 }
-@media (prefers-reduced-motion:reduce) { .cpn__more svg { transition:none; } }
+@media (prefers-reduced-motion:reduce) { .cpn,.cpn__more svg { transition:none; } }
