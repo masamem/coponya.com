@@ -431,7 +431,7 @@ export default function CatalogPage({
           )}
         </>
       )}
-      {store&&<StoreArticle store={store} related={similarStores} coupon={pictureCoupon(storeCoupons)} onReveal={onReveal}/>}
+      {store&&<StoreArticle store={store} related={similarStores} coupon={pictureCoupon(storeCoupons)} coupons={storeCoupons} onReveal={onReveal}/>}
       </div>
       {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores.slice(0, 5)} popular={popularStores} coupons={storeCoupons} onReveal={onReveal} />}
       </div>

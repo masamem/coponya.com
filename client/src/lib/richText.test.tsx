@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parseRichText, richToPlain } from "./richText";
+import { renderToStaticMarkup } from "react-dom/server";
+import { parseRichText, richToPlain, RichText, type CodeLinker } from "./richText";
 
 describe("parseRichText", () => {
   it("keeps plain paragraphs as before", () => {
@@ -33,5 +34,13 @@ describe("parseRichText", () => {
 
   it("strips marks for plain text", () => {
     expect(richToPlain("### عنوان\n**مهم** في [كوبونيا](/stores)")).toBe("عنوان\nمهم في كوبونيا");
+  });
+
+  it("turns coupon codes into coupon links, also inside bold, whole words only", () => {
+    const linker: CodeLinker = { codes: ["SNQNL"], render: (code, key) => <a key={key} href="/go/x">{code}</a> };
+    const html = renderToStaticMarkup(<RichText text={"الكود **snqnl** يعطيك 20%\n- ألصق SNQNL هنا، لا SNQNLX"} linker={linker}/>);
+    expect(html).toContain("<strong><a href=\"/go/x\">SNQNL</a></strong>");
+    expect(html).toContain("ألصق <a href=\"/go/x\">SNQNL</a> هنا، لا SNQNLX");
+    expect(renderToStaticMarkup(<RichText text="ألصق SNQNL"/>)).toBe("<p>ألصق SNQNL</p>");
   });
 });
