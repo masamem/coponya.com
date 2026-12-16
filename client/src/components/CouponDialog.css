@@ -5,13 +5,13 @@
 .cm2__close:hover { background:var(--mist); }
 .cm2__close:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
 
-.cm2__panel { position:relative; display:flex; flex-direction:column; align-items:center; gap:16px; padding:46px 20px 18px; border-radius:var(--cm2-r); background:var(--cm2-panel); }
+.cm2__panel { position:relative; display:flex; flex-direction:column; align-items:center; gap:16px; padding:66px 20px 18px; border-radius:var(--cm2-r); background:var(--cm2-panel); }
 /* The white cut-out in the panel's top-right corner, with curved inner corners on both sides. */
-.cm2__notch { position:absolute; top:0; right:0; padding:0 0 12px 14px; border-bottom-left-radius:var(--cm2-r); background:#fff; }
+.cm2__notch { position:absolute; top:0; right:0; padding:0 0 8px 8px; border-bottom-left-radius:calc(var(--cm2-r) + 8px); background:#fff; }
 .cm2__notch::before,.cm2__notch::after { content:""; position:absolute; width:var(--cm2-r); height:var(--cm2-r); background:radial-gradient(circle at 0 100%, transparent calc(var(--cm2-r) - .5px), #fff var(--cm2-r)); }
 .cm2__notch::before { top:0; right:100%; }
 .cm2__notch::after { top:100%; right:0; }
-.cm2__tag { position:relative; top:-18px; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:10px; color:#3a1d00; background:#f7a35c; font-size:14px; font-weight:800; }
+.cm2__tag { position:relative; display:flex; align-items:center; justify-content:center; gap:6px; min-width:92px; min-height:46px; padding:6px 16px; border-radius:12px 12px 12px var(--cm2-r); color:#3a1d00; background:#f7a35c; font-size:14px; font-weight:800; }
 .cm2__tag--deal { color:#fff; background:var(--olive); }
 
 .cm2__logo.store-logo { width:72px; height:72px; border-radius:6px; border:1px solid #dfe5e2; background:#fff; font-size:26px; overflow:hidden; }
@@ -48,7 +48,7 @@
 
 @media (max-width:700px) {
   .code-modal.accessible-modal.cm2 { padding:58px 14px 14px; }
-  .cm2__panel { padding:42px 14px 14px; }
+  .cm2__panel { padding:62px 14px 14px; }
   .cm2__title { font-size:17px; }
 }
 @media (prefers-reduced-motion:reduce) { .cm2__more svg { transition:none; } }
