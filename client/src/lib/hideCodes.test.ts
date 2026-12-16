@@ -13,14 +13,14 @@ describe("hiding coupon codes in page text", () => {
     expect(hideCodes("", ["COZY10"])).toBe("");
   });
 
-  it("masks codes in the public catalog's coupon and store text, but keeps the code itself", () => {
+  it("masks codes in coupon text but shows them in full in store text", () => {
     const store: StoreRecord = { id: "s", name: "Gentle Coloring", initial: "G", tone: "olive", website_url: "https://gentlecoloring.com", active: true, faq: "ما الكود؟\nانسخ الكود COZY10 وأدخله عند الدفع.", summary: "وفّر مع COZY10" };
     const coupon: CouponRecord = { id: "1", store_id: "s", title: "خصم 10%", description: "استخدم كود COZY10 للحصول على خصم", discount: "10%", code: "COZY10", category: "كتب", terms: "COZY10 لمرة واحدة", expires_at: null, published: true, verified_at: null };
     const { coupons, stores } = mapCatalog([store], [coupon], "2026-12-13");
     expect(coupons[0].code).toBe("COZY10");
     expect(coupons[0].description).not.toContain("COZY10");
     expect(coupons[0].terms).not.toContain("COZY10");
-    expect(stores[0].faq).not.toContain("COZY10");
-    expect(stores[0].summary).toBe(`وفّر مع ${MASKED_CODE}`);
+    expect(stores[0].faq).toContain("COZY10");
+    expect(stores[0].summary).toBe("وفّر مع COZY10");
   });
 });

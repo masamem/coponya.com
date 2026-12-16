@@ -1057,3 +1057,4 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .store-code-card { margin:0; display:grid; gap:10px; }
 .store-code-card img { width:100%; height:auto; border-radius:16px; border:1px solid var(--line); background:#f3f7f5; aspect-ratio:1200/630; }
 .store-code-card figcaption { font-size:13px; color:var(--muted); text-align:center; }
+.store-article a.store-code-link{font-weight:800;color:var(--olive-dark,#3f5f2a);letter-spacing:.03em;text-underline-offset:3px;cursor:pointer}

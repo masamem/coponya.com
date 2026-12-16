@@ -67,17 +67,42 @@ export function richToPlain(text = "") {
   return text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/^\s*#{2,4}\s+/gm, "");
 }
 
+/** Turns coupon codes written in store text into elements (a link that opens the coupon). */
+export type CodeLinker = { codes: readonly string[]; render: (code: string, key: string) => ReactNode };
+
+const escapeRe = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Splits plain text around the store's coupon codes (whole word, any case) and lets
+ * `linker` render each one. Without a linker the text comes back unchanged. */
+export function linkCodes(text: string, linker: CodeLinker | undefined, keyPrefix = ""): ReactNode[] {
+  const list = linker ? [...new Set(linker.codes.map(c => c.trim()).filter(c => c.length >= 3))].sort((a, b) => b.length - a.length) : [];
+  if (!linker || !list.length || !text) return [text];
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${list.map(escapeRe).join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  const out: ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text))) {
+    if (match.index > last) out.push(text.slice(last, match.index));
+    const code = list.find(c => c.toLowerCase() === match![0].toLowerCase()) || match[0];
+    out.push(linker.render(code, `${keyPrefix}c${match.index}`));
+    last = pattern.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
 /** Inline `**bold**` and `[label](href)`. Links to this site stay in the tab; others open
- * in a new one and carry no ranking credit. Only http(s) and site-relative links are linked. */
-export function renderInline(text: string): ReactNode[] {
+ * in a new one and carry no ranking credit. Only http(s) and site-relative links are linked.
+ * With a `linker`, coupon codes in the text (bold or not) become coupon links too. */
+export function renderInline(text: string, linker?: CodeLinker): ReactNode[] {
   const out: ReactNode[] = [];
   const pattern = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(text))) {
-    if (match.index > last) out.push(text.slice(last, match.index));
+    if (match.index > last) out.push(...linkCodes(text.slice(last, match.index), linker, `${last}-`));
     const key = `${match.index}`;
-    if (match[1] !== undefined) out.push(<strong key={key}>{match[1]}</strong>);
+    if (match[1] !== undefined) out.push(<strong key={key}>{linkCodes(match[1], linker, `${key}-`)}</strong>);
     else {
       const [label, href] = [match[2], match[3]];
       if (href.startsWith("/") && !href.startsWith("//")) out.push(<a key={key} href={href}>{label}</a>);
@@ -86,20 +111,20 @@ export function renderInline(text: string): ReactNode[] {
     }
     last = pattern.lastIndex;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(...linkCodes(text.slice(last), linker, `${last}-`));
   return out;
 }
 
-export function RichText({ text }: { text: string }) {
+export function RichText({ text, linker }: { text: string; linker?: CodeLinker }) {
   return <>{parseRichText(text).map((block, i) => {
     switch (block.type) {
-      case "h3": return <h3 key={i}>{renderInline(block.text)}</h3>;
-      case "p": return <p key={i}>{renderInline(block.text)}</p>;
-      case "ul": return <ul key={i}>{block.items.map((item, j) => <li key={j}>{renderInline(item)}</li>)}</ul>;
-      case "ol": return <ol key={i}>{block.items.map((item, j) => <li key={j}>{renderInline(item)}</li>)}</ol>;
+      case "h3": return <h3 key={i}>{renderInline(block.text, linker)}</h3>;
+      case "p": return <p key={i}>{renderInline(block.text, linker)}</p>;
+      case "ul": return <ul key={i}>{block.items.map((item, j) => <li key={j}>{renderInline(item, linker)}</li>)}</ul>;
+      case "ol": return <ol key={i}>{block.items.map((item, j) => <li key={j}>{renderInline(item, linker)}</li>)}</ol>;
       case "table": return <div key={i} className="store-table-wrap"><table className="store-table">
-        {block.head.length > 0 && <thead><tr>{block.head.map((cell, j) => <th key={j} scope="col">{renderInline(cell)}</th>)}</tr></thead>}
-        <tbody>{block.rows.map((row, j) => <tr key={j}>{row.map((cell, k) => <td key={k}>{renderInline(cell)}</td>)}</tr>)}</tbody>
+        {block.head.length > 0 && <thead><tr>{block.head.map((cell, j) => <th key={j} scope="col">{renderInline(cell, linker)}</th>)}</tr></thead>}
+        <tbody>{block.rows.map((row, j) => <tr key={j}>{row.map((cell, k) => <td key={k}>{renderInline(cell, linker)}</td>)}</tr>)}</tbody>
       </table></div>;
     }
   })}</>;
