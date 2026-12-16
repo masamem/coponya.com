@@ -1,0 +1,67 @@
+/* Coupon card in coponsa.com's list style, in Coponya green. */
+/* Card shape kept from the earlier ticket card: rounded, light border, white. */
+.cpn { position:relative; overflow:hidden; border:1px solid #e3ebe7; border-radius:16px; background:#fff; color:var(--ink); box-shadow:0 1px 2px #17383210; transition:box-shadow .18s ease; }
+.cpn:hover { box-shadow:0 6px 18px #17383214; }
+.cpn--featured { background:#dcebe5; border:4px solid #dcebe5; }
+.cpn--best { background:var(--olive); border:4px solid var(--olive); }
+.cpn__banner { display:flex; align-items:center; justify-content:center; gap:6px; padding:9px; color:var(--olive); font-size:12px; font-weight:650; }
+.cpn--best .cpn__banner { color:#fff; font-weight:700; }
+.cpn--best .cpn__inner,.cpn--featured .cpn__inner { border-radius:12px; }
+.cpn__inner { background:#fff; border-radius:15px; overflow:hidden; }
+.cpn__body { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"discount side" "meta side" "title side"; align-items:center; column-gap:20px; row-gap:6px; padding:15px 16px; }
+.cpn__discount { grid-area:discount; display:flex; align-items:baseline; gap:6px; margin:0; line-height:1.3; }
+.cpn__discount strong { font-size:23px; font-weight:800; overflow-wrap:anywhere; }
+.cpn__discount span { font-size:20px; font-weight:500; }
+.cpn__meta { grid-area:meta; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; color:var(--muted); font-size:12px; }
+.cpn__meta > span { display:inline-flex; align-items:center; gap:5px; }
+.cpn__brand { color:var(--olive); font-weight:650; }
+.cpn__brand .store-logo { width:24px; height:24px; border-radius:6px; font-size:10px; }
+.cpn__title { grid-area:title; margin:0; font-size:17px; font-weight:700; line-height:1.6; color:var(--ink); }
+.cpn__side { grid-area:side; display:flex; flex-direction:column; align-items:stretch; gap:10px; width:210px; }
+
+.cpn__stats { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; color:#373737; font-size:13px; }
+.cpn__stats > span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.cpn__stats svg { color:#555; }
+.cpn__stats--top { justify-content:flex-start; }
+.cpn__stats--bar { display:none; }
+
+.cpn__cta.code-peek { min-height:44px; border-radius:4px; border:2px solid #ddd; }
+.cpn__cta.code-peek .code-peek__cover { font-size:15px; }
+.cpn__cta--plain { min-height:44px; padding:0 15px; border:0; border-radius:4px; color:#fff; background:var(--olive); font:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+.cpn__cta--plain:hover,.cpn__cta.code-peek:hover .code-peek__cover { background:var(--olive-dark); }
+.cpn__cta--plain:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
+
+.cpn__bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 14px; border-top:1px solid rgba(192,192,192,.6); font-size:13px; }
+.cpn__more { display:inline-flex; align-items:center; gap:4px; min-height:32px; padding:0; border:0; color:#1a6eb7; background:transparent; font:inherit; font-size:13px; cursor:pointer; }
+.cpn__more svg { transition:transform .18s ease; }
+.cpn__more[aria-expanded="true"] svg { transform:rotate(180deg); }
+.cpn__more:hover { text-decoration:underline; }
+.cpn__icons { display:flex; align-items:center; gap:2px; margin-inline-start:auto; }
+.cpn__icons button { display:grid; place-items:center; width:32px; height:32px; padding:0; border:0; border-radius:50%; color:#31343d; background:transparent; cursor:pointer; }
+.cpn__icons button:hover { background:var(--olive-soft); color:var(--olive); }
+.cpn__icons button.is-on { color:#c95b5b; }
+
+.cpn__details { padding:0 16px 12px; font-size:13px; line-height:1.8; color:#555; }
+.cpn__details p { margin:8px 0 0; }
+
+/* Mobile (the site's main audience): button beside the discount, title full width,
+   verified mark and users count move down into the footer bar. */
+@media (max-width:700px) {
+  .cpn__body { grid-template-areas:"discount side" "meta meta" "title title"; align-items:start; column-gap:10px; padding:12px 10px 12px 12px; }
+  .cpn__discount strong { font-size:22px; }
+  .cpn__discount span { font-size:19px; }
+  .cpn__title { font-size:16px; }
+  .cpn__side { width:auto; }
+  .cpn__stats--top { display:none; }
+  .cpn__stats--bar { display:flex; gap:4px 12px; font-size:12px; }
+  .cpn__bar { padding:5px 10px; gap:8px; }
+  .cpn__more { font-size:12px; }
+  .cpn__icons button { width:30px; height:30px; }
+  .cpn__cta.code-peek,.cpn__cta--plain { min-height:34px; width:auto; padding:0 14px; border:0; border-radius:5px; background:var(--olive); }
+  .cpn__cta.code-peek .code-peek__code { display:none; }
+  .cpn__cta.code-peek .code-peek__cover { position:static; display:flex; height:34px; padding:0; clip-path:none; font-size:14px; font-weight:500; background:transparent; }
+}
+@media (prefers-reduced-motion:reduce) { .cpn,.cpn__more svg { transition:none; } }
+.cpn__code { font-weight:800; color:var(--olive-dark); letter-spacing:.03em; user-select:all; }
+a.cpn__code { text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+a.cpn__code:hover { color:var(--olive); }

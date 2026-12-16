@@ -7,6 +7,7 @@ import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
 import CouponDialog, { type CouponReveal } from "@/components/CouponDialog";
+import { couponCopyOpensUrl } from "@/lib/couponAffiliate";
 import { copyCouponCode } from "@/lib/couponAffiliate";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { StoreLogo } from "@/components/StoreLogo";
@@ -236,6 +237,18 @@ export default function Home() {
   // and opens the store's affiliate link (through /go) in a new tab, while the code stays
   // shown here so the shopper can come back and copy it again.
   const openCoupon = (coupon: (typeof coupons)[number]) => {
+    // Like coupons.com: this page reopens in a new tab with the coupon's window open
+    // (?coupon=<id>), and this tab goes on to the store through /go. If the browser blocks
+    // the new tab, fall back to showing the window here and opening the store in a new tab.
+    const storeUrl = couponCopyOpensUrl(coupon);
+    if (storeUrl && coupon.id) {
+      const here = new URL(window.location.href);
+      here.searchParams.set("coupon", coupon.id);
+      here.hash = "";
+      if (coupon.code) navigator.clipboard?.writeText(coupon.code).catch(() => {});
+      const tab = window.open(here.toString(), "_blank");
+      if (tab) { window.location.assign(storeUrl); return; }
+    }
     couponTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     revealing.current = coupon;
     setRevealResult(null);

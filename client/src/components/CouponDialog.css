@@ -1,0 +1,56 @@
+/* Coupon window laid out like coupons.com's code window, in Coponya colors:
+   a white frame, a soft green panel with a notched corner holding a "كود"/"عرض" tag. */
+.code-modal.accessible-modal.cm2 { --cm2-panel:#edf4f1; --cm2-r:24px; display:block; width:min(440px,calc(100% - 24px)); padding:64px 22px 18px; border-radius:28px; text-align:center; }
+.cm2__close { position:absolute; top:16px; inset-inline-start:auto; inset-inline-end:18px; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; color:#111; background:transparent; cursor:pointer; }
+.cm2__close:hover { background:var(--mist); }
+.cm2__close:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
+
+.cm2__panel { position:relative; display:flex; flex-direction:column; align-items:center; gap:16px; padding:66px 20px 18px; border-radius:var(--cm2-r); background:var(--cm2-panel); }
+/* The white cut-out in the panel's top-right corner, with curved inner corners on both sides. */
+.cm2__notch { position:absolute; top:0; right:0; padding:0 0 8px 8px; border-bottom-left-radius:calc(var(--cm2-r) + 8px); background:#fff; }
+.cm2__notch::before,.cm2__notch::after { content:""; position:absolute; width:var(--cm2-r); height:var(--cm2-r); background:radial-gradient(circle at 0 100%, transparent calc(var(--cm2-r) - .5px), #fff var(--cm2-r)); }
+.cm2__notch::before { top:0; right:100%; }
+.cm2__notch::after { top:100%; right:0; }
+.cm2__tag { position:relative; display:flex; align-items:center; justify-content:center; gap:6px; min-width:92px; min-height:46px; padding:6px 16px; border-radius:12px 12px 12px var(--cm2-r); color:#3a1d00; background:#f7a35c; font-size:14px; font-weight:800; }
+.cm2__tag--deal { color:#fff; background:var(--olive); }
+
+.cm2__logo.store-logo { width:72px; height:72px; border-radius:6px; border:1px solid #dfe5e2; background:#fff; font-size:26px; overflow:hidden; }
+.cm2__title { margin:0; font-size:19px; font-weight:800; line-height:1.55; color:#111; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+
+.cm2__code-wrap { position:relative; display:flex; flex-direction:column; align-items:center; width:100%; padding-top:34px; margin-top:-30px; }
+.cm2__code { display:flex; align-items:center; width:100%; padding:5px; border:1.5px dashed #1e2a28; border-radius:999px; }
+.cm2__code strong { flex:1; font-size:18px; font-weight:800; letter-spacing:.04em; color:#111; user-select:all; }
+.cm2__copy { min-height:46px; min-width:46%; padding:0 22px; border:0; border-radius:999px; color:#fff; background:var(--olive-dark); font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
+.cm2__copy:hover { background:#093a32; }
+.cm2__copy:focus-visible,.cm2__shop:focus-visible,.cm2__more:focus-visible { outline:3px solid var(--apricot); outline-offset:2px; }
+.cm2__note { margin:0; color:#111; font-size:14px; line-height:1.7; }
+
+.cm2__shop { display:inline-flex; align-items:center; justify-content:center; min-width:min(170px,100%); min-height:46px; padding:0 30px; border:1.5px solid var(--olive-dark); border-radius:999px; color:var(--olive-dark); background:transparent; font-size:16px; font-weight:700; text-decoration:none; }
+.cm2__shop:hover { color:#fff; background:var(--olive-dark); }
+
+.cm2__vote { margin-top:-2px; }
+.cm2__vote p { font-size:14px; }
+.cm2__vote button { background:#fff; }
+
+.cm2__more { display:inline-flex; align-items:center; gap:6px; align-self:flex-start; min-height:36px; padding:0 4px; border:0; color:#111; background:transparent; font:inherit; font-size:14px; cursor:pointer; }
+.cm2__more svg { transition:transform .18s ease; }
+.cm2__more[aria-expanded="true"] svg { transform:rotate(180deg); }
+.cm2__details { align-self:stretch; display:grid; gap:10px; text-align:start; font-size:13px; line-height:1.8; color:var(--ink); }
+.cm2__details p { margin:0; }
+.cm2__details h3 { margin:0 0 4px; font-size:14px; }
+.cm2__details ol { margin:0; padding-inline-start:20px; }
+.cm2__line { display:flex; align-items:center; gap:6px; }
+.cm2__line svg { color:var(--olive); }
+.cm2__details .code-modal__share { margin:0; }
+
+.cm2__hint { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.7; }
+.cm2 .affiliate-disclosure { margin:8px 0 0; color:var(--muted); font-size:11px; }
+
+@media (max-width:700px) {
+  .code-modal.accessible-modal.cm2 { padding:58px 14px 14px; }
+  .cm2__panel { padding:62px 14px 14px; }
+  .cm2__title { font-size:17px; }
+}
+@media (prefers-reduced-motion:reduce) { .cm2__more svg { transition:none; } }
+.cm2__vote { gap:8px; }
+.cm2__vote button { min-width:0; min-height:36px; padding:4px 14px; }
