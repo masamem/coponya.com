@@ -52,3 +52,5 @@
   .cm2__title { font-size:17px; }
 }
 @media (prefers-reduced-motion:reduce) { .cm2__more svg { transition:none; } }
+.cm2__vote { gap:8px; }
+.cm2__vote button { min-width:0; min-height:36px; padding:4px 14px; }
