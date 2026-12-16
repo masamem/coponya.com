@@ -23,6 +23,7 @@ import {
 } from "@/lib/catalog";
 import { CouponCard } from "@/components/CouponCard";
 import { StoreOverview, StoreArticle } from "@/components/StoreProfile";
+import { bestCoupon as pictureCoupon } from "@/lib/storeImage";
 import { CategoryDirectory } from "@/components/CategoryDirectory";
 import { StoreFilterPanel, StoreInfoPanel } from "@/components/StoreSidebar";
 import SubmitCoupon from "@/components/SubmitCoupon";
@@ -430,7 +431,7 @@ export default function CatalogPage({
           )}
         </>
       )}
-      {store&&<StoreArticle store={store} related={similarStores}/>}
+      {store&&<StoreArticle store={store} related={similarStores} coupon={pictureCoupon(storeCoupons)} onReveal={onReveal}/>}
       </div>
       {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores.slice(0, 5)} popular={popularStores} coupons={storeCoupons} onReveal={onReveal} />}
       </div>
