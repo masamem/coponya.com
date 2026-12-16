@@ -63,3 +63,5 @@
 }
 @media (prefers-reduced-motion:reduce) { .cpn,.cpn__more svg { transition:none; } }
 .cpn__code { font-weight:800; color:var(--olive-dark); letter-spacing:.03em; user-select:all; }
+a.cpn__code { text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+a.cpn__code:hover { color:var(--olive); }
