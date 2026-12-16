@@ -24,6 +24,7 @@ import {
 import { CouponCard } from "@/components/CouponCard";
 import { StoreOverview, StoreArticle } from "@/components/StoreProfile";
 import { CategoryDirectory } from "@/components/CategoryDirectory";
+import { StoreFilterPanel, StoreInfoPanel } from "@/components/StoreSidebar";
 import SubmitCoupon from "@/components/SubmitCoupon";
 
 const faqs = [
@@ -233,6 +234,7 @@ export default function CatalogPage({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("default");
+  const [storeCats, setStoreCats] = useState<string[]>([]);
   useEffect(() => {
     setQuery("");
     setCategory("all");
@@ -285,6 +287,7 @@ export default function CatalogPage({
         (!store || c.store === store.name) &&
         (!categoryDetail || c.category === categoryDetail[0]) &&
         (category === "all" || c.category === category) &&
+        (!store || !storeCats.length || storeCats.includes(c.category)) &&
         matchesSearch(`${c.store} ${c.title} ${c.code}`, query),
     )
     .sort((a, b) =>
@@ -305,6 +308,15 @@ export default function CatalogPage({
         .map((s) => ({ s, overlap: coupons.filter((c) => c.store === s.name && storeCategories.has(c.category)).length }))
         .sort((a, b) => b.overlap - a.overlap || Number(!!b.s.logoUrl) - Number(!!a.s.logoUrl))
         .slice(0, 6)
+        .map(({ s }) => s)
+    : [];
+  const storeCodes = storeCoupons.filter((c) => !!c.code).length;
+  const popularStores = store
+    ? stores
+        .filter((s) => s.name !== store.name)
+        .map((s) => ({ s, n: coupons.filter((c) => c.store === s.name).length }))
+        .sort((a, b) => b.n - a.n)
+        .slice(0, 5)
         .map(({ s }) => s)
     : [];
   return (
@@ -334,10 +346,13 @@ export default function CatalogPage({
           العودة للرئيسية
         </Link>
       )}
+      <div className={store ? "store-layout" : "catalog-body"}>
+      {store && storeCoupons.length >= 4 && <StoreFilterPanel query={query} onQuery={setQuery} categories={storeCategories.size > 1 ? [...storeCategories] : []} selected={storeCats} onToggle={(name) => setStoreCats((cur) => cur.includes(name) ? cur.filter((n) => n !== name) : [...cur, name])} />}
+      <div className={store ? "store-layout__main" : "catalog-body"}>
       {isCoupons && (
         <>
           {store&&<h2 id="store-coupons" className="store-section-title">كوبونات {store.name}</h2>}
-          <div className="catalog-toolbar">
+          {!store && <div className="catalog-toolbar">
             <label className="catalog-search">
               <Search size={20} />
               <input
@@ -369,7 +384,7 @@ export default function CatalogPage({
               <option value="default">الترتيب الافتراضي</option>
               <option value="discount">الأعلى خصماً</option>
             </select>
-          </div>
+          </div>}
           <p className="results-count results-summary" aria-live="polite">
             <span><BadgeCheck size={16} aria-hidden="true" /> {filtered.length === 1 ? "عرض واحد متاح" : `${filtered.length} عروض متاحة`}</span>
             {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {addedThisWeek === 1 ? "عرض جديد هذا الأسبوع" : `${addedThisWeek} عروض جديدة هذا الأسبوع`}</span>}
@@ -416,6 +431,9 @@ export default function CatalogPage({
         </>
       )}
       {store&&<StoreArticle store={store} related={similarStores}/>}
+      </div>
+      {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores.slice(0, 5)} popular={popularStores} coupons={storeCoupons} onReveal={onReveal} />}
+      </div>
       {location === "/stores" && (
         <>
           <p className="results-count">{stores.length} متجر · {coupons.length} كوبون متاح</p>
