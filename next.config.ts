@@ -17,6 +17,9 @@ const publicEnv = [
 const nextConfig: NextConfig = {
   env: Object.fromEntries(publicEnv.map(key => [key, process.env[key] ?? ""])),
   images: { unoptimized: true },
+  // The store picture route draws with resvg (native module) and reads the Alexandria fonts from disk.
+  serverExternalPackages: ["@resvg/resvg-js"],
+  outputFileTracingIncludes: { "/store-image/[slug]": ["./public/fonts/alexandria/Alexandria-Medium.ttf", "./public/fonts/alexandria/Alexandria-ExtraBold.ttf"] },
 };
 
 export default nextConfig;

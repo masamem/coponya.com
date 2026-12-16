@@ -40,13 +40,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { meta } = await resolve((await params).path);
   if (meta.kind !== "page") return {};
   const url = siteBrand.origin + meta.path;
+  // Store pages share their coupon-ticket picture in link previews (WhatsApp, X) and Google Images.
+  const storeImage = /^\/stores\/[^/]+$/.test(meta.path) ? `${siteBrand.origin}/store-image/${meta.path.slice("/stores/".length)}` : null;
+  const images = storeImage ? [{ url: storeImage, width: 1200, height: 630, alt: meta.title }] : undefined;
   return {
     title: meta.title,
     description: meta.description,
     alternates: { canonical: url },
     robots: meta.noindex ? { index: false, follow: true } : { index: true, follow: true },
-    openGraph: { siteName: siteBrand.name, title: meta.title, description: meta.description, url, type: meta.ogType, locale: "ar_SA" },
-    twitter: { card: "summary", title: meta.title, description: meta.description },
+    openGraph: { siteName: siteBrand.name, title: meta.title, description: meta.description, url, type: meta.ogType, locale: "ar_SA", images },
+    twitter: { card: storeImage ? "summary_large_image" : "summary", title: meta.title, description: meta.description, images: storeImage ? [storeImage] : undefined },
   };
 }
 
