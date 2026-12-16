@@ -14,10 +14,9 @@ describe("store image", () => {
     const c = (code: string, discount: string) => ({ code, discount } as Coupon);
     expect(bestCoupon([c("", "50%"), c("A1", "10%"), c("B2", "20%")])?.code).toBe("B2");
   });
-  it("never writes the full code into the picture", () => {
+  it("writes the full code into the picture", () => {
     const svg = storeImageSvg({ name: "Bayte Shop - بيتي شوب", initial: "ب" }, { code: "UYF89", discount: "10%" }, null);
-    expect(svg).not.toContain("UYF89");
-    expect(svg).toContain("UY•••");
+    expect(svg).toContain("UYF89");
     expect(svg).toContain("كود خصم بيتي شوب");
   });
 });

@@ -26,8 +26,8 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = fals
   const verified = demo ? "" : timeAgo(coupon.verifiedAt);
   const uses = coupon.uses.replace(/\s*شخص$/, "");
   const label = `إظهار ${coupon.code ? "كود" : "تفاصيل عرض"} ${coupon.store}: ${coupon.title}${opensStore ? `، ونسخه وفتح ${coupon.store} في نافذة جديدة` : ""}`;
-  // Every coupon with a code gets the same "how to use" line, with the code masked.
-  const howTo = coupon.code ? `استخدم كود ${MASKED_CODE} للحصول على ${coupon.discount ? `خصم ${coupon.discount}` : "هذا العرض"} على طلبك من ${coupon.store}.` : "";
+  // Every coupon with a code gets the same "how to use" line, with the code shown in full.
+  const howTo = coupon.code ? <>استخدم كود <bdi dir="ltr" className="cpn__code">{coupon.code}</bdi> للحصول على {coupon.discount ? `خصم ${coupon.discount}` : "هذا العرض"} على طلبك من {coupon.store}.</> : null;
   const showDescription = coupon.description && !(howTo && coupon.description.includes(MASKED_CODE));
   const detailsId = `cpn-details-${(coupon.id || coupon.title).replace(/[^\w-]/g, "").slice(0, 40) || "x"}`;
 

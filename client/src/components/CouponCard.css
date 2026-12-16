@@ -62,3 +62,4 @@
   .cpn__cta.code-peek .code-peek__cover { position:static; display:flex; height:34px; padding:0; clip-path:none; font-size:14px; font-weight:500; background:transparent; }
 }
 @media (prefers-reduced-motion:reduce) { .cpn,.cpn__more svg { transition:none; } }
+.cpn__code { font-weight:800; color:var(--olive-dark); letter-spacing:.03em; user-select:all; }

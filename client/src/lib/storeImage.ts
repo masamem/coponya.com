@@ -23,11 +23,12 @@ const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt
 /** 1200x630 coupon-ticket picture in Coponya colors, as SVG text for resvg to draw. */
 export function storeImageSvg(store: Pick<Store, "name" | "initial">, coupon: Pick<Coupon, "code" | "discount"> | undefined, logo: string | null): string {
   const name = arabicStoreName(store.name);
-  const masked = maskCode(coupon?.code);
+  // The full code is shown (the owner's choice, 2026-12-16); long codes get a smaller size to fit the ticket.
+  const masked = (coupon?.code || "").trim();
   // The LTR isolate keeps "15%" in its usual order when resvg orders the right-to-left line.
   const discount = coupon?.discount ? `خصم \u2066${coupon.discount}\u2069` : "عروض حصرية";
   const big = masked || "بدون كود";
-  const bigSize = masked ? 120 : 88;
+  const bigSize = masked ? Math.max(48, Math.min(120, Math.floor(620 / (masked.length * 0.78)))) : 88;
   const logoBlock = logo
     ? `<image href="${logo}" x="480" y="62" width="240" height="130" preserveAspectRatio="xMidYMid meet"/>`
     : `<text x="600" y="152" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="72" fill="#146b5b">${esc(store.initial || name.slice(0, 1))}</text>`;
