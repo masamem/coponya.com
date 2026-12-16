@@ -6,6 +6,7 @@ import { couponCopyOpensUrl } from "@/lib/couponAffiliate";
 import { CodePeekButton } from "@/components/CodePeekButton";
 import { endsIn, timeAgo } from "@/lib/couponTime";
 import { storePath } from "@/lib/storeSlug";
+import { MASKED_CODE } from "@/lib/hideCodes";
 import "./CouponCard.css";
 
 /**
@@ -25,6 +26,9 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = fals
   const verified = demo ? "" : timeAgo(coupon.verifiedAt);
   const uses = coupon.uses.replace(/\s*شخص$/, "");
   const label = `إظهار ${coupon.code ? "كود" : "تفاصيل عرض"} ${coupon.store}: ${coupon.title}${opensStore ? `، ونسخه وفتح ${coupon.store} في نافذة جديدة` : ""}`;
+  // Every coupon with a code gets the same "how to use" line, with the code masked.
+  const howTo = coupon.code ? `استخدم كود ${MASKED_CODE} للحصول على ${coupon.discount ? `خصم ${coupon.discount}` : "هذا العرض"} على طلبك من ${coupon.store}.` : "";
+  const showDescription = coupon.description && !(howTo && coupon.description.includes(MASKED_CODE));
   const detailsId = `cpn-details-${(coupon.id || coupon.title).replace(/[^\w-]/g, "").slice(0, 40) || "x"}`;
 
   async function share() {
@@ -63,7 +67,8 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = fals
       </div>
     </div>
     <div id={detailsId} className="cpn__details" hidden={!open}>
-      <p>{coupon.description}</p>
+      {howTo && <p>{howTo}</p>}
+      {showDescription && <p>{coupon.description}</p>}
       <p>{demo ? "مثال توضيحي لتجربة الموقع، وليس عرضاً فعلياً." : coupon.terms || "راجع شروط المتجر قبل استخدام الكود."}</p>
     </div>
     </div>
