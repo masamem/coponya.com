@@ -1057,3 +1057,5 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .store-code-card { margin:0; display:grid; gap:10px; }
 .store-code-card img { width:100%; height:auto; border-radius:16px; border:1px solid var(--line); background:#f3f7f5; aspect-ratio:1200/630; }
 .store-code-card figcaption { font-size:13px; color:var(--muted); text-align:center; }
+.coupon-code-link { display:inline-block; margin:0 3px; padding:1px 8px; border:1.5px dashed var(--olive, #146b5b); border-radius:6px; background:#eaf4f0; color:var(--olive-dark, #0f5246); font-weight:800; letter-spacing:.04em; text-decoration:none; cursor:pointer; }
+.coupon-code-link:hover { background:#d8ece4; text-decoration:underline; }
