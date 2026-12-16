@@ -2,6 +2,7 @@
 // The code is masked, so the full code is still reached through Coponya's own link.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import { Resvg } from "@resvg/resvg-js";
 import { loadCatalog } from "@/lib/serverCatalog";
 import { findStoreBySegment } from "@/lib/storeSlug";
@@ -24,7 +25,9 @@ async function logoData(url?: string): Promise<string | null> {
     if (!/^image\/(png|jpe?g|gif|webp)$/.test(type)) return null;
     const bytes = Buffer.from(await res.arrayBuffer());
     if (bytes.length > 2_000_000) return null;
-    return `data:${type};base64,${bytes.toString("base64")}`;
+    // resvg can't decode WebP (Salla's CDN serves WebP), so normalise every logo to PNG.
+    const png = await sharp(bytes).resize({ width: 560, height: 308, fit: "inside", withoutEnlargement: true }).png().toBuffer();
+    return `data:image/png;base64,${png.toString("base64")}`;
   } catch {
     return null;
   }
