@@ -29,8 +29,7 @@ export function StoreOverview({store,couponCount,lastVerified}: {store: Store; c
 export function StoreArticle({store,related}: {store: Store; related: Store[]}) {
   const sections = [{id:"store-about",title:`تفاصيل حول ${storeArabicName(store.name)} السعودية`,text:store.about},{id:"store-products",title:"المنتجات والأقسام",text:store.products},{id:"store-shipping",title:"الشحن والتوصيل",text:store.shipping},{id:"store-payment",title:"طرق الدفع",text:store.payment},{id:"store-returns",title:"الاستبدال والاسترجاع",text:store.returnsPolicy}].filter(s=>s.text?.trim());
   const faq = storeFaq(store);
-  return <div className="store-guide-layout">
-    <aside className="store-guide-nav" aria-label="دليل صفحة المتجر"><span className="eyebrow">تعرّف على المتجر</span><h2>دليلك للتسوق</h2><a href="#store-coupons">الكوبونات المتاحة</a>{sections.map(s=><a key={s.id} href={`#${s.id}`}>{s.title}</a>)}<a href="#store-how">طريقة استخدام الكوبون</a>{faq.length>0&&<a href="#store-faq">الأسئلة الشائعة</a>}{related.length>0&&<a href="#store-similar">متاجر مشابهة</a>}</aside>
+  return <div className="store-guide-layout store-guide-layout--single">
     <article className="store-article" aria-label={`دليل ${store.name}`}>
       {sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><RichText text={s.text!}/></section>)}
       <section id="store-how"><h2>كيف تستخدم كوبون {store.name}؟</h2><ol><li>اختر كوبوناً متاحاً واقرأ شروطه وتاريخ انتهائه.</li><li>انسخ الكود وانتقل إلى موقع المتجر.</li><li>أضف المنتجات المشمولة بالعرض إلى السلة.</li><li>أدخل الكود في خانة الخصم عند الدفع، وتأكد من تغير الإجمالي قبل إتمام الطلب.</li></ol><p className="store-guide-note">قبول الكود يعتمد على شروط المتجر والمنتجات والطلب. راجع سياسة المتجر الحالية قبل الشراء.</p></section>

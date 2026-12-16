@@ -1008,3 +1008,49 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .code-modal__share-actions a,.code-modal__share-actions button { display:inline-flex; align-items:center; gap:6px; padding:4px 0; border:0; background:none; font:inherit; font-size:13px; color:var(--ink); text-decoration:none; cursor:pointer; }
 .code-modal__share-actions svg { color:var(--olive); }
 .code-modal__share-actions .code-modal__share-report svg { color:#d92d20; }
+
+/* Store page sidebar (coponsa.com style) */
+.catalog-body { display:contents; }
+.store-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; grid-template-areas:"main filter" "main info"; grid-template-rows:auto 1fr; gap:20px 32px; align-items:start; }
+.store-layout__main { grid-area:main; min-width:0; }
+.store-side--filter { grid-area:filter; }
+.store-side--info { grid-area:info; }
+.store-guide-layout--single { grid-template-columns:minmax(0,1fr); }
+.store-side { display:grid; gap:14px; padding:18px; border:1px solid var(--line); border-radius:16px; background:#fff; }
+.store-side h2 { margin:0; font-size:18px; line-height:1.6; }
+.store-side__search { display:flex; align-items:center; gap:8px; height:44px; padding:0 14px; border-radius:10px; background:var(--mist,#f1f4f2); color:var(--muted); }
+.store-side__search input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:14px; outline:none; }
+.store-side fieldset { margin:0; padding:14px 0 0; border:0; border-top:1px solid var(--line); display:grid; gap:10px; }
+.store-side legend { padding:0 0 8px; font-size:16px; font-weight:600; }
+.store-side__check { display:flex; align-items:center; gap:10px; font-size:15px; cursor:pointer; min-height:32px; }
+.store-side__check input { width:18px; height:18px; accent-color:var(--olive); }
+.store-side--info { gap:22px; }
+.store-side--info section { display:grid; gap:10px; }
+.store-side__facts { width:100%; border-collapse:collapse; font-size:14px; }
+.store-side__facts th,.store-side__facts td { padding:9px 12px; border:1px solid var(--line); text-align:start; }
+.store-side__facts th { font-weight:700; background:var(--mist,#f6f8f7); }
+.store-side__facts td { width:30%; color:var(--olive); font-weight:700; }
+.store-side ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.store-side ul a { display:flex; align-items:center; min-height:40px; font-size:15px; color:var(--olive); text-decoration:none; }
+@media (hover:hover) { .store-side ul a:hover { text-decoration:underline; } }
+@media (max-width:900px) {
+  .store-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"filter" "main" "info"; grid-template-rows:auto; }
+}
+.store-side ul a,.store-side ul button { display:flex; align-items:center; width:100%; min-height:40px; padding:0; border:0; background:none; font:inherit; font-size:15px; line-height:1.6; color:var(--olive); text-align:start; text-decoration:none; cursor:pointer; }
+.store-side ul li + li { border-top:1px solid #eef2f0; }
+@media (hover:hover) { .store-side ul button:hover { text-decoration:underline; } }
+.store-side fieldset { border-top:0; padding-top:0; }
+.store-side legend { float:inline-start; width:100%; padding:14px 0 8px; border-top:1px solid var(--line); }
+.store-side__checks { clear:both; display:grid; gap:8px; }
+.store-layout:not(:has(.store-side--filter)) { grid-template-areas:"main info" "main info"; }
+@media (max-width:900px) {
+  .store-layout:not(:has(.store-side--filter)) { grid-template-areas:"main" "info"; }
+  .store-side--filter { padding:0; border:0; gap:10px; background:none; }
+  .store-side--filter h2 { display:none; }
+  .store-side--filter legend { display:none; }
+  .store-side__checks { display:flex; gap:8px; overflow-x:auto; margin-inline:-16px; padding:0 16px 4px; scrollbar-width:none; }
+  .store-side__check { flex:none; min-height:38px; padding:0 14px; border:1px solid var(--line); border-radius:999px; font-size:14px; }
+  .store-side__check input { position:absolute; opacity:0; pointer-events:none; }
+  .store-side__check:has(input:checked) { background:var(--olive); border-color:var(--olive); color:#fff; }
+  .store-side__check:has(input:focus-visible) { outline:3px solid var(--apricot); outline-offset:2px; }
+}
