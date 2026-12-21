@@ -1058,3 +1058,12 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .store-code-card img { width:100%; height:auto; border-radius:16px; border:1px solid var(--line); background:#f3f7f5; aspect-ratio:1200/630; }
 .store-code-card figcaption { font-size:13px; color:var(--muted); text-align:center; }
 .store-article a.store-code-link{font-weight:800;color:var(--olive-dark,#3f5f2a);letter-spacing:.03em;text-underline-offset:3px;cursor:pointer}
+/* Admin: most-clicked report */
+.admin-report__periods { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.admin-report__periods [aria-pressed="true"] { background:var(--olive); color:#fff; }
+.admin-report__list { display:grid; gap:6px; margin:10px 0 0; padding:0; list-style:none; }
+.admin-report__list li { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; }
+.admin-report__rank { display:grid; place-items:center; flex:0 0 28px; height:28px; border-radius:50%; background:var(--mist); font-weight:700; }
+.admin-report__name { flex:1; min-width:0; overflow-wrap:anywhere; }
+.admin-report__name small { display:block; color:#6b7a75; }
+.admin-report__list strong { color:var(--olive); font-size:18px; }

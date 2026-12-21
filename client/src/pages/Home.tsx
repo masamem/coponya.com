@@ -3,6 +3,8 @@ import { storePath } from "@/lib/storeSlug";
 import PopularStores from "@/components/PopularStores";
 import CategoryStrip from "@/components/CategoryStrip";
 import OperatorFooter from "@/components/OperatorFooter";
+import NewsletterSignup from "@/components/NewsletterSignup";
+import { trackEvent } from "@/lib/vercelEvents";
 import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
@@ -241,6 +243,8 @@ export default function Home() {
     // (?coupon=<id>), and this tab goes on to the store through /go. If the browser blocks
     // the new tab, fall back to showing the window here and opening the store in a new tab.
     const storeUrl = couponCopyOpensUrl(coupon);
+    // Cookieless Vercel Analytics event: which coupons and stores shoppers open most.
+    if (coupon.isDemo === false) trackEvent("coupon_reveal", { store: coupon.store, coupon: coupon.title });
     if (storeUrl && coupon.id) {
       const here = new URL(window.location.href);
       here.searchParams.set("coupon", coupon.id);
@@ -691,6 +695,7 @@ export default function Home() {
 
       <footer className="site-footer signature-footer">
         <div className="container signature-footer__content">
+          <NewsletterSignup />
           <div className="signature-footer__main">
             <div className="footer-brand"><BrandMark inverse /><p>كوبونيا (Coponya) منصة سعودية تساعدك على إيجاد أكواد الخصم والعروض لمتاجرك المفضلة وبخطوات واضحة</p><address className="footer-address"><MapPin size={18} aria-hidden="true" />{operatorAddress()}</address></div>
             <nav className="signature-footer__links" aria-labelledby="footer-links-title">

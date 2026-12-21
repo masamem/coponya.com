@@ -1,0 +1,15 @@
+/* Newsletter box in the dark footer. Mobile first: field and button stack, then sit side by side. */
+.nl-signup { display:flex; gap:14px; align-items:flex-start; margin:0 0 26px; padding:18px 16px; border:1px solid rgba(255,255,255,.14); border-radius:18px; background:rgba(255,255,255,.06); color:#e6f1ec; }
+.nl-signup__icon { flex:0 0 auto; display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:#F5B77E; color:#123d34; }
+.nl-signup__body { flex:1; min-width:0; }
+.nl-signup h2 { margin:0 0 4px; color:#fff; font-size:18px; line-height:1.5; }
+.nl-signup p { margin:0; color:#cfe2db; font-size:14px; line-height:1.8; }
+.nl-signup__form { display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+.nl-signup__form input[type="email"] { width:100%; min-height:48px; padding:0 14px; border:1px solid rgba(255,255,255,.25); border-radius:12px; background:#fff; color:#123d34; font:inherit; font-size:16px; text-align:left; }
+.nl-signup__form input[type="email"]:focus { outline:3px solid #F5B77E; outline-offset:1px; }
+.nl-signup__button { min-height:48px; padding:0 22px; border:0; border-radius:12px; background:#F5B77E; color:#123d34; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+.nl-signup__button:disabled { opacity:.7; cursor:progress; }
+.nl-signup__error { margin-top:8px !important; color:#ffd2c2 !important; }
+.nl-signup__done { display:flex; align-items:center; gap:8px; color:#fff !important; font-weight:600; }
+.nl-signup__trap { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+@media (min-width:701px) { .nl-signup { padding:22px 24px; align-items:center; } .nl-signup__form { grid-template-columns:minmax(0,1fr) auto; max-width:520px; } }
