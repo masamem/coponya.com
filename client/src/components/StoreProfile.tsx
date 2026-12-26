@@ -2,7 +2,7 @@ import { storePath, storeSlug } from "@/lib/storeSlug";
 import { outboundPath } from "@/lib/outbound";
 import { storeFaq } from "@/lib/storeSeo";
 import { timeAgo } from "@/lib/couponTime";
-import { benefitLabel, discountRank, isCashback } from "@/lib/couponValue";
+import { benefitLabel, discountRank } from "@/lib/couponValue";
 import { StoreLogo } from "./StoreLogo";
 import { Link } from "wouter";
 import { BadgeCheck, Plus } from "lucide-react";
@@ -12,13 +12,13 @@ import { RichText, renderInline, type CodeLinker } from "@/lib/richText";
 /** "noon - نون" → "نون": the Arabic part of a bilingual store name, or the name itself. */
 function storeArabicName(name: string) { const ar = name.split(" - ").map(p => p.trim()).find(p => /[\u0600-\u06FF]/.test(p)); return ar || name; }
 
-/** The store page's heading: what people search for, with the best discount.
- * Cashback is not a price cut, so its figure stays out of the "كود خصم" wording. */
-export function storeHeading(store: Pick<Store, "name">, couponCount: number, best?: Coupon, multiple = couponCount > 1): string {
+/** The store page's heading: "كود خصم متجر أريج 2026 - الهدايا", with the year in Saudi time and
+ * the category of its best coupon. The figure is in the badge beside it. */
+export function storeHeading(store: Pick<Store, "name">, best?: Pick<Coupon, "code" | "category">, now = Date.now()): string {
   const name = storeArabicName(store.name);
-  if (!couponCount) return `دليل متجر ${name}`;
-  const figure = best?.discount && !isCashback(best) ? ` ${multiple ? "حتى " : ""}${best.discount}` : "";
-  return `${best && !best.code ? "عروض" : "كود خصم"} ${name}${figure}`;
+  if (!best) return `دليل متجر ${name}`;
+  const year = new Date(now + 3 * 3_600_000).getUTCFullYear();
+  return `${best.code ? "كود خصم" : "عروض"} ${name} ${year}${best.category ? ` - ${best.category}` : ""}`;
 }
 
 export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: Store; couponCount: number; coupons?: Coupon[]; lastVerified?: string | null}) {
@@ -26,7 +26,7 @@ export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: 
   const best = (coupons || []).reduce<Coupon | undefined>((top, c) => !top || discountRank(c.discount) > discountRank(top.discount) ? c : top, undefined);
   return <header className="store-overview">
     <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"/>
-    <div className="store-overview-copy"><h1>{storeHeading(store, couponCount, best)}</h1>
+    <div className="store-overview-copy"><h1>{storeHeading(store, best)}</h1>
       <p className="store-overview-reviewed"><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `يراجعها فريق كوبونيا · آخر تحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</p>
       <p>{store.summary||`تصفح كوبونات ${store.name} واقرأ شروط العرض قبل استخدامه.`}</p>
     </div>

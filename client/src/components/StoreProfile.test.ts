@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
-import type { Coupon } from "@/lib/catalog";
 import { storeHeading } from "./StoreProfile";
 
-const coupon = (extra: Partial<Coupon>) => ({ title: "خصم 5% على مشترياتك", description: "", discount: "5%", code: "ABC", ...extra }) as Coupon;
-const heading = (name: string, count: number, best?: Coupon) => storeHeading({ name }, count, best);
+const now = Date.UTC(2026, 11, 26);
 
 describe("store page heading", () => {
-  it("names the store in Arabic with its discount", () => {
-    expect(heading("Al Odabaa - منصة الأدباء", 1, coupon({}))).toBe("كود خصم منصة الأدباء 5%");
-    expect(heading("shein", 3, coupon({ discount: "20%" }))).toBe("كود خصم shein حتى 20%");
+  it("names the store in Arabic, then the year and the category", () => {
+    expect(storeHeading({ name: "Areej - متجر أريج" }, { code: "ABC", category: "الهدايا" }, now)).toBe("كود خصم متجر أريج 2026 - الهدايا");
+    expect(storeHeading({ name: "shein" }, { code: "ABC", category: "" }, now)).toBe("كود خصم shein 2026");
   });
-  it("never presents cashback as a discount, or an offer as a code", () => {
-    expect(heading("noon - نون", 1, coupon({ title: "10% استرداد نقدي من نون", discount: "10%" }))).toBe("كود خصم نون");
-    expect(heading("X - متجر", 1, coupon({ code: "", discount: "" }))).toBe("عروض متجر");
-    expect(heading("X - متجر", 0)).toBe("دليل متجر متجر");
+  it("turns the year over at midnight in Saudi Arabia", () => {
+    expect(storeHeading({ name: "noon - نون" }, { code: "ABC", category: "أزياء" }, Date.UTC(2026, 11, 31, 21))).toBe("كود خصم نون 2027 - أزياء");
+  });
+  it("does not promise a code when there is none", () => {
+    expect(storeHeading({ name: "X - لمسة" }, { code: "", category: "السفر" }, now)).toBe("عروض لمسة 2026 - السفر");
+    expect(storeHeading({ name: "X - لمسة" })).toBe("دليل متجر لمسة");
   });
 });
