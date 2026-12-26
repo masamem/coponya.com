@@ -11,12 +11,10 @@ import { toast } from "sonner";
 import { StoreLogo } from "./StoreLogo";
 import type { Coupon } from "@/lib/catalog";
 import { copyCouponCode } from "@/lib/couponAffiliate";
+import type { CouponReveal } from "@/lib/couponReveal";
 import { outboundPath, safeOutboundUrl } from "@/lib/outbound";
 import { readSaved, saveLocal } from "@/lib/catalog";
 import { trackCouponFeedback } from "@/lib/tracking";
-
-/** What the reveal click already did: copied the code, opened the store in a new tab. */
-export type CouponReveal = { copied: boolean; opened: boolean };
 
 const VOTES_KEY = "coponya-code-votes";
 type Vote = "yes" | "no";
@@ -38,10 +36,10 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  // The reveal click already opened the store, so this button only copies.
+  // Like couponava.com, this button copies the code and opens the store.
   const copy = async () => {
     if (!coupon?.code) return;
-    const { copied } = await copyCouponCode(coupon, { open: () => {} });
+    const { copied } = await copyCouponCode(coupon);
     if (copied) setCopied(true);
     else toast.error("تعذر النسخ. حدد الكود وانسخه يدوياً.");
   };
@@ -92,7 +90,7 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
         <p className="cm2__copied" role="status" aria-live="polite">{copied || revealed?.copied ? <><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</> : ""}</p>
       </div> : <p className="cm2__note">لا يحتاج هذا العرض إلى كود، يُطبَّق الخصم لدى المتجر.</p>}
 
-      <p className="cm2__note">{revealed?.opened ? `فتحنا ${coupon.store} في تبويب جديد. إن لم يظهر لك، استخدم الزر التالي.` : coupon.code ? `انسخ الكود واذهب إلى "${coupon.store}"` : `اذهب إلى "${coupon.store}" لتحصل على العرض`}</p>
+      <p className="cm2__note">{revealed?.opened ? `فتحنا ${coupon.store} في تبويب آخر. إن لم يظهر لك، استخدم الزر التالي.` : coupon.code ? `انسخ الكود واذهب إلى "${coupon.store}"` : `اذهب إلى "${coupon.store}" لتحصل على العرض`}</p>
 
       {storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
         : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {coupon.store}</Link></Dialog.Close>}

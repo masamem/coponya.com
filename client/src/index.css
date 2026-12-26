@@ -1153,3 +1153,4 @@ html { scroll-padding-top:168px; }
 .all-stores .store-card > .store-logo { display:inline-grid; }
 .catalog-search + .filter-label { margin-top:14px; }
 .mobile-bottom-nav a:not([aria-current="page"]) { color:var(--muted); }
+.code-peek--open .code-peek__cover,.code-peek--open:hover .code-peek__cover { left:0; padding:0 8px; clip-path:none; letter-spacing:.04em; }
