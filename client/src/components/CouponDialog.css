@@ -37,6 +37,7 @@
 .cm2__more svg { transition:transform .18s ease; }
 .cm2__more[aria-expanded="true"] svg { transform:rotate(180deg); }
 .cm2__details { align-self:stretch; display:grid; gap:10px; text-align:start; font-size:13px; line-height:1.8; color:var(--ink); }
+.cm2__details[hidden] { display:none; }
 .cm2__details p { margin:0; }
 .cm2__details h3 { margin:0 0 4px; font-size:14px; }
 .cm2__details ol { margin:0; padding-inline-start:20px; }
@@ -55,3 +56,40 @@
 @media (prefers-reduced-motion:reduce) { .cm2__more svg { transition:none; } }
 .cm2__vote { gap:8px; }
 .cm2__vote button { min-width:0; min-height:36px; padding:4px 14px; }
+
+/* Wide layout: store and offer on one side, code and buttons on the other. */
+.cm2__intro,.cm2__main { display:flex; flex-direction:column; align-items:center; gap:16px; width:100%; min-width:0; }
+.cm2__code strong { min-width:0; overflow-wrap:anywhere; }
+@media (min-width:640px) {
+  .code-modal.accessible-modal.cm2 { width:min(820px,calc(100% - 32px)); padding:60px 24px 16px; }
+  .cm2__panel { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:14px 28px; padding:58px 28px 16px; }
+  .cm2__main { padding-inline-start:28px; border-inline-start:1px solid #cfddd7; }
+  .cm2__logo.store-logo { width:88px; height:88px; }
+  .cm2__vote { grid-column:2; padding-inline-start:28px; }
+  .cm2__more { grid-column:1; justify-self:start; align-self:center; }
+  .cm2__vote,.cm2__vote + .cm2__more { grid-row:2; }
+  .cm2__details { grid-column:1 / -1; }
+}
+/* Phones: logo beside the title so the code and the store button show without scrolling. */
+@media (max-width:639px) {
+  .code-modal.accessible-modal.cm2 { width:calc(100% - 20px); max-height:calc(100dvh - 20px); padding:54px 10px 12px; border-radius:24px; overscroll-behavior:contain; }
+  .cm2__close { top:7px; inset-inline-end:10px; width:44px; height:44px; }
+  .cm2__panel { gap:14px; padding:62px 14px 12px; }
+  .cm2__intro { flex-direction:row; gap:12px; text-align:start; }
+  .cm2__logo.store-logo { flex:none; width:60px; height:60px; }
+  .cm2__title { flex:1; min-width:0; }
+  .cm2__main { gap:12px; }
+  .cm2__shop { width:100%; min-height:48px; }
+  .cm2__vote button,.cm2__more { min-height:44px; }
+  .cm2__details .code-modal__share input { font-size:16px; }
+  .cm2__details .code-modal__share-actions a,.cm2__details .code-modal__share-actions button { min-height:44px; }
+}
+/* Phones held sideways: little height, so tighten everything. */
+@media (min-width:640px) and (max-height:480px) {
+  .code-modal.accessible-modal.cm2 { padding:12px 14px 10px; }
+  .cm2__close { top:16px; inset-inline-end:20px; z-index:1; }
+  .cm2__panel { gap:6px 20px; padding:50px 18px 8px; }
+  .cm2__intro,.cm2__main { gap:8px; }
+  .cm2__logo.store-logo { width:60px; height:60px; }
+  .cm2__copied { margin-top:4px; }
+}

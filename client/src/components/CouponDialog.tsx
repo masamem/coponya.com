@@ -78,10 +78,13 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
     <Dialog.Close className="cm2__close" aria-label="إغلاق"><X size={24}/></Dialog.Close>
     <div className="cm2__panel">
       <div className="cm2__notch"><span className={`cm2__tag ${coupon.code ? "" : "cm2__tag--deal"}`}><Tag size={16} aria-hidden="true"/> {kind}</span></div>
+      <div className="cm2__intro">
       <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} className="cm2__logo"/>
       <Dialog.Title className="cm2__title">{coupon.title}</Dialog.Title>
       <Dialog.Description className="sr-only">{coupon.description || `تفاصيل عرض ${coupon.store}`}</Dialog.Description>
+      </div>
 
+      <div className="cm2__main">
       {coupon.code ? <div className="cm2__code-wrap">
         <div className="cm2__code">
           <strong dir="ltr" tabIndex={0} aria-label={`كود الخصم ${coupon.code}`}>{coupon.code}</strong>
@@ -94,6 +97,7 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
 
       {storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
         : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {coupon.store}</Link></Dialog.Close>}
+      </div>
 
       {coupon.code && !demo && <div className="code-modal__vote cm2__vote">
         <p>{vote ? "شكراً لك! رأيك يساعدنا في تحديث الأكواد." : "هل نجح الكود؟"}</p>
