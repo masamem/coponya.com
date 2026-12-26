@@ -10,8 +10,9 @@ import { footerStoreLinks } from "@/lib/footerStores";
 import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
-import CouponDialog, { type CouponReveal } from "@/components/CouponDialog";
-import { copyCouponCode } from "@/lib/couponAffiliate";
+import CouponDialog from "@/components/CouponDialog";
+import { copyCouponCode, couponCopyOpensUrl } from "@/lib/couponAffiliate";
+import { couponWindowUrl, isTouchDevice, readRevealNote, REVEAL_KEY, RevealedCoupon, writeRevealNote, type CouponReveal } from "@/lib/couponReveal";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { StoreLogo } from "@/components/StoreLogo";
 import { RiyalAmount } from "@/components/RiyalAmount";
@@ -253,33 +254,72 @@ export default function Home() {
   const couponTrigger = useRef<HTMLElement | null>(null);
   const [revealResult, setRevealResult] = useState<CouponReveal | null>(null);
   const revealing = useRef<(typeof coupons)[number] | null>(null);
-  // For real coupons this click copies the code and opens the store's affiliate link (through
-  // /go) in a new tab, while the coupon's window stays open here with the code and the "copied"
-  // confirmation (owner's decision, 2026-12-26).
-  const openCoupon = (coupon: (typeof coupons)[number]) => {
-    couponTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const [revealedId, setRevealedId] = useState<string | null>(null);
+  const showCoupon = (coupon: (typeof coupons)[number], result: CouponReveal | null) => {
     revealing.current = coupon;
-    setRevealResult(null);
+    setRevealResult(result);
     setModalCoupon(coupon);
+    setRevealedId(coupon.id || null);
+  };
+  // Works like couponava.com (owner's request, 2026-12-26). The click copies the code, then:
+  // - on a phone, the store opens in a new tab and the coupon's window waits in this one;
+  // - on a computer, the coupon's window opens in a new tab in front, with the "copied"
+  //   confirmation, and this tab goes on to the store. If the browser blocks the new tab,
+  //   it falls back to the phone's way. Offers without a code always use the phone's way.
+  const openCoupon = (coupon: (typeof coupons)[number]) => {
+    const storeUrl = couponCopyOpensUrl(coupon);
+    const id = coupon.id;
+    if (storeUrl && id && coupon.code && !isTouchDevice()) {
+      writeRevealNote(id, { copied: false, opened: true });
+      void copyCouponCode(coupon, { open: () => {} }).then(({ copied }) => writeRevealNote(id, { copied, opened: true }));
+      if (window.open(couponWindowUrl(window.location.href, id), "_blank")) {
+        // A moment for the copy to finish before this page goes away.
+        window.setTimeout(() => window.location.assign(storeUrl), 100);
+        return;
+      }
+    }
+    couponTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    showCoupon(coupon, null);
     if (coupon.isDemo === false) {
       void copyCouponCode(coupon).then(result => {
         if (revealing.current === coupon) setRevealResult(result);
       });
     }
   };
-  // A shared link (/stores/<store>?coupon=<id>) opens that coupon's window once the catalog is loaded.
-  const sharedCouponOpened = useRef(false);
+  const closeCoupon = () => {
+    revealing.current = null;
+    setModalCoupon(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("coupon")) {
+      url.searchParams.delete("coupon");
+      window.history.replaceState(window.history.state, "", url);
+    }
+  };
+  // /stores/<store>?coupon=<id>, from the click above or a shared link, opens that coupon's
+  // window once the catalog is loaded.
+  const linkedCouponOpened = useRef(false);
   useEffect(() => {
-    if (sharedCouponOpened.current || typeof window === "undefined") return;
+    if (linkedCouponOpened.current || typeof window === "undefined") return;
     const id = new URLSearchParams(window.location.search).get("coupon");
     if (!id) return;
-    const shared = coupons.find((c) => c.id === id);
-    if (!shared) return;
-    sharedCouponOpened.current = true;
-    revealing.current = shared;
-    setRevealResult(null);
-    setModalCoupon(shared);
+    const linked = coupons.find((c) => c.id === id);
+    if (!linked) return;
+    linkedCouponOpened.current = true;
+    let note: string | null = null;
+    try { note = localStorage.getItem(REVEAL_KEY); } catch { /* storage is off */ }
+    showCoupon(linked, readRevealNote(id, note));
   }, [coupons]);
+  // The copy can finish after this tab has loaded.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      const id = revealing.current?.id;
+      if (event.key !== REVEAL_KEY || !id || new URLSearchParams(window.location.search).get("coupon") !== id) return;
+      const result = readRevealNote(id, event.newValue);
+      if (result) setRevealResult(result);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
   const goSearch = () => {
     navigate("/search");
     window.setTimeout(() => document.getElementById("discovery-search")?.focus(), 100);
@@ -320,6 +360,7 @@ export default function Home() {
 
   if (location === "/admin") return <Suspense fallback={<p className="container" role="status">جارٍ تحميل لوحة الإدارة…</p>}><Admin /></Suspense>;
   return (
+    <RevealedCoupon.Provider value={revealedId}>
     <div dir="rtl" className="app-shell">
       <a className="skip-link" href="#main-content">
         تجاوز إلى المحتوى
@@ -807,7 +848,8 @@ export default function Home() {
         </Link>
       </div>
 
-      <CouponDialog coupon={modalCoupon} revealed={revealResult} onClose={() => { revealing.current = null; setModalCoupon(null); }} returnFocusTo={couponTrigger.current}/>
+      <CouponDialog coupon={modalCoupon} revealed={revealResult} onClose={closeCoupon} returnFocusTo={couponTrigger.current}/>
     </div>
+    </RevealedCoupon.Provider>
   );
 }
