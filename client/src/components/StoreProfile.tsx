@@ -6,7 +6,7 @@ import { benefitLabel, discountRank, isCashback } from "@/lib/couponValue";
 import AffiliateDisclosure from "./AffiliateDisclosure";
 import { StoreLogo } from "./StoreLogo";
 import { Link } from "wouter";
-import { ArrowUpLeft, Tag, BookOpen, BadgeCheck, Plus } from "lucide-react";
+import { Tag, BadgeCheck, Plus } from "lucide-react";
 import type { Coupon, Store } from "@/lib/catalog";
 import { RichText, renderInline, type CodeLinker } from "@/lib/richText";
 
@@ -36,7 +36,7 @@ export function StoreOverview({store,couponCount,coupons,lastVerified,onReveal}:
     <div className="store-overview-copy"><h1>{storeHeading(store, couponCount, best)}</h1>
       <p className="store-overview-reviewed"><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `يراجعها فريق كوبونيا · آخر تحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</p>
       <p>{store.summary||`تصفح كوبونات ${store.name} واقرأ شروط العرض قبل استخدامه.`}</p>
-      <div className="store-overview-actions">{only ? <button type="button" className="button button--primary" onClick={() => onReveal!(only)}><Tag size={18} aria-hidden="true"/>{only.code ? "عرض الكوبون" : "اذهب للعرض"}</button> : couponCount > 0 && <a href="#store-coupons" className="button button--primary"><Tag size={18} aria-hidden="true"/>{`الكوبونات المتاحة (${couponCount})`}</a>}{store.about&&<a href="#store-about" className="text-link"><BookOpen size={17} aria-hidden="true"/>عن المتجر</a>}{store.websiteUrl&&<a className="text-link" href={outboundPath(store.name)} target="_blank" rel="noopener noreferrer sponsored">زيارة المتجر<ArrowUpLeft size={17} aria-hidden="true"/></a>}</div>
+      {couponCount > 0 && <div className="store-overview-actions">{only ? <button type="button" className="button button--primary" onClick={() => onReveal!(only)}><Tag size={18} aria-hidden="true"/>{only.code ? "عرض الكوبون" : "اذهب للعرض"}</button> : <a href="#store-coupons" className="button button--primary"><Tag size={18} aria-hidden="true"/>{`الكوبونات المتاحة (${couponCount})`}</a>}</div>}
       {store.websiteUrl && <AffiliateDisclosure/>}
     </div>
     {best?.discount && <p className="store-overview-deal">{couponCount > 1 && <small>حتى</small>}<strong>{best.discount}</strong><span>{benefitLabel(best)}</span></p>}
