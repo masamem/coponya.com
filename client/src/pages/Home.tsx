@@ -11,8 +11,8 @@ import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
 import CouponDialog from "@/components/CouponDialog";
-import { copyCouponCode, couponCopyOpensUrl } from "@/lib/couponAffiliate";
-import { couponWindowUrl, isTouchDevice, readRevealNote, REVEAL_KEY, RevealedCoupon, writeRevealNote, type CouponReveal } from "@/lib/couponReveal";
+import { copyCouponCode } from "@/lib/couponAffiliate";
+import { RevealedCoupon, type CouponReveal } from "@/lib/couponReveal";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { StoreLogo } from "@/components/StoreLogo";
 import { RiyalAmount } from "@/components/RiyalAmount";
@@ -261,26 +261,13 @@ export default function Home() {
     setModalCoupon(coupon);
     setRevealedId(coupon.id || null);
   };
-  // Works like couponava.com (owner's request, 2026-12-26). The click copies the code, then:
-  // - on a phone, the store opens in a new tab and the coupon's window waits in this one;
-  // - on a computer, the coupon's window opens in a new tab in front, with the "copied"
-  //   confirmation, and this tab goes on to the store. If the browser blocks the new tab,
-  //   it falls back to the phone's way. Offers without a code always use the phone's way.
+  // Works like coponsa.com (owner's request, 2026-12-26): "عرض الكوبون" only opens the coupon's
+  // window here; "نسخ" inside it copies the code and opens the store in a new tab. Offers
+  // without a code have nothing to copy, so their click still opens the store.
   const openCoupon = (coupon: (typeof coupons)[number]) => {
-    const storeUrl = couponCopyOpensUrl(coupon);
-    const id = coupon.id;
-    if (storeUrl && id && coupon.code && !isTouchDevice()) {
-      writeRevealNote(id, { copied: false, opened: true });
-      void copyCouponCode(coupon, { open: () => {} }).then(({ copied }) => writeRevealNote(id, { copied, opened: true }));
-      if (window.open(couponWindowUrl(window.location.href, id), "_blank")) {
-        // A moment for the copy to finish before this page goes away.
-        window.setTimeout(() => window.location.assign(storeUrl), 100);
-        return;
-      }
-    }
     couponTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     showCoupon(coupon, null);
-    if (coupon.isDemo === false) {
+    if (coupon.isDemo === false && !coupon.code) {
       void copyCouponCode(coupon).then(result => {
         if (revealing.current === coupon) setRevealResult(result);
       });
@@ -295,7 +282,7 @@ export default function Home() {
       window.history.replaceState(window.history.state, "", url);
     }
   };
-  // /stores/<store>?coupon=<id>, from the click above or a shared link, opens that coupon's
+  // /stores/<store>?coupon=<id>, from a shared link, opens that coupon's
   // window once the catalog is loaded.
   const linkedCouponOpened = useRef(false);
   useEffect(() => {
@@ -305,21 +292,8 @@ export default function Home() {
     const linked = coupons.find((c) => c.id === id);
     if (!linked) return;
     linkedCouponOpened.current = true;
-    let note: string | null = null;
-    try { note = localStorage.getItem(REVEAL_KEY); } catch { /* storage is off */ }
-    showCoupon(linked, readRevealNote(id, note));
+    showCoupon(linked, null);
   }, [coupons]);
-  // The copy can finish after this tab has loaded.
-  useEffect(() => {
-    const onStorage = (event: StorageEvent) => {
-      const id = revealing.current?.id;
-      if (event.key !== REVEAL_KEY || !id || new URLSearchParams(window.location.search).get("coupon") !== id) return;
-      const result = readRevealNote(id, event.newValue);
-      if (result) setRevealResult(result);
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
   const goSearch = () => {
     navigate("/search");
     window.setTimeout(() => document.getElementById("discovery-search")?.focus(), 100);
