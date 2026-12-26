@@ -1,9 +1,8 @@
 import { storePath } from "@/lib/storeSlug";
 import { useEffect, useState } from "react";
-import AffiliateDisclosure from "./AffiliateDisclosure";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "wouter";
-import { X, ThumbsUp, ThumbsDown, AlertCircle, Link2, Share2, Tag, Check } from "lucide-react";
+import { X, AlertCircle, Link2, Share2, Tag, Check } from "lucide-react";
 import "./CouponDialog.css";
 import { toast } from "sonner";
 import { StoreLogo } from "./StoreLogo";
@@ -11,23 +10,14 @@ import type { Coupon } from "@/lib/catalog";
 import { copyCouponCode } from "@/lib/couponAffiliate";
 import type { CouponReveal } from "@/lib/couponReveal";
 import { outboundPath, safeOutboundUrl } from "@/lib/outbound";
-import { readSaved, saveLocal } from "@/lib/catalog";
-import { trackCouponFeedback } from "@/lib/tracking";
-
-const VOTES_KEY = "coponya-code-votes";
-type Vote = "yes" | "no";
 
 export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo }: { coupon: Coupon | null; revealed?: CouponReveal | null; onClose: () => void; returnFocusTo?: HTMLElement | null }) {
   const [copied, setCopied] = useState(false);
   const [used, setUsed] = useState<CouponReveal | null>(null);
-  const [vote, setVote] = useState<Vote | null>(null);
-  const voteKey = coupon ? coupon.id || `${coupon.store}:${coupon.code}` : "";
   useEffect(() => {
     setCopied(false);
     setUsed(null);
-    const votes = readSaved<Record<string, Vote>>(VOTES_KEY, {});
-    setVote(voteKey && votes && typeof votes === "object" ? votes[voteKey] ?? null : null);
-  }, [coupon, voteKey]);
+  }, [coupon]);
   // The button says "copied" for a few seconds; the note under it stays.
   useEffect(() => {
     if (!copied) return;
@@ -44,14 +34,6 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
     setUsed(result);
     if (result.copied) setCopied(true);
     else toast.error("تعذر النسخ. حدد الكود وانسخه يدوياً.");
-  };
-  const answer = (worked: boolean) => {
-    if (!coupon || vote) return;
-    const value: Vote = worked ? "yes" : "no";
-    setVote(value);
-    const votes = readSaved<Record<string, Vote>>(VOTES_KEY, {});
-    saveLocal(VOTES_KEY, { ...(votes && typeof votes === "object" ? votes : {}), [voteKey]: value });
-    trackCouponFeedback(coupon.id, coupon.store, worked);
   };
 
   // Live coupons leave through /go/<store> so the click is counted; demo coupons keep their direct link.
@@ -97,15 +79,6 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
         : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {coupon.store}</Link></Dialog.Close>)}
       </div>
 
-      {coupon.code && !demo && <div className="code-modal__vote cm2__vote">
-        <p>{vote ? "شكراً لك! رأيك يساعدنا في تحديث الأكواد." : "هل نجح الكود؟"}</p>
-        {!vote && <>
-          <button type="button" className="code-modal__yes" onClick={() => answer(true)}>نعم <ThumbsUp size={16} aria-hidden="true"/></button>
-          <button type="button" className="code-modal__no" onClick={() => answer(false)}>لا <ThumbsDown size={16} aria-hidden="true"/></button>
-        </>}
-        {vote === "no" && <Link href={`/report?code=${encodeURIComponent(coupon.code)}`} onClick={onClose} className="code-modal__report">أخبرنا بالمشكلة</Link>}
-      </div>}
-
       {demo && <p className="cm2__note">مثال توضيحي لتجربة الموقع. لا تستخدم هذا الكود باعتباره عرضاً فعلياً.</p>}
 
       <div className="code-modal__share cm2__share">
@@ -118,6 +91,5 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
         </div>
       </div>
     </div>
-    {!demo && <AffiliateDisclosure />}
   </Dialog.Content>}</Dialog.Portal></Dialog.Root>;
 }
