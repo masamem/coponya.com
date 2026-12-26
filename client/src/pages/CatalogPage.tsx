@@ -347,7 +347,7 @@ export default function CatalogPage({
         </div>
         
         
-      </div> : isDirectory ? null : store ? <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified} onReveal={onReveal}/> : <div className="page-heading">
+      </div> : isDirectory ? null : store ? <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}/> : <div className="page-heading">
         {location !== "/about" && <span className="eyebrow">كوبونيا · أوفر لك، أسرع لك</span>}
         <h1>{info?.[0] || "الصفحة غير موجودة"}</h1>
         {location !== "/about" && <p>
