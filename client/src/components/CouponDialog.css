@@ -17,7 +17,8 @@
 .cm2__logo.store-logo { width:72px; height:72px; border-radius:6px; border:1px solid #dfe5e2; background:#fff; font-size:26px; overflow:hidden; }
 .cm2__title { margin:0; font-size:19px; font-weight:800; line-height:1.55; color:#111; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 
-.cm2__code-wrap { position:relative; display:flex; flex-direction:column; align-items:center; width:100%; padding-top:34px; margin-top:-30px; }
+.cm2__code-wrap { position:relative; display:flex; flex-direction:column; align-items:center; width:100%; }
+.cm2__copied { display:flex; align-items:center; justify-content:center; gap:6px; min-height:22px; margin:8px 0 0; color:var(--olive-dark); font-size:13px; font-weight:600; line-height:1.6; }
 .cm2__code { display:flex; align-items:center; width:100%; padding:5px; border:1.5px dashed #1e2a28; border-radius:999px; }
 .cm2__code strong { flex:1; font-size:18px; font-weight:800; letter-spacing:.04em; color:#111; user-select:all; }
 .cm2__copy { min-height:46px; min-width:46%; padding:0 22px; border:0; border-radius:999px; color:#fff; background:var(--olive-dark); font:inherit; font-size:17px; font-weight:700; cursor:pointer; }

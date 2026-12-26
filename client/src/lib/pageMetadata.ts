@@ -1,6 +1,6 @@
 import { siteBrand, siteBrandStructuredData } from "./siteBrand";
 import { trackPage } from "./tracking";
-export function applyPageMetadata(title: string, description: string, path: string, options: { noindex?: boolean; structuredData?: unknown } = {}) {
+export function applyPageMetadata(title: string, description: string, path: string, options: { noindex?: boolean; structuredData?: unknown; canonical?: string } = {}) {
   document.title = title;
   trackPage(path);
   const setMeta = (attribute: "name" | "property", key: string, content: string) => {
@@ -8,7 +8,7 @@ export function applyPageMetadata(title: string, description: string, path: stri
     if (!element) { element = document.createElement("meta"); element.setAttribute(attribute, key); document.head.append(element); }
     element.content = content;
   };
-  const url = new URL(path, "https://coponya.com").href;
+  const url = new URL(options.canonical || path, "https://coponya.com").href;
   setMeta("name", "description", description);
   setMeta("name", "robots", options.noindex ? "noindex,follow" : "index,follow");
   setMeta("property", "og:site_name", siteBrand.name);

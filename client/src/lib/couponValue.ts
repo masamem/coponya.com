@@ -28,3 +28,21 @@ export function bestDiscount(values: readonly string[]): string {
 export function couponKey(coupon: { code: string; id?: string; store: string; title: string }): string {
   return coupon.code || coupon.id || `${coupon.store}:${coupon.title}`;
 }
+
+/** Cashback comes back after the purchase, so it must not be presented as a price cut. */
+export function isCashback(coupon: { title: string; description?: string }): boolean {
+  return /استرداد\s+نقدي|كاش\s?باك|cash\s?back/i.test(`${coupon.title} ${coupon.description || ""}`);
+}
+
+/** The word that goes with a coupon's figure: "خصم" or "استرداد نقدي". */
+export function benefitLabel(coupon: { title: string; description?: string }): "خصم" | "استرداد نقدي" {
+  return isCashback(coupon) ? "استرداد نقدي" : "خصم";
+}
+
+/** Splits "خصم 10% على طلبك" into its repeated lead ("خصم 10% ") and the rest, for cards that already show the figure. */
+export function splitTitle(coupon: { title: string; description?: string; discount: string }): { lead: string; rest: string } {
+  const lead = `${benefitLabel(coupon)} ${coupon.discount} `;
+  return coupon.discount && coupon.title.startsWith(lead) && coupon.title.length > lead.length + 3
+    ? { lead, rest: coupon.title.slice(lead.length) }
+    : { lead: "", rest: coupon.title };
+}

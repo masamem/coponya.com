@@ -4,14 +4,16 @@ import { pages } from "./pageInfo";
 import { siteBrand, siteBrandStructuredData } from "./siteBrand";
 import { storeMetadata, storeStructuredData } from "./storeSeo";
 import { findStoreBySegment, storePath } from "./storeSlug";
-import type { Store } from "./catalog";
+import type { Coupon, Store } from "./catalog";
 
 export type RouteMeta =
-  | { kind: "page"; title: string; description: string; path: string; noindex: boolean; ogType: "website" | "article"; schema?: unknown }
+  | { kind: "page"; title: string; description: string; path: string; /** Set when another page is the main address for this content. */ canonical?: string; noindex: boolean; ogType: "website" | "article"; schema?: unknown }
   | { kind: "redirect"; to: string }
   | { kind: "not-found" };
 
 const NOINDEX_PAGES = new Set(["/favorites", "/account", "/report", "/admin", "/search"]);
+/** /categories shows the same directory as /coupons, so search engines are pointed at /coupons. */
+export const canonicalPath = (path: string) => path === "/categories" ? "/coupons" : undefined;
 const pageTitle = (name: string) => `${name} — Coponya · كوبونيا`;
 
 const safeDecode = (segment: string) => {
@@ -28,7 +30,7 @@ export function pathFromSegments(segments: string[] = []): string {
  * titles, descriptions, robots rules and structured data, decided before the HTML is sent.
  * `stores` is null when the live catalog is not configured (demo builds).
  */
-export function routeMetadata(path: string, stores: Store[] | null): RouteMeta {
+export function routeMetadata(path: string, stores: Store[] | null, coupons: Pick<Coupon, "category">[] | null = null): RouteMeta {
   const [, first = "", second, ...rest] = path.split("/");
   const detail = second === undefined ? undefined : safeDecode(second);
   if (rest.length) return { kind: "not-found" };
@@ -51,7 +53,7 @@ export function routeMetadata(path: string, stores: Store[] | null): RouteMeta {
     return {
       kind: "page", title: `${article.title} — كوبونيا`, description: article.description, path, noindex: false, ogType: "article",
       schema: { "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.description, inLanguage: "ar",
-        author: { "@type": "Organization", name: "كوبونيا" }, mainEntityOfPage: `${siteBrand.origin}/blog/${article.slug}` },
+        datePublished: article.published, author: { "@type": "Organization", name: "كوبونيا" }, mainEntityOfPage: `${siteBrand.origin}/blog/${article.slug}` },
     };
   }
   if (first === "stores" && detail !== undefined) {
@@ -68,9 +70,9 @@ export function routeMetadata(path: string, stores: Store[] | null): RouteMeta {
   if (first === "categories" && detail !== undefined) {
     const category = categoryList.find(c => c[0] === detail);
     if (!category) return { kind: "not-found" };
-    return { kind: "page", title: pageTitle(category[0]), description: `${category[0]}: تصفح الكوبونات المتاحة في هذا التصنيف.`, path, noindex: false, ogType: "website" };
+    return { kind: "page", title: pageTitle(category[0]), description: `${category[0]}: تصفح الكوبونات المتاحة في هذا التصنيف.`, path, noindex: !!coupons && !coupons.some(c => c.category === category[0]), ogType: "website" };
   }
   const info = pages[path];
   if (!info) return { kind: "not-found" };
-  return { kind: "page", title: pageTitle(info[0]), description: `${info[0]}: ${info[1]}`, path, noindex: NOINDEX_PAGES.has(path), ogType: "website" };
+  return { kind: "page", title: pageTitle(info[0]), description: `${info[0]}: ${info[1]}`, path, canonical: canonicalPath(path), noindex: NOINDEX_PAGES.has(path), ogType: "website" };
 }

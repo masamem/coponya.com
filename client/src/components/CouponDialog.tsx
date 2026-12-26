@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import AffiliateDisclosure from "./AffiliateDisclosure";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "wouter";
-import { X, ThumbsUp, ThumbsDown, CalendarClock, Clock3, AlertCircle, Link2, Share2, Tag, ChevronDown } from "lucide-react";
+import { X, ThumbsUp, ThumbsDown, CalendarClock, Clock3, AlertCircle, Link2, Share2, Tag, ChevronDown, Check } from "lucide-react";
+import { arabicDate } from "@/lib/arabicCount";
 import "./CouponDialog.css";
 import { timeAgo } from "@/lib/couponTime";
 import { toast } from "sonner";
@@ -84,14 +85,14 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
       <Dialog.Description className="sr-only">{coupon.description || `تفاصيل عرض ${coupon.store}`}</Dialog.Description>
 
       {coupon.code ? <div className="cm2__code-wrap">
-        <span className={`code-modal__copied ${copied ? "is-on" : ""}`} role="status" aria-live="polite">{copied ? "تم النسخ إلى الحافظة!" : ""}</span>
         <div className="cm2__code">
           <strong dir="ltr" tabIndex={0} aria-label={`كود الخصم ${coupon.code}`}>{coupon.code}</strong>
           <button type="button" className="cm2__copy" onClick={copy}>{copied ? "تم النسخ" : "نسخ"}</button>
         </div>
+        <p className="cm2__copied" role="status" aria-live="polite">{copied || revealed?.copied ? <><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</> : ""}</p>
       </div> : <p className="cm2__note">لا يحتاج هذا العرض إلى كود، يُطبَّق الخصم لدى المتجر.</p>}
 
-      <p className="cm2__note">{coupon.code ? `انسخ الكود واذهب إلى "${coupon.store}"` : `اذهب إلى "${coupon.store}" لتحصل على العرض`}</p>
+      <p className="cm2__note">{revealed?.opened ? `فتحنا ${coupon.store} في تبويب جديد. إن لم يظهر لك، استخدم الزر التالي.` : coupon.code ? `انسخ الكود واذهب إلى "${coupon.store}"` : `اذهب إلى "${coupon.store}" لتحصل على العرض`}</p>
 
       {storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
         : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {coupon.store}</Link></Dialog.Close>}
@@ -108,8 +109,8 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
       <button type="button" className="cm2__more" aria-expanded={detailsOpen} aria-controls="cm2-details" onClick={() => setDetailsOpen(v => !v)}>عرض التفاصيل <ChevronDown size={18} aria-hidden="true"/></button>
       <div id="cm2-details" className="cm2__details" hidden={!detailsOpen}>
         {coupon.description && <p>{coupon.description}</p>}
-        {checked && <p className="cm2__line"><Clock3 size={15} aria-hidden="true"/> آخر تحقق: {checked}</p>}
-        {coupon.expiresAt && <p className="cm2__line"><CalendarClock size={15} aria-hidden="true"/> ينتهي في {coupon.expiresAt}</p>}
+        {checked && <p className="cm2__line"><Clock3 size={15} aria-hidden="true"/> {`آخر تحقق: ${checked}`}</p>}
+        {coupon.expiresAt && <p className="cm2__line"><CalendarClock size={15} aria-hidden="true"/> {`ينتهي في ${arabicDate(coupon.expiresAt)}`}</p>}
         {termLines.length > 0 && <section><h3>{demo ? "كود تجريبي" : "الشروط والأحكام"}</h3><ol>{termLines.map((line, i) => <li key={i}>{line}</li>)}</ol></section>}
         <div className="code-modal__share">
           <label><span>شارك الرابط</span><input readOnly value={shareUrl} onFocus={e => e.currentTarget.select()} dir="ltr" aria-label="رابط الكوبون"/></label>
@@ -122,7 +123,6 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
         </div>
       </div>
     </div>
-    {revealed?.opened && <p className="cm2__hint">فتحنا {coupon.store} في نافذة أخرى. الصق الكود في خانة الخصم عند الدفع.</p>}
     {!demo && <AffiliateDisclosure />}
   </Dialog.Content>}</Dialog.Portal></Dialog.Root>;
 }

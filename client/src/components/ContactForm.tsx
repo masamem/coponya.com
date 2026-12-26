@@ -56,11 +56,21 @@ export default function ContactForm() {
         <p className="contact-lead">نسعد بخدمتكم دائماً في <Link href="/" className="legal-link contact-brand">كوبونيا</Link>. نرحب بجميع استفساراتكم واقتراحاتكم، وللتواصل مع فريقنا يرجى تعبئة البيانات أدناه:</p>
         <form className="support-form submission-form contact-form" onSubmit={e => { e.preventDefault(); void submit(e.currentTarget); }}>
           <input className="submission-trap" name="cp_hp_9f3" tabIndex={-1} autoComplete="one-time-code" data-lpignore="true" data-1p-ignore="true" aria-hidden="true" />
-          <input name="name" aria-label="الاسم" placeholder="الاسم" autoComplete="name" required minLength={2} maxLength={80} />
-          <input name="email" type="email" aria-label="البريد الإلكتروني" placeholder="البريد الإلكتروني" autoComplete="email" required maxLength={120} />
-          <input name="phone" type="tel" aria-label="رقم الجوال (اختياري)" placeholder="رقم الجوال" autoComplete="tel" maxLength={20} />
-          <input name="subject" aria-label="الموضوع" placeholder="الموضوع" required minLength={2} maxLength={120} />
-          <textarea name="message" aria-label="رسالتك" placeholder="رسالتك" rows={7} required minLength={5} maxLength={3000} />
+          <label className="contact-field"><span>الاسم</span>
+            <input name="name" autoComplete="name" required minLength={2} maxLength={80} />
+          </label>
+          <label className="contact-field"><span>البريد الإلكتروني</span>
+            <input name="email" type="email" autoComplete="email" required maxLength={120} />
+          </label>
+          <label className="contact-field"><span>رقم الجوال <small>(اختياري)</small></span>
+            <input name="phone" type="tel" autoComplete="tel" maxLength={20} />
+          </label>
+          <label className="contact-field"><span>الموضوع</span>
+            <input name="subject" required minLength={2} maxLength={120} />
+          </label>
+          <label className="contact-field"><span>رسالتك</span>
+            <textarea name="message" rows={7} required minLength={5} maxLength={3000} />
+          </label>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button button--primary contact-submit" type="submit" disabled={state === "sending"}>
             {state === "sending" ? "جارٍ الإرسال…" : <>إرسال</>}

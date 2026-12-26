@@ -1,5 +1,5 @@
 import { shoppingArticles } from "./shoppingArticles";
-export const articles = [
+const guides = [
   ...shoppingArticles,
   {
     slug: "use-coupon", title: "من الكود إلى الخصم: خطوات بسيطة قبل الدفع", category: "الكوبونات",
@@ -32,3 +32,8 @@ export const articles = [
     ],
   },
 ];
+
+/** All the guides went live on this day; give an article its own date when a new one is added. */
+const FIRST_PUBLISHED = "2026-10-12";
+export const articleAuthor = "فريق كوبونيا";
+export const articles = guides.map(guide => ({ ...guide, published: FIRST_PUBLISHED }));

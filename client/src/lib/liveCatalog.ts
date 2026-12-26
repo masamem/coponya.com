@@ -1,7 +1,8 @@
 import type { Coupon } from "./catalog";
 import type { CouponRecord, StoreRecord } from "./backend";
 import { hideCodes } from "./hideCodes";
-import { bestDiscount } from "./couponValue";
+import { bestDiscount, isCashback } from "./couponValue";
+import { couponCount } from "./arabicCount";
 export function mapCatalog(storeRows: StoreRecord[], couponRows: CouponRecord[], today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Riyadh" }).format(new Date())) {
   const activeStores = storeRows.filter(s => s.active);
   const coupons: Coupon[] = couponRows.filter(c => c.published && (!c.expires_at || c.expires_at >= today) && activeStores.some(s => s.id === c.store_id)).map(c => {
@@ -12,6 +13,10 @@ export function mapCatalog(storeRows: StoreRecord[], couponRows: CouponRecord[],
   });
   // Store text shows codes in full (user decision 2026-12-16): the store page turns each
   // code into a link that opens the coupon window and the tracked store link, like "عرض الكوبون".
-  const stores = activeStores.map(s => ({ name: s.name, initial: s.initial, tone: s.tone, discount: bestDiscount(coupons.filter(c => c.store === s.name).map(c => c.discount)), count: `${coupons.filter(c => c.store === s.name).length} كوبون`, websiteUrl: s.website_url, summary: s.summary || "", about: s.about || "", products: s.products || "", shipping: s.shipping || "", payment: s.payment || "", returnsPolicy: s.returns_policy || "", faq: s.faq || "", logoUrl: s.logo_url || "", seoTitle: s.seo_title || "", metaDescription: s.meta_description || "", primaryKeyword: s.primary_keyword || "", supportingKeywords: s.supporting_keywords || "", longTailKeywords: s.long_tail_keywords || "", articleIdeas: s.article_ideas || "" }));
+  const stores = activeStores.map(s => {
+    const own = coupons.filter(c => c.store === s.name);
+    const discount = bestDiscount(own.map(c => c.discount));
+    return { name: s.name, initial: s.initial, tone: s.tone, discount, cashback: !!discount && own.filter(c => c.discount === discount).every(isCashback), count: own.length ? couponCount(own.length) : "قريباً", websiteUrl: s.website_url, summary: s.summary || "", about: s.about || "", products: s.products || "", shipping: s.shipping || "", payment: s.payment || "", returnsPolicy: s.returns_policy || "", faq: s.faq || "", logoUrl: s.logo_url || "", seoTitle: s.seo_title || "", metaDescription: s.meta_description || "", primaryKeyword: s.primary_keyword || "", supportingKeywords: s.supporting_keywords || "", longTailKeywords: s.long_tail_keywords || "", articleIdeas: s.article_ideas || "" };
+  });
   return { stores, coupons };
 }

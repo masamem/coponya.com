@@ -31,13 +31,13 @@
 .cpn__cta--plain:hover,.cpn__cta.code-peek:hover .code-peek__cover { background:var(--olive-dark); }
 .cpn__cta--plain:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
 
-.cpn__bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 14px; border-top:1px solid rgba(192,192,192,.6); font-size:13px; }
-.cpn__more { display:inline-flex; align-items:center; gap:4px; min-height:32px; padding:0; border:0; color:#1a6eb7; background:transparent; font:inherit; font-size:13px; cursor:pointer; }
+.cpn__bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 14px; border-top:1px solid rgba(192,192,192,.6); font-size:13px; }
+.cpn__more { display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0; border:0; color:#1a6eb7; background:transparent; font:inherit; font-size:13px; cursor:pointer; }
 .cpn__more svg { transition:transform .18s ease; }
 .cpn__more[aria-expanded="true"] svg { transform:rotate(180deg); }
 .cpn__more:hover { text-decoration:underline; }
 .cpn__icons { display:flex; align-items:center; gap:2px; margin-inline-start:auto; }
-.cpn__icons button { display:grid; place-items:center; width:32px; height:32px; padding:0; border:0; border-radius:50%; color:#31343d; background:transparent; cursor:pointer; }
+.cpn__icons button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; color:#31343d; background:transparent; cursor:pointer; }
 .cpn__icons button:hover { background:var(--olive-soft); color:var(--olive); }
 .cpn__icons button.is-on { color:#c95b5b; }
 
@@ -54,9 +54,8 @@
   .cpn__side { width:auto; }
   .cpn__stats--top { display:none; }
   .cpn__stats--bar { display:flex; gap:4px 12px; font-size:12px; }
-  .cpn__bar { padding:5px 10px; gap:8px; }
+  .cpn__bar { padding:1px 6px 1px 10px; gap:8px; }
   .cpn__more { font-size:12px; }
-  .cpn__icons button { width:30px; height:30px; }
   .cpn__cta.code-peek,.cpn__cta--plain { min-height:34px; width:auto; padding:0 14px; border:0; border-radius:5px; background:var(--olive); }
   .cpn__cta.code-peek .code-peek__code { display:none; }
   .cpn__cta.code-peek .code-peek__cover { position:static; display:flex; height:34px; padding:0; clip-path:none; font-size:14px; font-weight:500; background:transparent; }

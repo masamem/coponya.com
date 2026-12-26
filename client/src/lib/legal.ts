@@ -1,3 +1,4 @@
+import { arabicDate } from "./arabicCount";
 // Legal pages and operator details for coponya.com, written for the Saudi E-Commerce Law
 // and its Implementing Regulations (disclosure of the service provider, honest e-advertising)
 // and the Personal Data Protection Law (PDPL, supervised by SDAIA).
@@ -29,7 +30,7 @@ export const operator = {
 export const legalUpdated = "2026-11-09";
 
 export type LegalBlock = string | string[]; // a paragraph, or a bullet list
-export type LegalPage = { title: string; description: string; sections: [string, LegalBlock[]][] };
+export type LegalPage = { title: string; description: string; /** Last change (YYYY-MM-DD) when it differs from legalUpdated. */ updated?: string; sections: [string, LegalBlock[]][] };
 
 /** "العزيزية، الرياض، المملكة العربية السعودية" */
 export function operatorAddress(o = operator): string {
@@ -51,7 +52,7 @@ export function operatorLines(o = operator): string[] {
   ].filter(Boolean) as string[];
 }
 
-const updated = `آخر تحديث: ${legalUpdated}`;
+const updated = `آخر تحديث: ${arabicDate(legalUpdated)}`;
 
 export const legalPages: Record<string, LegalPage> = {
   "/about": {
@@ -128,18 +129,26 @@ export const legalPages: Record<string, LegalPage> = {
   "/privacy": {
     title: "سياسة الخصوصية",
     description: "كيف تتعامل كوبونيا مع بياناتك وتحميها وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية.",
+    updated: "2026-12-26",
     sections: [
       ["", [
         "تحرص كوبونيا [www.coponya.com](/) على خصوصيتك، وتوفّر لك بيئة آمنة للوصول إلى أكواد الخصم والعروض. تشرح هذه السياسة باختصار البيانات التي قد نتعامل معها وكيف نحميها، وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية ونظام التجارة الإلكترونية.",
       ]],
       ["المعلومات التي نجمعها", [
-        "لا تحتاج إلى إنشاء حساب أو تسجيل دخول لاستخدام كوبونيا، ولا نطلب منك:",
+        "تصفح كوبونيا ونسخ الأكواد لا يحتاجان إلى حساب أو بيانات شخصية، ولا نطلب بيانات بطاقتك البنكية أو أي بيانات دفع. تصلنا بياناتك فقط إذا أرسلتها بنفسك:",
         [
-          "اسمك أو رقم جوالك.",
-          "بريدك الإلكتروني.",
-          "بيانات بطاقتك البنكية أو أي بيانات دفع.",
+          "نموذج [تواصل معنا](/contact): الاسم والبريد الإلكتروني ورقم الجوال (اختياري) وموضوع الرسالة ونصها.",
+          "نموذج [أضف متجرك](/submit-coupon): رابط المتجر والاسم والبريد الإلكتروني ورقم الجوال (اختياري) وتفاصيل العرض.",
         ],
-        "بياناتك الشخصية نستخدمها للرد عليك فقط، أما المفضلة وإعداداتك فتُحفظ في متصفحك على جهازك ولا تصل إلينا.",
+        "أما المفضلة والاسم الذي تكتبه في صفحة [حسابي](/account) فتُحفظ في متصفحك على جهازك ولا تصل إلينا، ويمكنك حذفها بمسح بيانات الموقع من المتصفح.",
+        "عند الانتقال إلى متجر من خلال كوبونيا نسجّل عدد النقرات على المتجر والكوبون ووقتها، بدون اسمك أو أي بيانات تعرّف بك.",
+      ]],
+      ["كيف نستخدم بياناتك ومدة حفظها", [
+        [
+          "نستخدم ما ترسله في النماذج للرد عليك ومتابعة طلبك فقط.",
+          "نحتفظ به للمدة اللازمة للرد عليك ومتابعة طلبك، ما لم يُلزمنا النظام بمدة أطول.",
+          "يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها في أي وقت عبر info@coponya.com.",
+        ],
       ]],
       ["ملفات تعريف الارتباط (Cookies)", [
         [
