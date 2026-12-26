@@ -12,7 +12,7 @@ import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
 import CouponDialog from "@/components/CouponDialog";
 import { copyCouponCode } from "@/lib/couponAffiliate";
-import { RevealedCoupon, type CouponReveal } from "@/lib/couponReveal";
+import type { CouponReveal } from "@/lib/couponReveal";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { StoreLogo } from "@/components/StoreLogo";
 import { RiyalAmount } from "@/components/RiyalAmount";
@@ -254,12 +254,10 @@ export default function Home() {
   const couponTrigger = useRef<HTMLElement | null>(null);
   const [revealResult, setRevealResult] = useState<CouponReveal | null>(null);
   const revealing = useRef<(typeof coupons)[number] | null>(null);
-  const [revealedId, setRevealedId] = useState<string | null>(null);
   const showCoupon = (coupon: (typeof coupons)[number], result: CouponReveal | null) => {
     revealing.current = coupon;
     setRevealResult(result);
     setModalCoupon(coupon);
-    setRevealedId(coupon.id || null);
   };
   // Works like coponsa.com (owner's request, 2026-12-26): "عرض الكوبون" only opens the coupon's
   // window here; "نسخ" inside it copies the code and opens the store in a new tab. Offers
@@ -334,7 +332,7 @@ export default function Home() {
 
   if (location === "/admin") return <Suspense fallback={<p className="container" role="status">جارٍ تحميل لوحة الإدارة…</p>}><Admin /></Suspense>;
   return (
-    <RevealedCoupon.Provider value={revealedId}>
+    <>
     <div dir="rtl" className="app-shell">
       <a className="skip-link" href="#main-content">
         تجاوز إلى المحتوى
@@ -825,6 +823,6 @@ export default function Home() {
 
       <CouponDialog coupon={modalCoupon} revealed={revealResult} onClose={closeCoupon} returnFocusTo={couponTrigger.current}/>
     </div>
-    </RevealedCoupon.Provider>
+    </>
   );
 }
