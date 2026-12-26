@@ -443,9 +443,10 @@ export default function Home() {
             <div>
               <Link href="/stores" aria-current={location === "/stores" ? "page" : undefined}>جميع المتاجر</Link>
               <Link href="/coupons" aria-current={location === "/coupons" ? "page" : undefined}>الكوبونات</Link>
+            </div>
+            <div>
               <Link href="/deals" aria-current={location === "/deals" ? "page" : undefined}>العروض</Link>
               <Link href="/blog" aria-current={location.startsWith("/blog") ? "page" : undefined}>المدونة</Link>
-              <Link href="/favorites" aria-current={location === "/favorites" ? "page" : undefined}>المفضلة</Link>
             </div>
           </div>
         </nav>
