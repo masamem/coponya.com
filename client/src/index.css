@@ -1058,3 +1058,22 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .store-code-card img { width:100%; height:auto; border-radius:16px; border:1px solid var(--line); background:#f3f7f5; aspect-ratio:1200/630; }
 .store-code-card figcaption { font-size:13px; color:var(--muted); text-align:center; }
 .store-article a.store-code-link{font-weight:800;color:var(--olive-dark,#3f5f2a);letter-spacing:.03em;text-underline-offset:3px;cursor:pointer}
+
+/* Footer store codes: two short columns beside the site links. */
+.signature-footer__stores { grid-area:stores; }
+.footer-stores-list { columns:2; column-gap:28px; margin:12px 0 0; padding:0; list-style:none; }
+.footer-stores-list li { break-inside:avoid; padding-bottom:5px; }
+.site-footer .footer-stores-list a { display:inline-block; width:auto; margin:0; font-size:14px; }
+.site-footer .footer-stores-list a:hover { color:#fff; text-decoration:underline; text-underline-offset:4px; }
+@media (min-width:1101px) {
+  .signature-footer__content:has(.signature-footer__stores) { grid-template-columns:minmax(290px,1.2fr) minmax(130px,.6fr) minmax(380px,1.2fr); grid-template-areas:"brand links stores" "social links stores" "disc disc disc" "bottom bottom bottom"; }
+  .signature-footer__stores { padding-top:4px; }
+}
+@media (min-width:701px) and (max-width:1100px) {
+  .signature-footer__content:has(.signature-footer__stores) { grid-template-areas:"brand links" "social links" "stores stores" "disc disc" "bottom bottom"; }
+}
+@media (max-width:700px) {
+  .signature-footer__content:has(.signature-footer__stores) { grid-template-areas:"brand" "social" "links" "stores" "disc" "bottom"; }
+  .footer-stores-list { column-gap:16px; margin-top:14px; }
+  .footer-stores-list li { padding-bottom:9px; }
+}

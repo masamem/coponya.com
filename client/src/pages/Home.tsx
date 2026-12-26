@@ -3,6 +3,7 @@ import { storePath } from "@/lib/storeSlug";
 import PopularStores from "@/components/PopularStores";
 import CategoryStrip from "@/components/CategoryStrip";
 import OperatorFooter from "@/components/OperatorFooter";
+import { footerStoreLinks } from "@/lib/footerStores";
 import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
@@ -201,6 +202,7 @@ function BannerSlideshow() {
 export default function Home() {
   const [location, navigate] = useLocation();
   const { stores, coupons, categories, deals, isLive, loading, error, reload } = useCatalog();
+  const storeLinks = useMemo(() => footerStoreLinks(coupons), [coupons]);
   const [query, setQuery] = useState("");
   const [modalCoupon, setModalCoupon] = useState<
     (typeof coupons)[number] | null
@@ -699,6 +701,14 @@ export default function Home() {
                 <Link href="/about">من نحن</Link><Link href="/privacy">سياسة الخصوصية</Link><Link href="/contact">تواصل معنا</Link><Link href="/submit-coupon">أضف متجرك</Link>
               </div>
             </nav>
+            {storeLinks.length > 0 && (
+              <nav className="signature-footer__stores" aria-labelledby="footer-stores-title">
+                <h2 id="footer-stores-title" className="footer-links-title">أكواد خصم المتاجر</h2>
+                <ul className="footer-stores-list">
+                  {storeLinks.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}
+                </ul>
+              </nav>
+            )}
             <div className="signature-footer__social">            <nav aria-label="حسابات كوبونيا على التواصل الاجتماعي" className="footer-socials">
               <a href="https://www.instagram.com/coponya.sa/" target="_blank" rel="noopener noreferrer" aria-label="كوبونيا على Instagram — يفتح في نافذة جديدة"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M 18.354,4.285 c -0.777,0 -1.406,0.629 -1.406,1.406 s 0.629,1.407 1.406,1.407 s 1.407,-0.629 1.407,-1.407 S 19.132,4.285 18.354,4.285 Z M 12.098,6.089 c -3.259,0 -5.911,2.651 -5.911,5.911 s 2.652,5.911 5.911,5.911 s 5.911,-2.652 5.911,-5.911 S 15.357,6.089 12.098,6.089 Z M 12.098,15.786 c -2.088,0 -3.786,-1.698 -3.786,-3.786 s 1.698,-3.786 3.786,-3.786 s 3.786,1.698 3.786,3.786 S 14.186,15.786 12.098,15.786 Z M 16.791,24 l -9.582,0 c -3.975,0 -7.209,-3.234 -7.209,-7.209 l 0,-9.582 c 0,-3.976 3.234,-7.209 7.209,-7.209 l 9.582,0 c 3.975,0 7.209,3.233 7.209,7.209 l 0,9.582 C 24,20.766 20.766,24 16.791,24 Z M 7.209,2.258 c -2.73,0 -4.951,2.221 -4.951,4.951 l 0,9.582 c 0,2.73 2.221,4.951 4.951,4.951 l 9.582,0 c 2.73,0 4.952,-2.221 4.952,-4.951 l 0,-9.582 c 0,-2.73 -2.222,-4.951 -4.952,-4.951 L 7.209,2.258 Z"/></svg></a>
               <a href="https://www.tiktok.com/@coponya" target="_blank" rel="noopener noreferrer" aria-label="كوبونيا على TikTok — يفتح في نافذة جديدة"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M 22.266,9.71 q -0.295,0.028 -0.59,0.03 c -2.161,0 -4.177,-1.089 -5.36,-2.897 l 0,9.865 c 0,4.027 -3.265,7.292 -7.292,7.292 s -7.292,-3.265 -7.292,-7.292 s 3.264,-7.292 7.292,-7.292 l 0,0 c 0.152,0 0.301,0.014 0.451,0.024 l 0,3.593 c -0.15,-0.018 -0.297,-0.045 -0.451,-0.045 c -2.056,0 -3.722,1.666 -3.722,3.722 s 1.666,3.722 3.722,3.722 s 3.871,-1.62 3.871,-3.676 l 0.036,-16.755 l 3.437,0 c 0.324,3.083 2.81,5.49 5.901,5.716 l 0,3.994"/></svg></a>
