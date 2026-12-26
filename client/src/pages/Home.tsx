@@ -772,7 +772,7 @@ export default function Home() {
             <nav className="signature-footer__links" aria-labelledby="footer-links-title">
               <h2 id="footer-links-title" className="footer-links-title">روابط تهمك</h2>
               <div className="footer-links-list">
-                <Link href="/about">من نحن</Link><Link href="/favorites">المفضلة</Link><Link href="/terms">الشروط والأحكام</Link><Link href="/privacy">سياسة الخصوصية</Link><Link href="/complaints">الشكاوى والمقترحات</Link><Link href="/contact">تواصل معنا</Link><Link href="/submit-coupon">أضف متجرك</Link>
+                <Link href="/about">من نحن</Link><Link href="/privacy">سياسة الخصوصية</Link><Link href="/contact">تواصل معنا</Link><Link href="/submit-coupon">أضف متجرك</Link>
               </div>
             </nav>
             {storeLinks.length > 0 && (
