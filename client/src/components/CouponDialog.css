@@ -1,6 +1,7 @@
 /* Coupon window in Coponya colors: one soft green panel with a "كود"/"عرض" tag in its corner. */
 .code-modal.accessible-modal.cm2 { --cm2-r:24px; display:block; width:min(440px,calc(100% - 24px)); padding:0; border-radius:28px; background:#edf4f1; text-align:center; }
-.cm2__close { position:absolute; top:16px; inset-inline-start:auto; inset-inline-end:18px; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; color:#111; background:transparent; cursor:pointer; }
+/* Above the panel, which fills the whole window and comes later in the page. */
+.cm2__close { position:absolute; z-index:1; top:16px; inset-inline-start:auto; inset-inline-end:18px; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; color:#111; background:transparent; cursor:pointer; }
 .cm2__close:hover { background:#dbe8e2; }
 .cm2__close:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
 
