@@ -2,6 +2,7 @@ import { storePath, storeSlug } from "@/lib/storeSlug";
 import { outboundPath } from "@/lib/outbound";
 import { storeFaq } from "@/lib/storeSeo";
 import { timeAgo } from "@/lib/couponTime";
+import { benefitLabel, discountRank, isCashback } from "@/lib/couponValue";
 import AffiliateDisclosure from "./AffiliateDisclosure";
 import { StoreLogo } from "./StoreLogo";
 import { Link } from "wouter";
@@ -16,16 +17,29 @@ const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","
 /** "ديسمبر 2026" for the current month in Saudi time. */
 export function currentMonthLabel(now = Date.now()) { const d = new Date(now + 3 * 3_600_000); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
 
-export function StoreOverview({store,couponCount,lastVerified}: {store: Store; couponCount: number; lastVerified?: string | null}) {
+/** The store page's heading: what people search for, with the best discount and the month.
+ * Cashback is not a price cut, so its figure stays out of the "كود خصم" wording. */
+export function storeHeading(store: Pick<Store, "name">, couponCount: number, best?: Coupon, multiple = couponCount > 1, now = Date.now()): string {
+  const name = storeArabicName(store.name);
+  if (!couponCount) return `دليل متجر ${name}`;
+  const figure = best?.discount && !isCashback(best) ? ` ${multiple ? "حتى " : ""}${best.discount}` : "";
+  return `${best && !best.code ? "عروض" : "كود خصم"} ${name}${figure} – ${currentMonthLabel(now)}`;
+}
+
+export function StoreOverview({store,couponCount,coupons,lastVerified,onReveal}: {store: Store; couponCount: number; coupons?: Coupon[]; lastVerified?: string | null; onReveal?: (coupon: Coupon) => void}) {
   const checked = timeAgo(lastVerified);
+  const best = (coupons || []).reduce<Coupon | undefined>((top, c) => !top || discountRank(c.discount) > discountRank(top.discount) ? c : top, undefined);
+  // One coupon: the button opens it straight away. Several: it goes to the list to choose from.
+  const only = couponCount === 1 && onReveal ? best : undefined;
   return <header className="store-overview">
     <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"/>
-    <div className="store-overview-copy"><span className="eyebrow">دليل متاجر كوبونيا</span><h1>{couponCount ? `أكواد خصم ${store.name} لشهر ${currentMonthLabel()}` : `دليل متجر ${store.name}`}</h1>
+    <div className="store-overview-copy"><h1>{storeHeading(store, couponCount, best)}</h1>
       <p className="store-overview-reviewed"><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `يراجعها فريق كوبونيا · آخر تحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</p>
       <p>{store.summary||`تصفح كوبونات ${store.name} واقرأ شروط العرض قبل استخدامه.`}</p>
-      <div className="store-overview-actions">{couponCount > 0 && <a href="#store-coupons" className="button button--primary"><Tag size={18}/>{`الكوبونات المتاحة (${couponCount})`}</a>}{store.websiteUrl&&<a className="button button--outline" href={outboundPath(store.name)} target="_blank" rel="noopener noreferrer sponsored">زيارة المتجر<ArrowUpLeft size={18}/></a>}{store.about&&<a href="#store-about" className="text-link"><BookOpen size={17}/>عن المتجر</a>}</div>
+      <div className="store-overview-actions">{only ? <button type="button" className="button button--primary" onClick={() => onReveal!(only)}><Tag size={18} aria-hidden="true"/>{only.code ? "عرض الكوبون" : "اذهب للعرض"}</button> : couponCount > 0 && <a href="#store-coupons" className="button button--primary"><Tag size={18} aria-hidden="true"/>{`الكوبونات المتاحة (${couponCount})`}</a>}{store.about&&<a href="#store-about" className="text-link"><BookOpen size={17} aria-hidden="true"/>عن المتجر</a>}{store.websiteUrl&&<a className="text-link" href={outboundPath(store.name)} target="_blank" rel="noopener noreferrer sponsored">زيارة المتجر<ArrowUpLeft size={17} aria-hidden="true"/></a>}</div>
       {store.websiteUrl && <AffiliateDisclosure/>}
     </div>
+    {best?.discount && <p className="store-overview-deal">{couponCount > 1 && <small>حتى</small>}<strong>{best.discount}</strong><span>{benefitLabel(best)}</span></p>}
   </header>;
 }
 /** Links every coupon code written in the store text: a click opens that coupon's window and
