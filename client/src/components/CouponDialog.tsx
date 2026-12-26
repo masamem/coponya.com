@@ -37,10 +37,12 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  // Like coponsa.com, this button copies the code and opens the store in a new tab.
+  // Like coponsa.com, "نسخ" copies the code and opens the store in a new tab. It is a real link
+  // whenever there is a store to open: browsers that block pop-ups also block window.open,
+  // even on a click, but they still follow a link. So the copy itself opens nothing.
   const copy = async () => {
     if (!coupon?.code) return;
-    const result = await copyCouponCode(coupon);
+    const result = await copyCouponCode(coupon, { open: () => {} });
     setUsed(result);
     if (result.copied) setCopied(true);
     else toast.error("تعذر النسخ. حدد الكود وانسخه يدوياً.");
@@ -90,7 +92,9 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
       {coupon.code ? <div className="cm2__code-wrap">
         <div className="cm2__code">
           <strong dir="ltr" tabIndex={0} aria-label={`كود الخصم ${coupon.code}`}>{coupon.code}</strong>
-          <button type="button" className="cm2__copy" onClick={copy} aria-label={storeUrl ? `نسخ الكود وفتح ${coupon.store} في تبويب جديد` : "نسخ الكود"}>{copied ? "تم النسخ" : "نسخ"}</button>
+          {storeUrl
+            ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__copy" onClick={copy} aria-label={`نسخ الكود وفتح ${coupon.store} في تبويب جديد`}>{copied ? "تم النسخ" : "نسخ"}</a>
+            : <button type="button" className="cm2__copy" onClick={copy}>{copied ? "تم النسخ" : "نسخ"}</button>}
         </div>
         <p className="cm2__copied" role="status" aria-live="polite">{used?.copied ? <><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</> : ""}</p>
       </div> : <p className="cm2__note">لا يحتاج هذا العرض إلى كود، يُطبَّق الخصم لدى المتجر.</p>}
