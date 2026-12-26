@@ -21,26 +21,28 @@ type Vote = "yes" | "no";
 
 export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo }: { coupon: Coupon | null; revealed?: CouponReveal | null; onClose: () => void; returnFocusTo?: HTMLElement | null }) {
   const [copied, setCopied] = useState(false);
+  const [used, setUsed] = useState<CouponReveal | null>(null);
   const [vote, setVote] = useState<Vote | null>(null);
   const voteKey = coupon ? coupon.id || `${coupon.store}:${coupon.code}` : "";
   useEffect(() => {
     setCopied(false);
+    setUsed(null);
     const votes = readSaved<Record<string, Vote>>(VOTES_KEY, {});
     setVote(voteKey && votes && typeof votes === "object" ? votes[voteKey] ?? null : null);
   }, [coupon, voteKey]);
-  useEffect(() => { if (revealed?.copied) setCopied(true); }, [revealed]);
-  // The "copied" note fades after a few seconds, like a tooltip.
+  // The button says "copied" for a few seconds; the note under it stays.
   useEffect(() => {
     if (!copied) return;
     const timer = window.setTimeout(() => setCopied(false), 4000);
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  // Like couponava.com, this button copies the code and opens the store.
+  // Like coponsa.com, this button copies the code and opens the store in a new tab.
   const copy = async () => {
     if (!coupon?.code) return;
-    const { copied } = await copyCouponCode(coupon);
-    if (copied) setCopied(true);
+    const result = await copyCouponCode(coupon);
+    setUsed(result);
+    if (result.copied) setCopied(true);
     else toast.error("تعذر النسخ. حدد الكود وانسخه يدوياً.");
   };
   const answer = (worked: boolean) => {
@@ -88,15 +90,16 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
       {coupon.code ? <div className="cm2__code-wrap">
         <div className="cm2__code">
           <strong dir="ltr" tabIndex={0} aria-label={`كود الخصم ${coupon.code}`}>{coupon.code}</strong>
-          <button type="button" className="cm2__copy" onClick={copy}>{copied ? "تم النسخ" : "نسخ"}</button>
+          <button type="button" className="cm2__copy" onClick={copy} aria-label={storeUrl ? `نسخ الكود وفتح ${coupon.store} في تبويب جديد` : "نسخ الكود"}>{copied ? "تم النسخ" : "نسخ"}</button>
         </div>
-        <p className="cm2__copied" role="status" aria-live="polite">{copied || revealed?.copied ? <><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</> : ""}</p>
+        <p className="cm2__copied" role="status" aria-live="polite">{used?.copied ? <><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</> : ""}</p>
       </div> : <p className="cm2__note">لا يحتاج هذا العرض إلى كود، يُطبَّق الخصم لدى المتجر.</p>}
 
-      <p className="cm2__note">{revealed?.opened ? `فتحنا ${coupon.store} في تبويب آخر. إن لم يظهر لك، استخدم الزر التالي.` : coupon.code ? `انسخ الكود واذهب إلى "${coupon.store}"` : `اذهب إلى "${coupon.store}" لتحصل على العرض`}</p>
+      <p className="cm2__note">{revealed?.opened ? `فتحنا ${coupon.store} في تبويب آخر. إن لم يظهر لك، استخدم الزر التالي.` : used?.opened ? `فتحنا ${coupon.store} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${coupon.store} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${coupon.store}" لتحصل على العرض`}</p>
 
-      {storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
-        : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {coupon.store}</Link></Dialog.Close>}
+      {/* Coupons with a code reach the store through "نسخ"; only offers need this button. */}
+      {!coupon.code && (storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
+        : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {coupon.store}</Link></Dialog.Close>)}
       </div>
 
       {coupon.code && !demo && <div className="code-modal__vote cm2__vote">
