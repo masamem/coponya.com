@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestDiscount, couponKey, discountRank, isValidDiscount } from "./couponValue";
+import { benefitLabel, splitTitle, bestDiscount, couponKey, discountRank, isValidDiscount } from "./couponValue";
 
 describe("coupon discount values", () => {
   it("accepts percents, fixed riyal amounts and an empty discount", () => {
@@ -18,5 +18,19 @@ describe("coupon discount values", () => {
   it("keys an offer without a code by its id", () => {
     expect(couponKey({ code: "SAVE", id: "1", store: "s", title: "t" })).toBe("SAVE");
     expect(couponKey({ code: "", id: "1", store: "s", title: "t" })).toBe("1");
+  });
+});
+
+describe("cashback and repeated titles", () => {
+  const noon = { title: "استرداد نقدي 10% من نون بحد أقصى 75 ريال", discount: "10%" };
+  const siraj = { title: "خصم 10% على مشترياتك من سراج", discount: "10%" };
+  it("labels cashback as cashback, not a discount", () => {
+    expect(benefitLabel(noon)).toBe("استرداد نقدي");
+    expect(benefitLabel(siraj)).toBe("خصم");
+  });
+  it("drops the figure from the title only when the title starts with it", () => {
+    expect(splitTitle(siraj)).toEqual({ lead: "خصم 10% ", rest: "على مشترياتك من سراج" });
+    expect(splitTitle(noon).rest).toBe("من نون بحد أقصى 75 ريال");
+    expect(splitTitle({ title: "تسوّق من مفتاحي", discount: "" }).rest).toBe("تسوّق من مفتاحي");
   });
 });

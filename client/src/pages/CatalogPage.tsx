@@ -13,11 +13,15 @@ import { useEffect, useState } from "react";
 import { pages } from "@/lib/pageInfo";
 import { Link } from "wouter";
 import { isRecent } from "@/lib/couponTime";
-import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, CalendarCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Mail, type LucideIcon } from "lucide-react";
+import { arabicDate, couponCount, newOfferCount, offerCount, storeCount } from "@/lib/arabicCount";
+import { canonicalPath } from "@/lib/routeMetadata";
+import AffiliateDisclosure from "@/components/AffiliateDisclosure";
+import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, CalendarCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Clock3, Mail, type LucideIcon } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
 import {
   type Coupon,
   matchesSearch,
+  searchItems,
   readSaved,
   saveLocal,
 } from "@/lib/catalog";
@@ -55,7 +59,7 @@ const faqs = [
 const styledLegalIcons: Record<string, Record<string, LucideIcon>> = {
   "/about": { "كوبونيا": Tag, "ما تقدّمه كوبونيا": BadgeCheck, "أهدافنا": Target },
   "/privacy": {
-    "المعلومات التي نجمعها": Database, "ملفات تعريف الارتباط (Cookies)": Cookie,
+    "المعلومات التي نجمعها": Database, "كيف نستخدم بياناتك ومدة حفظها": Clock3, "ملفات تعريف الارتباط (Cookies)": Cookie,
     "روابط المتاجر الخارجية": ExternalLink, "تحديثات السياسة": RefreshCw, "تواصل معنا": Mail,
   },
 };
@@ -71,7 +75,7 @@ function LegalContent({ page, icons, showTitle, showUpdated = true }: { page: Le
   return (
     <div className={`content-panel legal-content${icons ? " legal-content--about" : ""}`}>
       {showTitle && <h1 className="legal-title">{page.title}</h1>}
-      {showUpdated && <p className="legal-updated">آخر تحديث: {legalUpdated}</p>}
+      {showUpdated && <p className="legal-updated">آخر تحديث: {arabicDate(page.updated || legalUpdated)}</p>}
       {page.sections.map(([heading, blocks]) => (
         <section key={heading}>
           {heading && (() => { const Icon = icons?.[heading]; return Icon
@@ -261,10 +265,11 @@ export default function CatalogPage({
   const livePages: Record<string, [string,string]> = {
     "/deals": ["عروض تستحقّ المشاهدة", "اكتشف العروض والكوبونات، وتعرّف على التفاصيل قبل التسوق."],
   };
+  const emptyCategory = !!categoryDetail && !loading && !coupons.some((c) => c.category === categoryDetail[0]);
   const info = store
     ? [store.name, isLive ? "الكوبونات المتاحة لهذا المتجر وشروط استخدامها." : "الكوبونات والعروض المتاحة لهذا المتجر التجريبي."]
     : categoryDetail
-      ? [categoryDetail[0], "تصفح الكوبونات المتاحة في هذا التصنيف."]
+      ? [categoryDetail[0], emptyCategory ? "قريباً: نضيف كوبونات هذا التصنيف هنا فور توفرها." : "تصفح الكوبونات المتاحة في هذا التصنيف."]
       : (loading && location.startsWith("/stores/") ? ["جارٍ تحميل المتجر", "نحمّل معلومات المتجر وكوبوناته…"] : (isLive && livePages[location]) || pages[location]);
   useEffect(() => {
     const metadata = store ? storeMetadata(store) : {
@@ -272,15 +277,19 @@ export default function CatalogPage({
       description: `${info?.[0] || "كوبونيا"}: ${info?.[1] || "تصفح المتاجر والكوبونات والعروض."}`,
     };
     applyPageMetadata(metadata.title, metadata.description, location, {
-      noindex: !info || ["/favorites", "/account", "/report"].includes(location) || !!store && !isLive,
+      canonical: canonicalPath(location),
+      noindex: !info || emptyCategory || ["/favorites", "/account", "/report"].includes(location) || !!store && !isLive,
       structuredData: store && isLive ? storeStructuredData(store, window.location.origin) : undefined,
     });
-  }, [location, isLive, store, info?.[0], info?.[1]]);
+  }, [location, isLive, store, info?.[0], info?.[1], emptyCategory]);
   const isDirectory = location === "/coupons" || location === "/categories";
   const isCoupons =
     location === "/favorites" ||
     !!store ||
     !!categoryDetail;
+  // The toolbar's category list starts on the page's own category; picking another one opens its page.
+  const pageCategory = categoryDetail?.[0];
+  const hasFilters = !!query.trim() || category !== "all" || storeCats.length > 0;
   const filtered = coupons
     .filter(
       (c) =>
@@ -307,15 +316,18 @@ export default function CatalogPage({
     ? stores
         .filter((s) => s.name !== store.name)
         .map((s) => ({ s, overlap: coupons.filter((c) => c.store === s.name && storeCategories.has(c.category)).length }))
+        .filter(({ overlap }) => overlap > 0)
         .sort((a, b) => b.overlap - a.overlap || Number(!!b.s.logoUrl) - Number(!!a.s.logoUrl))
         .slice(0, 6)
         .map(({ s }) => s)
     : [];
+  const couponsOf = (name: string) => coupons.filter((c) => c.store === name).length;
   const storeCodes = storeCoupons.filter((c) => !!c.code).length;
   const popularStores = store
     ? stores
         .filter((s) => s.name !== store.name)
         .map((s) => ({ s, n: coupons.filter((c) => c.store === s.name).length }))
+        .filter(({ n }) => n > 0)
         .sort((a, b) => b.n - a.n)
         .slice(0, 5)
         .map(({ s }) => s)
@@ -353,7 +365,7 @@ export default function CatalogPage({
       {isCoupons && (
         <>
           {store&&<h2 id="store-coupons" className="store-section-title">كوبونات {store.name}</h2>}
-          {!store && <div className="catalog-toolbar">
+          {!store && !emptyCategory && <div className="catalog-toolbar">
             <label className="catalog-search">
               <Search size={20} />
               <input
@@ -365,30 +377,32 @@ export default function CatalogPage({
               />
             </label>
             <label className="filter-label">
-              <SlidersHorizontal size={17} />
+              <span><SlidersHorizontal size={17} aria-hidden="true" /> التصنيف</span>
               <select
-                aria-label="التصنيف"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
+                value={pageCategory || category}
+                onChange={(e) => {
+                  if (!pageCategory) setCategory(e.target.value);
+                  else navigate(e.target.value === "all" ? "/coupons" : `/categories/${encodeURIComponent(e.target.value)}`);
+                }}
               >
                 <option value="all">كل التصنيفات</option>
-                {categories.map((c) => (
+                {categories.filter((c) => c[0] === pageCategory || coupons.some((coupon) => coupon.category === c[0])).map((c) => (
                   <option key={c[0]}>{c[0]}</option>
                 ))}
               </select>
             </label>
-            <select
-              aria-label="ترتيب الكوبونات"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-            >
-              <option value="default">الترتيب الافتراضي</option>
-              <option value="discount">الأعلى خصماً</option>
-            </select>
+            <label className="filter-label">
+              <span>الترتيب</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                <option value="default">الأحدث</option>
+                <option value="discount">الأعلى خصماً</option>
+              </select>
+            </label>
           </div>}
-          <p className="results-count results-summary" aria-live="polite">
-            <span><BadgeCheck size={16} aria-hidden="true" /> {filtered.length === 1 ? "عرض واحد متاح" : `${filtered.length} عروض متاحة`}</span>
-            {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {addedThisWeek === 1 ? "عرض جديد هذا الأسبوع" : `${addedThisWeek} عروض جديدة هذا الأسبوع`}</span>}
+          {filtered.length > 0 && isLive && !store && <AffiliateDisclosure />}
+          <p className="results-count results-summary" aria-live="polite" hidden={!filtered.length}>
+            <span><BadgeCheck size={16} aria-hidden="true" /> {offerCount(filtered.length)}</span>
+            {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {`${newOfferCount(addedThisWeek)} هذا الأسبوع`}</span>}
           </p>
           <div className="coupon-grid">
             {shown.map((c) => (
@@ -408,22 +422,23 @@ export default function CatalogPage({
               <h2>
                 {location === "/favorites" && !favorites.length
                   ? "لم تحفظ أي كوبون بعد"
-                  : store ? "لا توجد كوبونات متاحة لهذا المتجر حالياً" : "لا توجد كوبونات مطابقة"}
+                  : hasFilters ? "لا توجد كوبونات مطابقة" : store || emptyCategory ? "الكوبونات قريباً" : "لا توجد كوبونات متاحة"}
               </h2>
               <p>
                 {location === "/favorites" && !favorites.length
                   ? "اضغط على القلب بجانب الكوبون لإضافته هنا."
-                  : store ? "يمكنك قراءة دليل المتجر أدناه أو تصفح كوبونات المتاجر الأخرى." : "جرّب كلمة أخرى أو تصنيفاً مختلفاً."}
+                  : hasFilters ? "جرّب كلمة أخرى أو تصنيفاً مختلفاً." : store ? "لا يوجد كود لهذا المتجر الآن. اقرأ دليل المتجر أدناه أو تصفح كوبونات المتاجر الأخرى." : "لا يوجد كوبون متاح هنا الآن. تصفح التصنيفات الأخرى."}
               </p>
-              <button
+              {hasFilters && <button
                 className="button button--outline"
                 onClick={() => {
                   setQuery("");
                   setCategory("all");
+                  setStoreCats([]);
                 }}
               >
                 مسح البحث والفلاتر
-              </button>
+              </button>}
               <Link className="text-link" href="/coupons">
                 تصفح كل الكوبونات
               </Link>
@@ -437,7 +452,7 @@ export default function CatalogPage({
       </div>
       {location === "/stores" && (
         <>
-          <p className="results-count">{stores.length} متجر · {coupons.length} كوبون متاح</p>
+          <p className="results-count">{`${storeCount(stores.length)} · ${couponCount(coupons.length)}`}</p>
           <label className="catalog-search">
             <Search size={20} />
             <input
@@ -448,17 +463,14 @@ export default function CatalogPage({
               aria-label="ابحث باسم المتجر"
             />
           </label>
-          <label className="filter-label">ترتيب المتاجر
-            <select aria-label="ترتيب المتاجر" value={sort} onChange={e => setSort(e.target.value)}>
+          <label className="filter-label"><span>ترتيب المتاجر</span>
+            <select value={sort} onChange={e => setSort(e.target.value)}>
               <option value="default">حسب الاسم</option><option value="available">الأكثر كوبونات</option>
             </select>
           </label>
           <div className="all-stores">
-            {stores
-              .filter((s) => matchesSearch(s.name, query))
-              .sort((a, b) => sort === "available"
-                ? coupons.filter(c => c.store === b.name).length - coupons.filter(c => c.store === a.name).length
-                : a.name.localeCompare(b.name, "ar"))
+            {searchItems(stores, query, (s) => s.name)
+              .sort((a, b) => Number(!couponsOf(a.name)) - Number(!couponsOf(b.name)) || (sort === "available" ? couponsOf(b.name) - couponsOf(a.name) : 0) || a.name.localeCompare(b.name, "ar"))
               .map((s) => (
                 <Link
                   href={storePath(s.name)}
@@ -468,10 +480,10 @@ export default function CatalogPage({
                   <StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/>
                   <strong>{s.name}</strong>
                   <span>
-                    {coupons.filter((c) => c.store === s.name).length} كوبون
+                    {couponsOf(s.name) ? couponCount(couponsOf(s.name)) : "قريباً"}
                   </span>
                   <small>
-                    تصفح الكوبونات
+                    {couponsOf(s.name) ? "تصفح الكوبونات" : "دليل المتجر"}
                   </small>
                 </Link>
               ))}
@@ -537,7 +549,7 @@ export default function CatalogPage({
           </Link>
         </div>
       )}
-      {legalPages[location] && <LegalContent page={legalPages[location]} icons={styledLegalIcons[location]} showTitle={!!styledLegalIcons[location]} showUpdated={!styledLegalIcons[location]} />}
+      {legalPages[location] && <LegalContent page={legalPages[location]} icons={styledLegalIcons[location]} showTitle={!!styledLegalIcons[location]} showUpdated={location !== "/about"} />}
     </section>
   );
 }

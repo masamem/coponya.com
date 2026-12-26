@@ -1,5 +1,5 @@
 import type { Coupon, Store } from "./catalog";
-import { discountRank } from "./couponValue";
+import { benefitLabel, discountRank } from "./couponValue";
 
 /** Arabic part of "Latin - عربي" store names, else the whole name. */
 export function arabicStoreName(name: string): string {
@@ -21,12 +21,13 @@ export function bestCoupon(coupons: Coupon[]): Coupon | undefined {
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** 1200x630 coupon-ticket picture in Coponya colors, as SVG text for resvg to draw. */
-export function storeImageSvg(store: Pick<Store, "name" | "initial">, coupon: Pick<Coupon, "code" | "discount"> | undefined, logo: string | null): string {
+export function storeImageSvg(store: Pick<Store, "name" | "initial">, coupon: (Pick<Coupon, "code" | "discount"> & Partial<Pick<Coupon, "title" | "description">>) | undefined, logo: string | null): string {
   const name = arabicStoreName(store.name);
   // The full code is shown (the owner's choice, 2026-12-16); long codes get a smaller size to fit the ticket.
   const masked = (coupon?.code || "").trim();
   // The LTR isolate keeps "15%" in its usual order when resvg orders the right-to-left line.
-  const discount = coupon?.discount ? `خصم \u2066${coupon.discount}\u2069` : "عروض حصرية";
+  const label = benefitLabel({ title: coupon?.title || "", description: coupon?.description });
+  const discount = coupon?.discount ? `${label} \u2066${coupon.discount}\u2069` : "عروض حصرية";
   const big = masked || "بدون كود";
   const bigSize = masked ? Math.max(48, Math.min(120, Math.floor(620 / (masked.length * 0.78)))) : 88;
   const logoBlock = logo
@@ -46,8 +47,8 @@ export function storeImageSvg(store: Pick<Store, "name" | "initial">, coupon: Pi
   <circle cx="742" cy="311" r="14" fill="#ffffff"/>
   <path d="M735 311 l5 5 l9 -10" fill="none" stroke="#146b5b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="718" y="322" text-anchor="end" direction="rtl" font-family="Alexandria" font-weight="500" font-size="28" fill="#ffffff">فعّال</text>
-  <rect x="180" y="278" width="230" height="64" rx="32" fill="#ffffff" fill-opacity="0.14"/>
-  <text x="295" y="322" text-anchor="middle" direction="rtl" font-family="Alexandria" font-weight="800" font-size="32" fill="#ffffff">${esc(discount)}</text>
+  <rect x="180" y="278" width="${label === "خصم" ? 230 : 330}" height="64" rx="32" fill="#ffffff" fill-opacity="0.14"/>
+  <text x="${label === "خصم" ? 295 : 345}" y="322" text-anchor="middle" direction="rtl" font-family="Alexandria" font-weight="800" font-size="32" fill="#ffffff">${esc(discount)}</text>
   <text x="600" y="${masked ? 448 : 440}" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="${bigSize}" fill="#ffffff" letter-spacing="6">${esc(big)}</text>
   <text x="600" y="552" text-anchor="middle" direction="rtl" font-family="Alexandria" font-weight="800" font-size="40" fill="#173832">كود خصم ${esc(name)}</text>
   <text x="600" y="590" text-anchor="middle" font-family="Alexandria" font-weight="500" font-size="22" fill="#5f746d">coponya.com</text>

@@ -38,4 +38,10 @@ describe("server route metadata", () => {
     expect(routeMetadata("/nothing-here", stores)).toEqual({ kind: "not-found" });
     expect(routeMetadata("/stores/noon/extra", stores)).toEqual({ kind: "not-found" });
   });
+  it("points /categories at /coupons and keeps empty categories out of the index", () => {
+    expect(routeMetadata("/categories", stores)).toMatchObject({ canonical: "/coupons" });
+    const path = pathFromSegments(["categories", "أزياء"]);
+    expect(routeMetadata(path, stores, [{ category: "أزياء" }])).toMatchObject({ noindex: false });
+    expect(routeMetadata(path, stores, [{ category: "المنزل" }])).toMatchObject({ noindex: true });
+  });
 });

@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Search } from "lucide-react";
 import type { Coupon, Store } from "@/lib/catalog";
+import { benefitLabel, splitTitle } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
 
 /** Store page filter box (coponsa.com style): search plus a checkbox for each category this store has coupons in. */
@@ -22,16 +23,16 @@ export function StoreInfoPanel({ store, codes, offers, similar, popular, coupons
   store: Store; codes: number; offers: number; similar: Store[]; popular: Store[]; coupons: Coupon[]; onReveal: (coupon: Coupon) => void;
 }) {
   return <aside className="store-side store-side--info" aria-label={`معلومات عن ${store.name}`}>
-    <section>
+    {codes + offers > 0 && <section>
       <h2>مقتطفات عن {store.name}</h2>
       <table className="store-side__facts"><tbody>
         <tr><th scope="row">عدد الكوبونات</th><td>{codes}</td></tr>
         <tr><th scope="row">عدد العروض</th><td>{offers}</td></tr>
       </tbody></table>
-    </section>
+    </section>}
     {coupons.length > 0 && <section>
       <h2>كوبونات {store.name}</h2>
-      <ul>{coupons.map(c => <li key={c.id || c.title}><button type="button" onClick={() => onReveal(c)}>{c.discount ? `كود خصم ${c.discount}` : "عرض"}: {c.title}</button></li>)}</ul>
+      <ul>{coupons.map(c => <li key={c.id || c.title}><button type="button" onClick={() => onReveal(c)}>{c.discount ? `${c.code ? "كود " : ""}${benefitLabel(c)} ${c.discount}: ${splitTitle(c).rest}` : `عرض: ${c.title}`}</button></li>)}</ul>
     </section>}
     {similar.length > 0 && <section>
       <h2>كوبونات من متاجر مماثلة</h2>

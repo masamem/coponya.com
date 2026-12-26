@@ -1,0 +1,15 @@
+.article-cover { --c:#146b5b; --bg:#e3f0ec; position:relative; display:grid; place-items:center; width:100%; aspect-ratio:1200/560; overflow:hidden; color:var(--c); background:var(--bg); }
+.article-cover::before,.article-cover::after { content:""; position:absolute; border-radius:50%; background:var(--c); opacity:.09; }
+.article-cover::before { width:46%; aspect-ratio:1; top:-38%; right:-8%; }
+.article-cover::after { width:34%; aspect-ratio:1; bottom:-34%; left:4%; }
+.article-cover__disc { position:relative; z-index:1; display:grid; place-items:center; width:88px; height:88px; border-radius:50%; background:#fff; box-shadow:0 10px 26px rgba(23,56,50,.1); }
+.article-cover__disc svg { width:40px; height:40px; }
+.article-cover--large { border-radius:18px; }
+.article-cover--large .article-cover__disc { width:clamp(96px,16vw,150px); height:clamp(96px,16vw,150px); }
+.article-cover--large .article-cover__disc svg { width:45%; height:45%; }
+.article-cover--sky { --c:#1f6391; --bg:#e2eff8; }
+.article-cover--sand { --c:#7d5b2c; --bg:#f6eddf; }
+.article-cover--rose { --c:#9c4257; --bg:#f9e8ec; }
+.article-cover--lilac { --c:#6d4c96; --bg:#efe8f7; }
+.article-cover--ink { --c:#2c4a5a; --bg:#e6ecef; }
+.article-cover--apricot { --c:#a5560f; --bg:#fff0e3; }

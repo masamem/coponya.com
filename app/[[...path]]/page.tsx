@@ -25,7 +25,7 @@ const getCatalog = cache(async () => {
 const resolve = cache(async (segments?: string[]) => {
   const path = pathFromSegments(segments);
   const catalog = await getCatalog();
-  return { path, catalog, meta: routeMetadata(path, catalog?.stores ?? null) };
+  return { path, catalog, meta: routeMetadata(path, catalog?.stores ?? null, catalog?.coupons ?? null) };
 });
 
 /** Builds the public routes and every active store page at deploy time; others render on first visit. */
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: meta.title,
     description: meta.description,
-    alternates: { canonical: url },
+    alternates: { canonical: siteBrand.origin + (meta.canonical ?? meta.path) },
     robots: meta.noindex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: { siteName: siteBrand.name, title: meta.title, description: meta.description, url, type: meta.ogType, locale: "ar_SA", images },
     twitter: { card: storeImage ? "summary_large_image" : "summary", title: meta.title, description: meta.description, images: storeImage ? [storeImage] : undefined },

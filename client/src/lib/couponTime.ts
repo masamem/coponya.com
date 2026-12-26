@@ -1,14 +1,8 @@
 /** Short Arabic time phrases for coupon cards ("تم التحقق قبل 3 ساعات", "ينتهي خلال 9 أيام"). */
 
-const DAY = 86_400_000;
+import { counted } from "./arabicCount";
 
-// Arabic counted nouns: 1 → singular, 2 → dual, 3–10 → plural, 11+ → singular accusative.
-function counted(n: number, one: string, two: string, few: string, many: string): string {
-  if (n === 1) return one;
-  if (n === 2) return two;
-  if (n >= 3 && n <= 10) return `${n} ${few}`;
-  return `${n} ${many}`;
-}
+const DAY = 86_400_000;
 
 const minutes = (n: number) => counted(n, "دقيقة", "دقيقتين", "دقائق", "دقيقة");
 const hours = (n: number) => counted(n, "ساعة", "ساعتين", "ساعات", "ساعة");

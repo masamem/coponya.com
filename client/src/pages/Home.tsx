@@ -1,4 +1,7 @@
-import { couponKey } from "@/lib/couponValue";
+import { benefitLabel, couponKey, splitTitle } from "@/lib/couponValue";
+import { couponCount, storeCount } from "@/lib/arabicCount";
+import { BackToTop } from "@/components/BackToTop";
+import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { storePath } from "@/lib/storeSlug";
 import PopularStores from "@/components/PopularStores";
 import CategoryStrip from "@/components/CategoryStrip";
@@ -8,7 +11,6 @@ import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
 import CouponDialog, { type CouponReveal } from "@/components/CouponDialog";
-import { couponCopyOpensUrl } from "@/lib/couponAffiliate";
 import { copyCouponCode } from "@/lib/couponAffiliate";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { StoreLogo } from "@/components/StoreLogo";
@@ -22,7 +24,7 @@ import CatalogPage from "./CatalogPage";
 import { CouponCard } from "@/components/CouponCard";
 import { useCatalog } from "@/contexts/CatalogContext";
 const Admin = lazy(() => import("./Admin"));
-import { matchesSearch, readSaved, saveLocal } from "@/lib/catalog";
+import { readSaved, saveLocal, searchItems, searchRank } from "@/lib/catalog";
 import {
   ArrowUpLeft,
   BadgeCheck,
@@ -108,12 +110,13 @@ const promoBanners = [
     href: "/stores/noon",
     desktop: "/brand/banners/coponya-noon-ring-desktop.webp?v=1",
     mobile: "/brand/banners/coponya-noon-ring-mobile.webp?v=1",
-    alt: "كود خصم نون على كوبونيا — استرداد نقدي 10% بحد أقصى 75 ريال بالكود CPY10، ينتهي 31 ديسمبر 2026. انسخ كود نون",
+    alt: "كود خصم نون على كوبونيا — استرداد نقدي 10% بحد أقصى 75 ريال بالكود CPY10، ينتهي 31 ديسمبر 2026. افتح صفحة كوبونات نون",
   },
 ];
 
 function PromoBanners() {
   const [active, setActive] = useState(0);
+  const step = (by: number) => setActive((current) => (current + by + promoBanners.length) % promoBanners.length);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -134,10 +137,14 @@ function PromoBanners() {
         </Link>
       ))}
       </div>
-      <div className="promo-slider__dots" role="group" aria-label="اختيار البنر">
-        {promoBanners.map((banner, index) => (
-          <button key={banner.href} type="button" aria-label={`البنر ${index + 1}`} aria-current={active === index ? "true" : undefined} onClick={() => setActive(index)} />
-        ))}
+      <div className="promo-slider__controls" role="group" aria-label="اختيار البنر">
+        <button type="button" className="promo-slider__arrow" aria-label="البنر السابق" onClick={() => step(-1)}><ChevronRight size={20} aria-hidden="true" /></button>
+        <div className="promo-slider__dots">
+          {promoBanners.map((banner, index) => (
+            <button key={banner.href} type="button" aria-label={`البنر ${index + 1}`} aria-current={active === index ? "true" : undefined} onClick={() => setActive(index)} />
+          ))}
+        </div>
+        <button type="button" className="promo-slider__arrow" aria-label="البنر التالي" onClick={() => step(1)}><ChevronLeft size={20} aria-hidden="true" /></button>
       </div>
     </div>
   );
@@ -218,6 +225,17 @@ export default function Home() {
     setFavoritesLoaded(true);
   }, []);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
   useEffect(() => {
     if (favoritesLoaded) saveLocal("sahm-favorites", favorites);
   }, [favorites, favoritesLoaded]);
@@ -235,22 +253,10 @@ export default function Home() {
   const couponTrigger = useRef<HTMLElement | null>(null);
   const [revealResult, setRevealResult] = useState<CouponReveal | null>(null);
   const revealing = useRef<(typeof coupons)[number] | null>(null);
-  // The code stays hidden until this click. For real coupons the same click copies the code
-  // and opens the store's affiliate link (through /go) in a new tab, while the code stays
-  // shown here so the shopper can come back and copy it again.
+  // For real coupons this click copies the code and opens the store's affiliate link (through
+  // /go) in a new tab, while the coupon's window stays open here with the code and the "copied"
+  // confirmation (owner's decision, 2026-12-26).
   const openCoupon = (coupon: (typeof coupons)[number]) => {
-    // Like coupons.com: this page reopens in a new tab with the coupon's window open
-    // (?coupon=<id>), and this tab goes on to the store through /go. If the browser blocks
-    // the new tab, fall back to showing the window here and opening the store in a new tab.
-    const storeUrl = couponCopyOpensUrl(coupon);
-    if (storeUrl && coupon.id) {
-      const here = new URL(window.location.href);
-      here.searchParams.set("coupon", coupon.id);
-      here.hash = "";
-      if (coupon.code) navigator.clipboard?.writeText(coupon.code).catch(() => {});
-      const tab = window.open(here.toString(), "_blank");
-      if (tab) { window.location.assign(storeUrl); return; }
-    }
     couponTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     revealing.current = coupon;
     setRevealResult(null);
@@ -279,21 +285,32 @@ export default function Home() {
     window.setTimeout(() => document.getElementById("discovery-search")?.focus(), 100);
   };
 
-  const filteredCoupons = useMemo(
-    () =>
-      query.trim()
-        ? coupons.filter((coupon) =>
-            matchesSearch(
-              `${coupon.store} ${coupon.title} ${coupon.code}`,
-              query,
-            ),
-          )
-        : coupons,
+  const matchingCoupons = useMemo(
+    () => query.trim() ? searchItems(coupons, query, (c) => c.store, (c) => `${c.title} ${c.code}`) : [],
     [query, coupons],
   );
-  const matchingStores = query.trim()
-    ? stores.filter((store) => matchesSearch(store.name, query))
-    : [];
+  const matchingStores = useMemo(
+    () => query.trim() ? searchItems(stores, query, (store) => store.name) : [],
+    [query, stores],
+  );
+  const perStore = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const c of coupons) counts.set(c.store, (counts.get(c.store) || 0) + 1);
+    return counts;
+  }, [coupons]);
+  const couponsOf = (name: string) => perStore.get(name) || 0;
+  // Stores with something to offer come first; the rest are marked "قريباً".
+  const rankedStores = useMemo(() => [...stores].sort((a, b) => Number(!perStore.get(a.name)) - Number(!perStore.get(b.name))), [stores, perStore]);
+  // Categories without a coupon stay off the homepage until they have one.
+  const shownCategories = useMemo(() => {
+    const names = categories.map(([name]) => name);
+    const filled = names.filter((name) => coupons.some((c) => c.category === name));
+    return filled.length ? filled : names;
+  }, [categories, coupons]);
+  const latestCoupons = useMemo(
+    () => isLive ? [...coupons].sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")).slice(0, 6) : [],
+    [coupons, isLive],
+  );
   const toggleFavorite = (name: string) =>
     setFavorites((current) =>
       current.includes(name)
@@ -333,17 +350,33 @@ export default function Home() {
             </form>
             {query.trim() && (
               <div className="search-discovery">
-                <p role="status">{matchingStores.length} متجر · {filteredCoupons.length} كوبون مطابق</p>
+                <p role="status">{matchingStores.length || matchingCoupons.length ? `${storeCount(matchingStores.length)} · ${couponCount(matchingCoupons.length)}` : "لا توجد نتائج مطابقة. جرّب اسم متجر آخر."}</p>
                 {matchingStores.length > 0 && (
                   <nav aria-label="المتاجر المطابقة للبحث">
-                    {matchingStores.map((store) => (
-                      <Link key={store.name} href={storePath(store.name)}>
-                        <Store size={16} /> {store.name}
+                    {matchingStores.slice(0, 5).map((store) => (
+                      <Link key={store.name} href={storePath(store.name)} className="search-discovery__row">
+                        <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} />
+                        <strong>{store.name}</strong>{" "}
+                        <small>{couponsOf(store.name) ? couponCount(couponsOf(store.name)) : "قريباً"}</small>
                       </Link>
                     ))}
                   </nav>
                 )}
+                {matchingCoupons.length > 0 && (
+                  <ul className="search-discovery__coupons" aria-label="الكوبونات المطابقة للبحث">
+                    {matchingCoupons.slice(0, 4).map((coupon) => (
+                      <li key={couponKey(coupon)}>
+                        <button type="button" className="search-discovery__row" onClick={() => openCoupon(coupon)}>
+                          <Tag size={16} aria-hidden="true" /> <span>{coupon.title}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="search-discovery__actions">
+                <Link className="text-link" href={`/search?q=${encodeURIComponent(query.trim())}`}>عرض كل النتائج</Link>
                 <button className="text-link" onClick={() => setQuery("")}>مسح البحث <X size={14} /></button>
+                </div>
               </div>
             )}
           </div>
@@ -352,6 +385,7 @@ export default function Home() {
               <Search size={24} aria-hidden="true" />
             </button>
             <button
+              ref={menuButton}
               type="button"
               className="topbar__round"
               onClick={() => setMenuOpen(!menuOpen)}
@@ -368,10 +402,9 @@ export default function Home() {
             <div>
               <Link href="/stores" aria-current={location === "/stores" ? "page" : undefined}>جميع المتاجر</Link>
               <Link href="/coupons" aria-current={location === "/coupons" ? "page" : undefined}>الكوبونات</Link>
-            </div>
-            <div>
               <Link href="/deals" aria-current={location === "/deals" ? "page" : undefined}>العروض</Link>
               <Link href="/blog" aria-current={location.startsWith("/blog") ? "page" : undefined}>المدونة</Link>
+              <Link href="/favorites" aria-current={location === "/favorites" ? "page" : undefined}>المفضلة</Link>
             </div>
           </div>
         </nav>
@@ -516,9 +549,9 @@ export default function Home() {
               <PromoBanners />
             </section>
 
-            <CategoryStrip names={categories.map(([name]) => name)} />
+            <CategoryStrip names={shownCategories} />
 
-            <PopularStores stores={stores} />
+            <PopularStores stores={stores.filter((store) => couponsOf(store.name) > 0)} />
 
             <section className="section stores-section">
               <div className="container">
@@ -529,7 +562,7 @@ export default function Home() {
                   href="/stores"
                 />
                 <div className="store-rail">
-                  {stores.map((store) => (
+                  {rankedStores.map((store) => (
                     <Link
                       href={storePath(store.name)}
                       className="store-card"
@@ -550,11 +583,10 @@ export default function Home() {
                       </div>
                       <strong>{store.name}</strong>
                       <span>
-                        {coupons.filter((c) => c.store === store.name).length}{" "}
-                        كوبون
+                        {couponsOf(store.name) ? couponCount(couponsOf(store.name)) : "قريباً"}
                       </span>
                       <small>
-                        {store.discount ? <>خصم يصل إلى <b>{store.discount}</b></> : "عروض متاحة"}
+                        {store.discount ? <>{store.cashback ? "استرداد نقدي يصل إلى" : "خصم يصل إلى"} <b>{store.discount}</b></> : couponsOf(store.name) ? "عروض متاحة" : "دليل المتجر"}
                       </small>
                     </Link>
                   ))}
@@ -574,12 +606,13 @@ export default function Home() {
                     <p>
                       {isLive ? "اقرأ الشروط واختر الكوبون المناسب، واحفظه للوصول إليه بسرعة." : "استكشف الأكواد التجريبية، واحفظ اختياراتك للوصول إليها بسرعة."}
                     </p>
+                    {isLive && <AffiliateDisclosure />}
                   </div>
                   <img src={spotlightUrl} alt="رسوم تجريدية لقسائم التوفير" />
                 </div>
                 <div className="coupon-grid">
-                  {filteredCoupons.length ? (
-                    filteredCoupons.map((coupon) => (
+                  {coupons.length ? (
+                    coupons.map((coupon) => (
                       <CouponCard
                         key={couponKey(coupon)}
                         coupon={coupon}
@@ -600,7 +633,32 @@ export default function Home() {
             </section>
 
 
-            <section className="section deals-section">
+            {latestCoupons.length > 0 && <section className="section deals-section">
+              <div className="container">
+                <SectionHeading
+                  eyebrow="أضيفت مؤخراً"
+                  title="أحدث العروض"
+                  link="مشاهدة كل العروض"
+                  href="/deals"
+                />
+                <div className="latest-grid">
+                  {latestCoupons.map((coupon) => (
+                    <article className="latest-card" key={couponKey(coupon)}>
+                      <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} />
+                      <div className="latest-card__copy">
+                        <Link href={storePath(coupon.store)}>{coupon.store}</Link>
+                        <h3>{coupon.discount && <><b>{coupon.discount} {benefitLabel(coupon)}</b>{" "}</>}{splitTitle(coupon).rest}</h3>
+                      </div>
+                      <button type="button" className="button button--outline button--small" onClick={() => openCoupon(coupon)} aria-label={`عرض ${coupon.code ? "كوبون" : "عرض"} ${coupon.store}`}>
+                        {coupon.code ? "عرض الكوبون" : "اذهب للعرض"}
+                      </button>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>}
+
+            {deals.length > 0 && <section className="section deals-section">
               <div className="container">
                 <SectionHeading
                   eyebrow="فرص لا تفوّت"
@@ -644,7 +702,7 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-            </section>
+            </section>}
 
             <section className="savings-guide" aria-labelledby="savings-guide-title">
               <div className="container">
@@ -672,7 +730,7 @@ export default function Home() {
               </div>
             </section>
 
-            <section className="section"><div className="container"><SectionHeading title="اقرأ قبل أن تتسوق" eyebrow="المدونة" href="/blog" link="كل الأدلة"/><ArticleCards limit={3}/></div></section>
+            <section className="section"><div className="container"><SectionHeading title="اقرأ قبل أن تتسوق" eyebrow="المدونة" href="/blog" link="كل الأدلة"/><ArticleCards limit={3} heading="h3"/></div></section>
             <section className="newsletter-section" data-nosnippet>
               <div className="container newsletter-inner">
                 <div>
@@ -698,7 +756,7 @@ export default function Home() {
             <nav className="signature-footer__links" aria-labelledby="footer-links-title">
               <h2 id="footer-links-title" className="footer-links-title">روابط تهمك</h2>
               <div className="footer-links-list">
-                <Link href="/about">من نحن</Link><Link href="/privacy">سياسة الخصوصية</Link><Link href="/contact">تواصل معنا</Link><Link href="/submit-coupon">أضف متجرك</Link>
+                <Link href="/about">من نحن</Link><Link href="/favorites">المفضلة</Link><Link href="/terms">الشروط والأحكام</Link><Link href="/privacy">سياسة الخصوصية</Link><Link href="/complaints">الشكاوى والمقترحات</Link><Link href="/contact">تواصل معنا</Link><Link href="/submit-coupon">أضف متجرك</Link>
               </div>
             </nav>
             {storeLinks.length > 0 && (
@@ -721,10 +779,12 @@ export default function Home() {
           <p className="footer-tagline">كل طلب فرصة للتوفير. مع كوبونيا تجدون أكواد الخصم والعروض المناسبة لأشهر المتاجر الإلكترونية في السعودية، بخطوات واضحة وبدون تسجيل أو رسوم.</p>
           <OperatorFooter />
           <div className="signature-footer__bottom">
-            <p>جميع الحقوق محفوظة <Link href="/" className="footer-copyright-link">كوبونيا</Link> ©</p>
+            <p>جميع الحقوق محفوظة <Link href="/" className="footer-copyright-link">كوبونيا</Link> © <span suppressHydrationWarning>{new Date().getFullYear()}</span></p>
           </div>
         </div>
-      </footer>  <div className="mobile-bottom-nav">
+      </footer>
+      <BackToTop />
+      <div className="mobile-bottom-nav">
         <Link href="/" aria-current={location === "/" ? "page" : undefined}>
           <Store size={18} />
           <span>الرئيسية</span>
