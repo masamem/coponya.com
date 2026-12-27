@@ -56,9 +56,10 @@
   .cpn__stats--bar { display:flex; gap:4px 12px; font-size:12px; }
   .cpn__bar { padding:1px 6px 1px 10px; gap:8px; }
   .cpn__more { font-size:12px; }
-  .cpn__cta.code-peek,.cpn__cta--plain { min-height:34px; width:auto; padding:0 14px; border:0; border-radius:5px; background:var(--olive); }
-  .cpn__cta.code-peek .code-peek__code { display:none; }
-  .cpn__cta.code-peek .code-peek__cover { position:static; display:flex; height:34px; padding:0; clip-path:none; font-size:14px; font-weight:500; background:transparent; }
+  .cpn__cta--plain { min-height:38px; width:auto; padding:0 14px; border-radius:5px; font-size:14px; font-weight:500; }
+  .cpn__cta.code-peek { width:146px; min-height:38px; border-width:1px; border-radius:5px; }
+  .cpn__cta.code-peek .code-peek__code { width:32px; font-size:16px; }
+  .cpn__cta.code-peek .code-peek__cover { left:22px; padding-left:12px; font-size:14px; font-weight:600; clip-path:polygon(18px 0,100% 0,100% 100%,0 100%); }
 }
 @media (prefers-reduced-motion:reduce) { .cpn,.cpn__more svg { transition:none; } }
 .cpn__code { font-weight:800; color:var(--olive-dark); letter-spacing:.03em; user-select:all; }
