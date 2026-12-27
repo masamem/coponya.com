@@ -8,7 +8,7 @@ import { StoreLogo } from "./StoreLogo";
 import { Link } from "wouter";
 import { BadgeCheck, Clock3, Plus } from "lucide-react";
 import type { Coupon, Store } from "@/lib/catalog";
-import { RichText, renderInline, type CodeLinker } from "@/lib/richText";
+import { RichText, hasSteps, renderInline, type CodeLinker } from "@/lib/richText";
 
 /** The store page's heading: "كود خصم أريج 2027 - الهدايا", with the title year (see titleYear) and
  * the category of its best coupon. The figure is in the badge beside it. */
@@ -42,15 +42,18 @@ function codeLinker(store: Store, coupons: Coupon[] | undefined, onReveal: ((cou
 }
 export function StoreArticle({store,related,coupon,coupons,onReveal}: {store: Store; related: Store[]; coupon?: Coupon; coupons?: Coupon[]; onReveal?: (coupon: Coupon) => void}) {
   const linker = codeLinker(store, coupons, onReveal);
-  const sections = [{id:"store-about",title:`تفاصيل حول ${storeShortName(store.name)} السعودية`,text:store.about},{id:"store-products",title:"المنتجات والأقسام",text:store.products},{id:"store-shipping",title:"الشحن والتوصيل",text:store.shipping},{id:"store-payment",title:"طرق الدفع",text:store.payment},{id:"store-returns",title:"الاستبدال والاسترجاع",text:store.returnsPolicy}].filter(s=>s.text?.trim());
   const faq = storeFaq(store);
   // Without a coupon the code picture and the "how to use it" steps would promise something that isn't there.
   const hasCoupons = !coupons || coupons.length > 0;
+  const name = storeShortName(store.name);
+  const sections = [{id:"store-about",title:hasCoupons ? `ما هو كود خصم ${name} وكيف تستفيد منه؟` : `تفاصيل حول ${name} السعودية`,text:store.about},{id:"store-products",title:"المنتجات والأقسام",text:store.products},{id:"store-shipping",title:"الشحن والتوصيل",text:store.shipping},{id:"store-payment",title:"طرق الدفع",text:store.payment},{id:"store-returns",title:"الاستبدال والاسترجاع",text:store.returnsPolicy}].filter(s=>s.text?.trim());
+  // The ticket follows the steps in the store's own text, or the general steps when it has none.
+  const ticket = hasCoupons ? <figure id="store-code-card" className="store-code-card">{coupon && onReveal ? <a href={outboundPath(store.name, coupon.id)} rel="nofollow sponsored" onClick={e => { e.preventDefault(); onReveal(coupon); }} aria-label={`عرض كوبون ${name}`}><img src={`/store-image/${storeSlug(store.name)}`} alt={`كود خصم ${name}`} width={1200} height={630} loading="lazy" decoding="async"/></a> : <img src={`/store-image/${storeSlug(store.name)}`} alt={`كود خصم ${name}`} width={1200} height={630} loading="lazy" decoding="async"/>}<figcaption>كود خصم {name} على كوبونيا. اضغط "عرض الكوبون" بالأعلى لنسخ الكود وفتح المتجر.</figcaption></figure> : null;
+  const ticketInAbout = hasSteps(store.about);
   return <div className="store-guide-layout store-guide-layout--single">
     <article className="store-article" aria-label={`دليل ${storeShortName(store.name)}`}>
-      {hasCoupons && <section id="store-code-card"><h2>ما هو كود خصم {storeShortName(store.name)} وكيف تستفيد منه؟</h2><figure className="store-code-card">{coupon && onReveal ? <a href={outboundPath(store.name, coupon.id)} rel="nofollow sponsored" onClick={e => { e.preventDefault(); onReveal(coupon); }} aria-label={`عرض كوبون ${storeShortName(store.name)}`}><img src={`/store-image/${storeSlug(store.name)}`} alt={`كود خصم ${storeShortName(store.name)}`} width={1200} height={630} loading="lazy" decoding="async"/></a> : <img src={`/store-image/${storeSlug(store.name)}`} alt={`كود خصم ${storeShortName(store.name)}`} width={1200} height={630} loading="lazy" decoding="async"/>}<figcaption>كود خصم {storeShortName(store.name)} على كوبونيا. اضغط "عرض الكوبون" بالأعلى لنسخ الكود وفتح المتجر.</figcaption></figure></section>}
-      {sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><RichText text={s.text!} linker={linker}/></section>)}
-      {hasCoupons && <section id="store-how"><h2>كيف تستخدم كوبون {storeShortName(store.name)}؟</h2><ol><li>اختر كوبوناً متاحاً واقرأ شروطه وتاريخ انتهائه.</li><li>انسخ الكود وانتقل إلى موقع المتجر.</li><li>أضف المنتجات المشمولة بالعرض إلى السلة.</li><li>أدخل الكود في خانة الخصم عند الدفع، وتأكد من تغير الإجمالي قبل إتمام الطلب.</li></ol><p className="store-guide-note">قبول الكود يعتمد على شروط المتجر والمنتجات والطلب. راجع سياسة المتجر الحالية قبل الشراء.</p></section>}
+      {sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><RichText text={s.text!} linker={linker} afterSteps={s.id === "store-about" ? ticket : undefined}/></section>)}
+      {hasCoupons && <section id="store-how"><h2>كيف تستخدم كوبون {storeShortName(store.name)}؟</h2><ol><li>اختر كوبوناً متاحاً واقرأ شروطه وتاريخ انتهائه.</li><li>انسخ الكود وانتقل إلى موقع المتجر.</li><li>أضف المنتجات المشمولة بالعرض إلى السلة.</li><li>أدخل الكود في خانة الخصم عند الدفع، وتأكد من تغير الإجمالي قبل إتمام الطلب.</li></ol>{!ticketInAbout && ticket}<p className="store-guide-note">قبول الكود يعتمد على شروط المتجر والمنتجات والطلب. راجع سياسة المتجر الحالية قبل الشراء.</p></section>}
       {faq.length>0&&<section id="store-faq"><h2>الأسئلة الشائعة عن {storeShortName(store.name)}</h2><div className="faq-list faq-accordion">{faq.map((f,i)=><details key={i}><summary><span>{f.question}</span><Plus size={18} aria-hidden="true"/></summary><p>{renderInline(f.answer, linker)}</p></details>)}</div></section>}
       {related.length>0&&<section id="store-similar"><h2>متاجر مشابهة</h2><div className="store-related">{related.map(s=><Link key={s.name} href={storePath(s.name)} className="store-related-card"><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{storeShortName(s.name)}</strong><span>{s.count}</span></Link>)}</div></section>}
     </article>
