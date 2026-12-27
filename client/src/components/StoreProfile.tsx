@@ -25,7 +25,6 @@ export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: 
     <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"/>
     <div className="store-overview-copy"><h1>{storeHeading(store, best)}</h1>
       <p className="store-overview-reviewed"><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `يراجعها فريق كوبونيا · آخر تحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</p>
-      <p>{store.summary||`تصفح كوبونات ${storeShortName(store.name)} واقرأ شروط العرض قبل استخدامه.`}</p>
     </div>
     {best?.discount && <p className="store-overview-deal">{couponCount > 1 && <small>حتى</small>}<strong>{best.discount}</strong><span>{benefitLabel(best)}</span></p>}
   </header>;
