@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 /** A block of store-guide text, as written in the admin: plain paragraphs separated by blank
  * lines, plus a small Markdown subset so a store guide can carry the structure of a long-form
@@ -115,13 +115,21 @@ export function renderInline(text: string, linker?: CodeLinker): ReactNode[] {
   return out;
 }
 
-export function RichText({ text, linker }: { text: string; linker?: CodeLinker }) {
-  return <>{parseRichText(text).map((block, i) => {
+/** Whether the text has numbered steps, i.e. a place for RichText's `afterSteps`. */
+export function hasSteps(text = "") {
+  return parseRichText(text).some(block => block.type === "ol");
+}
+
+/** `afterSteps` is placed right after the first numbered list (the "how to use the code" steps). */
+export function RichText({ text, linker, afterSteps }: { text: string; linker?: CodeLinker; afterSteps?: ReactNode }) {
+  const blocks = parseRichText(text);
+  const steps = afterSteps ? blocks.findIndex(block => block.type === "ol") : -1;
+  return <>{blocks.map((block, i) => {
     switch (block.type) {
       case "h3": return <h3 key={i}>{renderInline(block.text, linker)}</h3>;
       case "p": return <p key={i}>{renderInline(block.text, linker)}</p>;
       case "ul": return <ul key={i}>{block.items.map((item, j) => <li key={j}>{renderInline(item, linker)}</li>)}</ul>;
-      case "ol": return <ol key={i}>{block.items.map((item, j) => <li key={j}>{renderInline(item, linker)}</li>)}</ol>;
+      case "ol": return <Fragment key={i}><ol>{block.items.map((item, j) => <li key={j}>{renderInline(item, linker)}</li>)}</ol>{i === steps && afterSteps}</Fragment>;
       case "table": return <div key={i} className="store-table-wrap"><table className="store-table">
         {block.head.length > 0 && <thead><tr>{block.head.map((cell, j) => <th key={j} scope="col">{renderInline(cell, linker)}</th>)}</tr></thead>}
         <tbody>{block.rows.map((row, j) => <tr key={j}>{row.map((cell, k) => <td key={k}>{renderInline(cell, linker)}</td>)}</tr>)}</tbody>
