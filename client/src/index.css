@@ -1183,7 +1183,10 @@ html { scroll-padding-top:168px; }
 .catalog-page--store > .store-overview { border:0; border-radius:0; padding:22px 0 34px; gap:32px; margin-bottom:32px; }
 .catalog-page--store > .store-overview .store-profile-logo { width:148px; height:148px; border-radius:22px; }
 .catalog-page--store > .store-overview h1 { font-size:clamp(23px,3vw,36px); font-weight:700; }
-.catalog-page--store > .store-overview .store-overview-reviewed { margin:0; }
+.catalog-page--store > .store-overview .store-overview-reviewed { flex-wrap:wrap; gap:4px 18px; margin:0; }
+.store-overview-reviewed span { display:inline-flex; align-items:center; gap:6px; }
+.store-overview .store-overview-clicked { font-weight:400; }
+.store-overview .store-overview-reviewed .store-overview-clicked svg { color:inherit; }
 .catalog-page--store > .store-overview .store-overview-deal { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.1); color:#fff; }
 @media(max-width:700px) {
   .catalog-page--store > .breadcrumbs { padding-top:14px; }

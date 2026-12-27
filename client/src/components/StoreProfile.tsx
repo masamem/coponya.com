@@ -6,7 +6,7 @@ import { timeAgo } from "@/lib/couponTime";
 import { benefitLabel, discountRank } from "@/lib/couponValue";
 import { StoreLogo } from "./StoreLogo";
 import { Link } from "wouter";
-import { BadgeCheck, Plus } from "lucide-react";
+import { BadgeCheck, Clock3, Plus } from "lucide-react";
 import type { Coupon, Store } from "@/lib/catalog";
 import { RichText, renderInline, type CodeLinker } from "@/lib/richText";
 
@@ -20,11 +20,12 @@ export function storeHeading(store: Pick<Store, "name">, best?: Pick<Coupon, "co
 
 export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: Store; couponCount: number; coupons?: Coupon[]; lastVerified?: string | null}) {
   const checked = timeAgo(lastVerified);
+  const clicked = timeAgo((coupons || []).map(c => c.lastClickAt || "").sort().pop());
   const best = (coupons || []).reduce<Coupon | undefined>((top, c) => !top || discountRank(c.discount) > discountRank(top.discount) ? c : top, undefined);
   return <header className="store-overview">
     <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"/>
     <div className="store-overview-copy"><h1>{storeHeading(store, best)}</h1>
-      <p className="store-overview-reviewed"><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `يراجعها فريق كوبونيا · آخر تحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</p>
+      <p className="store-overview-reviewed"><span><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `تم التحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</span>{clicked && <>{" "}<span className="store-overview-clicked"><Clock3 size={16} aria-hidden="true"/> {`آخر نقرة ${clicked}`}</span></>}</p>
     </div>
     {best?.discount && <p className="store-overview-deal">{couponCount > 1 && <small>حتى</small>}<strong>{best.discount}</strong><span>{benefitLabel(best)}</span></p>}
   </header>;

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Store } from "@/lib/catalog";
 import * as demo from "@/lib/data";
-import { backendConfigured, backendRequest, type CouponRecord, type StoreRecord } from "@/lib/backend";
+import { backendConfigured, backendRequest, LAST_CLICKS_PATH, type CouponRecord, type LastClickRecord, type StoreRecord } from "@/lib/backend";
 import { mapCatalog } from "@/lib/liveCatalog";
 type Catalog = { stores: Store[]; coupons: typeof demo.coupons; categories: typeof demo.categories; deals: typeof demo.deals; isLive: boolean; loading: boolean; error: string; reload: () => void };
 const Context = createContext<Catalog | null>(null);
@@ -18,7 +18,8 @@ export function CatalogProvider({ children, initial }: { children: ReactNode; in
     Promise.all([
       backendRequest<StoreRecord[]>("/rest/v1/stores?select=*&active=eq.true&order=name", { signal: controller.signal }),
       backendRequest<CouponRecord[]>("/rest/v1/coupons?select=*&published=eq.true&order=created_at.desc", { signal: controller.signal }),
-    ]).then(([stores, coupons]) => { if (!controller.signal.aborted) setData(mapCatalog(stores, coupons)); })
+      backendRequest<LastClickRecord[]>(LAST_CLICKS_PATH, { signal: controller.signal }).catch(() => []),
+    ]).then(([stores, coupons, clicks]) => { if (!controller.signal.aborted) setData(mapCatalog(stores, coupons, undefined, clicks)); })
       .catch(() => { if (!controller.signal.aborted) { setData({ stores: [], coupons: [] }); setError("تعذر تحميل الكوبونات. حاول مجدداً."); } })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
