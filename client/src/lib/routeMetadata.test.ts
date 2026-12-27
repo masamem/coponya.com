@@ -19,7 +19,7 @@ describe("server route metadata", () => {
     const meta = routeMetadata("/stores/noon", stores);
     expect(meta).toMatchObject({ kind: "page", path: "/stores/noon", noindex: false, title: expect.stringMatching(/^كود خصم نون وكوبونات المتجر 20\d\d \| كوبونيا$/) });
     expect(JSON.stringify(meta.kind === "page" && meta.schema)).toContain("FAQPage");
-    expect(routeMetadata(pathFromSegments(["stores", "صيدلية-النهدي"]), stores)).toMatchObject({ kind: "page", title: "عنوان مخصص" });
+    expect(routeMetadata(pathFromSegments(["stores", "صيدلية-النهدي"]), stores)).toMatchObject({ kind: "page", title: expect.stringMatching(/^عنوان مخصص 20\d\d$/) });
   });
   it("redirects legacy full-name store links and 404s unknown stores", () => {
     expect(routeMetadata(pathFromSegments(["stores", "noon - نون"]), stores)).toEqual({ kind: "redirect", to: "/stores/noon" });
