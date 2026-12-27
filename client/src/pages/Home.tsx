@@ -23,6 +23,7 @@ import { Link, useLocation } from "wouter";
 
 import { toast } from "sonner";
 import CatalogPage from "./CatalogPage";
+import { CodePeekButton } from "@/components/CodePeekButton";
 import { CouponCard } from "@/components/CouponCard";
 import { useCatalog } from "@/contexts/CatalogContext";
 const Admin = lazy(() => import("./Admin"));
@@ -664,9 +665,9 @@ export default function Home() {
                         <Link href={storePath(coupon.store)}>{storeShortName(coupon.store)}</Link>
                         <h3>{coupon.discount && <><b>{coupon.discount} {benefitLabel(coupon)}</b>{" "}</>}{splitTitle(coupon).rest}</h3>
                       </div>
-                      <button type="button" className="button button--outline button--small" onClick={() => openCoupon(coupon)} aria-label={`عرض ${coupon.code ? "كوبون" : "عرض"} ${storeShortName(coupon.store)}`}>
-                        {coupon.code ? "عرض الكوبون" : "اذهب للعرض"}
-                      </button>
+                      {coupon.code
+                        ? <CodePeekButton coupon={coupon} onReveal={openCoupon} className="latest-card__cta" label={`عرض كوبون ${storeShortName(coupon.store)}`}/>
+                        : <button type="button" className="button button--outline button--small" onClick={() => openCoupon(coupon)} aria-label={`عرض ${storeShortName(coupon.store)}`}>اذهب للعرض</button>}
                     </article>
                   ))}
                 </div>
