@@ -8,4 +8,4 @@ Use case stylized-concept. Create a single website UI sprite sheet of exactly ei
 
 ## Unified set (December 2026)
 
-`public/brand/category-icons-mint-1.jpg` to `-4.jpg` replace the earlier sheets. All icons share one colour scheme: the same pale mint circle (#DDF3E8), a deep green object, a small orange accent and ivory details. Each sheet is a 4×2 grid of 256px cells; the seventh cell of sheet 4 is a spare graduation cap.
+`public/brand/category-icons-mint-1.jpg` to `-4.jpg` replace the earlier sheets. All icons share one colour scheme: the same pale mint circle (#DDF3E8), a deep green object, a small orange accent and ivory details. Each sheet is a 4×2 grid of 256px cells.

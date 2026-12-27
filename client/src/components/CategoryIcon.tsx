@@ -35,6 +35,7 @@ const categoryArt: Record<string, [sheet: string, position: number]> = {
   "القهوة والمشروبات": [SHEET_4, 3],
   "مستلزمات الرجل": [SHEET_4, 4],
   "الكشتات والرحلات": [SHEET_4, 5],
+  "التعليم والدورات": [SHEET_4, 6],
 };
 
 /** Decorative artwork: the adjacent category name supplies the accessible label. */
