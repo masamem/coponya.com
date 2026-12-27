@@ -1,3 +1,4 @@
+import { storeShortName } from "@/lib/storeName";
 import { useState } from "react";
 import { Heart, Check, User, Clock3, Share2, ChevronDown, Award, Trophy, BadgeCheck } from "lucide-react";
 import { StoreLogo } from "@/components/StoreLogo";
@@ -27,10 +28,11 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = fals
   const expiry = endsIn(coupon.expiresAt);
   const verified = demo ? "" : timeAgo(coupon.verifiedAt);
   const uses = coupon.uses.replace(/\s*شخص$/, "");
-  const label = `إظهار ${coupon.code ? "كود" : "تفاصيل عرض"} ${coupon.store}: ${coupon.title}${opensStore ? `، مع فتح ${coupon.store} في تبويب جديد` : ""}`;
+  const storeName = storeShortName(coupon.store);
+  const label = `إظهار ${coupon.code ? "كود" : "تفاصيل عرض"} ${storeName}: ${coupon.title}${opensStore ? `، مع فتح ${storeName} في تبويب جديد` : ""}`;
   const benefit = benefitLabel(coupon);
   // Every coupon with a code gets the same "how to use" line, with the code shown in full.
-  const howTo = coupon.code ? <>استخدم كود <a href={couponCopyOpensUrl(coupon) || storePath(coupon.store)} rel="nofollow sponsored" className="cpn__code" onClick={e => { e.preventDefault(); onReveal(coupon); }}><bdi dir="ltr">{coupon.code}</bdi></a> للحصول على {coupon.discount ? `${benefit} ${coupon.discount}` : "هذا العرض"} على طلبك من {coupon.store}.</> : null;
+  const howTo = coupon.code ? <>استخدم كود <a href={couponCopyOpensUrl(coupon) || storePath(coupon.store)} rel="nofollow sponsored" className="cpn__code" onClick={e => { e.preventDefault(); onReveal(coupon); }}><bdi dir="ltr">{coupon.code}</bdi></a> للحصول على {coupon.discount ? `${benefit} ${coupon.discount}` : "هذا العرض"} على طلبك من {storeName}.</> : null;
   const { lead, rest } = splitTitle(coupon);
   const showDescription = coupon.description && !(howTo && coupon.description.includes(MASKED_CODE));
   const detailsId = `cpn-details-${(coupon.id || coupon.title).replace(/[^\w-]/g, "").slice(0, 40) || "x"}`;
@@ -49,11 +51,11 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = fals
   </>;
 
   return <article className={`cpn ${best ? "cpn--best" : featured ? "cpn--featured" : ""}`}>
-    {best ? <div className="cpn__banner"><Trophy size={14} aria-hidden="true"/> أفضل عرض في {coupon.store}{demo ? " · تجريبي" : ""}</div> : featured && <div className="cpn__banner"><Award size={14} aria-hidden="true"/> عرض بارز{demo ? " · تجريبي" : ""}</div>}
+    {best ? <div className="cpn__banner"><Trophy size={14} aria-hidden="true"/> أفضل عرض في {storeName}{demo ? " · تجريبي" : ""}</div> : featured && <div className="cpn__banner"><Award size={14} aria-hidden="true"/> عرض بارز{demo ? " · تجريبي" : ""}</div>}
     <div className="cpn__inner">
     <div className="cpn__body">
       <div className="cpn__discount"><strong dir="auto">{coupon.discount || "عرض"}</strong>{" "}<span>{coupon.discount ? benefit : "خاص"}</span></div>
-      <div className="cpn__meta"><span className="cpn__brand"><StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl}/>{coupon.store}</span>{" "}{demo ? <span>عرض تجريبي</span> : verified ? <span><BadgeCheck size={14} aria-hidden="true"/> {`تم التحقق ${verified}`}</span> : coupon.verifiedAt ? <span><BadgeCheck size={14} aria-hidden="true"/> تم التحقق</span> : null}</div>
+      <div className="cpn__meta"><span className="cpn__brand"><StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl}/>{storeName}</span>{" "}{demo ? <span>عرض تجريبي</span> : verified ? <span><BadgeCheck size={14} aria-hidden="true"/> {`تم التحقق ${verified}`}</span> : coupon.verifiedAt ? <span><BadgeCheck size={14} aria-hidden="true"/> تم التحقق</span> : null}</div>
       <h3 className="cpn__title">{lead && <span className="sr-only">{lead}</span>}{rest}</h3>
       <div className="cpn__side">
         <div className="cpn__stats cpn__stats--top">{stats}</div>

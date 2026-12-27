@@ -1,3 +1,4 @@
+import { storeShortName } from "@/lib/storeName";
 import { storePath } from "@/lib/storeSlug";
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -44,7 +45,8 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
   const [linkCopied, setLinkCopied] = useState(false);
   useEffect(() => setLinkCopied(false), [coupon]);
   const shareUrl = coupon && typeof window !== "undefined" ? `${window.location.origin}${storePath(coupon.store)}${coupon.id ? `?coupon=${encodeURIComponent(coupon.id)}` : ""}` : "";
-  const shareText = coupon ? `${coupon.title} من ${coupon.store} على كوبونيا` : "";
+  const storeName = coupon ? storeShortName(coupon.store) : "";
+  const shareText = coupon ? `${coupon.title} من ${storeName} على كوبونيا` : "";
   const copyLink = async () => {
     try { await navigator.clipboard.writeText(shareUrl); setLinkCopied(true); }
     catch { toast.error("تعذر نسخ الرابط. انسخه من الخانة."); }
@@ -58,7 +60,7 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
       <div className="cm2__intro">
       <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} className="cm2__logo"/>
       <Dialog.Title className="cm2__title">{coupon.title}</Dialog.Title>
-      <Dialog.Description className="sr-only">{coupon.description || `تفاصيل عرض ${coupon.store}`}</Dialog.Description>
+      <Dialog.Description className="sr-only">{coupon.description || `تفاصيل عرض ${storeName}`}</Dialog.Description>
       </div>
 
       <div className="cm2__main">
@@ -66,17 +68,17 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
         <div className="cm2__code">
           <strong dir="ltr" tabIndex={0} aria-label={`كود الخصم ${coupon.code}`}>{coupon.code}</strong>
           {storeUrl
-            ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__copy" onClick={copy} aria-label={`نسخ الكود وفتح ${coupon.store} في تبويب جديد`}>{copied ? "تم النسخ" : "نسخ"}</a>
+            ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__copy" onClick={copy} aria-label={`نسخ الكود وفتح ${storeName} في تبويب جديد`}>{copied ? "تم النسخ" : "نسخ"}</a>
             : <button type="button" className="cm2__copy" onClick={copy}>{copied ? "تم النسخ" : "نسخ"}</button>}
         </div>
         <p className="cm2__copied" role="status" aria-live="polite">{used?.copied ? <><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</> : ""}</p>
       </div> : <p className="cm2__note">لا يحتاج هذا العرض إلى كود، يُطبَّق الخصم لدى المتجر.</p>}
 
-      <p className="cm2__note">{revealed?.opened ? `فتحنا ${coupon.store} في تبويب آخر. إن لم يظهر لك، استخدم الزر التالي.` : used?.opened ? `فتحنا ${coupon.store} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${coupon.store} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${coupon.store}" لتحصل على العرض`}</p>
+      <p className="cm2__note">{revealed?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، استخدم الزر التالي.` : used?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${storeName}" لتحصل على العرض`}</p>
 
       {/* Coupons with a code reach the store through "نسخ"; only offers need this button. */}
       {!coupon.code && (storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
-        : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {coupon.store}</Link></Dialog.Close>)}
+        : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {storeName}</Link></Dialog.Close>)}
       </div>
 
       {demo && <p className="cm2__note">مثال توضيحي لتجربة الموقع. لا تستخدم هذا الكود باعتباره عرضاً فعلياً.</p>}

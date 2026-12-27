@@ -6,13 +6,17 @@ import { storePath } from "./storeSlug";
 const store: Store = { name: "متجر عربي", initial: "م", tone: "olive", count: "", discount: "" };
 describe("store SEO", () => {
   it("uses editor overrides, trims them, and falls back for older stores", () => {
-    expect(storeMetadata({ ...store, seoTitle: " عنوان مخصص ", metaDescription: " وصف مخصص " })).toEqual({ title: "عنوان مخصص", description: "وصف مخصص" });
+    expect(storeMetadata({ ...store, seoTitle: " عنوان مخصص ", metaDescription: " وصف مخصص " }, Date.UTC(2027, 1, 1))).toEqual({ title: "عنوان مخصص 2027", description: "وصف مخصص" });
     expect(storeMetadata({ ...store, seoTitle: "  ", summary: "نبذة موجودة" }).description).toBe("نبذة موجودة");
-    expect(storeMetadata(store).title).toContain(store.name);
+    expect(storeMetadata(store).title).toContain("كود خصم عربي");
+  });
+  it("shortens a bilingual name in saved titles", () => {
+    const noon = { ...store, name: "noon - نون", seoTitle: "كود خصم noon - نون وكوبونات المتجر | كوبونيا" };
+    expect(storeMetadata(noon, Date.UTC(2027, 1, 1)).title).toBe("كود خصم نون وكوبونات المتجر 2027 | كوبونيا");
   });
   it("keeps suggestions free of unsupported discount promises", () => {
     const defaults = storeSeoDefaults(store.name);
-    expect(defaults.primaryKeyword).toBe(`كود خصم ${store.name}`);
+    expect(defaults.primaryKeyword).toBe("كود خصم عربي");
     expect(defaults.metaDescription).not.toMatch(/\d+%|مضمون/);
     expect(parseFaq(defaults.faq)).toHaveLength(2);
   });

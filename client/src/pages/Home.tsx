@@ -1,3 +1,4 @@
+import { storeShortName } from "@/lib/storeName";
 import { benefitLabel, couponKey, splitTitle } from "@/lib/couponValue";
 import { couponCount, storeCount } from "@/lib/arabicCount";
 import { BackToTop } from "@/components/BackToTop";
@@ -369,7 +370,7 @@ export default function Home() {
                     {matchingStores.slice(0, 5).map((store) => (
                       <Link key={store.name} href={storePath(store.name)} className="search-discovery__row">
                         <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} />
-                        <strong>{store.name}</strong>{" "}
+                        <strong>{storeShortName(store.name)}</strong>{" "}
                         <small>{couponsOf(store.name) ? couponCount(couponsOf(store.name)) : "قريباً"}</small>
                       </Link>
                     ))}
@@ -595,7 +596,7 @@ export default function Home() {
                         </div>
                         <ChevronLeft size={18} className="store-arrow" />
                       </div>
-                      <strong>{store.name}</strong>
+                      <strong>{storeShortName(store.name)}</strong>
                       <span>
                         {couponsOf(store.name) ? couponCount(couponsOf(store.name)) : "قريباً"}
                       </span>
@@ -660,10 +661,10 @@ export default function Home() {
                     <article className="latest-card" key={couponKey(coupon)}>
                       <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} />
                       <div className="latest-card__copy">
-                        <Link href={storePath(coupon.store)}>{coupon.store}</Link>
+                        <Link href={storePath(coupon.store)}>{storeShortName(coupon.store)}</Link>
                         <h3>{coupon.discount && <><b>{coupon.discount} {benefitLabel(coupon)}</b>{" "}</>}{splitTitle(coupon).rest}</h3>
                       </div>
-                      <button type="button" className="button button--outline button--small" onClick={() => openCoupon(coupon)} aria-label={`عرض ${coupon.code ? "كوبون" : "عرض"} ${coupon.store}`}>
+                      <button type="button" className="button button--outline button--small" onClick={() => openCoupon(coupon)} aria-label={`عرض ${coupon.code ? "كوبون" : "عرض"} ${storeShortName(coupon.store)}`}>
                         {coupon.code ? "عرض الكوبون" : "اذهب للعرض"}
                       </button>
                     </article>

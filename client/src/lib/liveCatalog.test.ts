@@ -24,4 +24,9 @@ describe("public catalog",()=>{
     expect(catalog.coupons[0].code).toBe("");
     expect(catalog.stores[0].discount).toBe("10 ريال");
   });
+  it("adds the last click only to the coupon it belongs to",()=>{
+    const clicks=[{coupon_id:"1",last_click_at:"2026-10-05T10:00:00Z"}];
+    const {coupons}=mapCatalog([store],[coupon,{...coupon,id:"2",code:"OTHER"}],"2026-10-05",clicks);
+    expect(coupons.map(c=>c.lastClickAt)).toEqual(["2026-10-05T10:00:00Z",null]);
+  });
 });

@@ -1,3 +1,4 @@
+import { storeShortName } from "@/lib/storeName";
 import { couponKey, discountRank } from "@/lib/couponValue";
 import { findStoreBySegment, storePath } from "@/lib/storeSlug";
 import { OPEN_COOKIE_SETTINGS } from "@/components/CookieConsent";
@@ -267,7 +268,7 @@ export default function CatalogPage({
   };
   const emptyCategory = !!categoryDetail && !loading && !coupons.some((c) => c.category === categoryDetail[0]);
   const info = store
-    ? [store.name, isLive ? "الكوبونات المتاحة لهذا المتجر وشروط استخدامها." : "الكوبونات والعروض المتاحة لهذا المتجر التجريبي."]
+    ? [storeShortName(store.name), isLive ? "الكوبونات المتاحة لهذا المتجر وشروط استخدامها." : "الكوبونات والعروض المتاحة لهذا المتجر التجريبي."]
     : categoryDetail
       ? [categoryDetail[0], emptyCategory ? "قريباً: نضيف كوبونات هذا التصنيف هنا فور توفرها." : "تصفح الكوبونات المتاحة في هذا التصنيف."]
       : (loading && location.startsWith("/stores/") ? ["جارٍ تحميل المتجر", "نحمّل معلومات المتجر وكوبوناته…"] : (isLive && livePages[location]) || pages[location]);
@@ -333,7 +334,7 @@ export default function CatalogPage({
         .map(({ s }) => s)
     : [];
   return (
-    <section className="catalog-page container">
+    <section className={`catalog-page container${store ? " catalog-page--store" : ""}`}>
       <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
         <span>/</span>
@@ -364,7 +365,7 @@ export default function CatalogPage({
       <div className={store ? "store-layout__main" : "catalog-body"}>
       {isCoupons && (
         <>
-          {store&&<h2 id="store-coupons" className="store-section-title">كوبونات {store.name}</h2>}
+          {store&&<h2 id="store-coupons" className="store-section-title">كوبونات {storeShortName(store.name)}</h2>}
           {!store && !emptyCategory && <div className="catalog-toolbar">
             <label className="catalog-search">
               <Search size={20} />
@@ -470,7 +471,7 @@ export default function CatalogPage({
           </label>
           <div className="all-stores">
             {searchItems(stores, query, (s) => s.name)
-              .sort((a, b) => Number(!couponsOf(a.name)) - Number(!couponsOf(b.name)) || (sort === "available" ? couponsOf(b.name) - couponsOf(a.name) : 0) || a.name.localeCompare(b.name, "ar"))
+              .sort((a, b) => Number(!couponsOf(a.name)) - Number(!couponsOf(b.name)) || (sort === "available" ? couponsOf(b.name) - couponsOf(a.name) : 0) || storeShortName(a.name).localeCompare(storeShortName(b.name), "ar"))
               .map((s) => (
                 <Link
                   href={storePath(s.name)}
@@ -478,7 +479,7 @@ export default function CatalogPage({
                   className="store-card"
                 >
                   <StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/>
-                  <strong>{s.name}</strong>
+                  <strong>{storeShortName(s.name)}</strong>
                   <span>
                     {couponsOf(s.name) ? couponCount(couponsOf(s.name)) : "قريباً"}
                   </span>

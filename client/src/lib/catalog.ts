@@ -10,6 +10,8 @@ export type Coupon = {
   expiresAt?: string | null;
   verifiedAt?: string | null;
   createdAt?: string | null;
+  /** When a shopper last pressed "عرض الكوبون", within the last 30 days. */
+  lastClickAt?: string | null;
   store: string;
   initial: string;
   title: string;

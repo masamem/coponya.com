@@ -1,5 +1,5 @@
 import "server-only";
-import type { CouponRecord, StoreRecord } from "./backend";
+import { LAST_CLICKS_PATH, type CouponRecord, type LastClickRecord, type StoreRecord } from "./backend";
 import { mapCatalog } from "./liveCatalog";
 
 /** How long a rendered page and its catalog stay cached before Next refreshes them (seconds). */
@@ -29,11 +29,13 @@ export type ServerCatalog = ReturnType<typeof mapCatalog>;
 export async function loadCatalog(): Promise<ServerCatalog | null> {
   if (!serverBackendConfigured) return null;
   try {
-    const [stores, coupons] = await Promise.all([
+    const [stores, coupons, clicks] = await Promise.all([
       rest<StoreRecord[]>("/rest/v1/stores?select=*&active=eq.true&order=name"),
       rest<CouponRecord[]>("/rest/v1/coupons?select=*&published=eq.true&order=created_at.desc"),
+      // Optional extra: the catalog must load without it.
+      rest<LastClickRecord[]>(LAST_CLICKS_PATH).catch(() => []),
     ]);
-    return mapCatalog(stores, coupons);
+    return mapCatalog(stores, coupons, undefined, clicks);
   } catch {
     return null;
   }

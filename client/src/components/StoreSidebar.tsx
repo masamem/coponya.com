@@ -1,3 +1,4 @@
+import { storeShortName } from "@/lib/storeName";
 import { Link } from "wouter";
 import { Search } from "lucide-react";
 import type { Coupon, Store } from "@/lib/catalog";
@@ -22,25 +23,25 @@ export function StoreFilterPanel({ query, onQuery, categories, selected, onToggl
 export function StoreInfoPanel({ store, codes, offers, similar, popular, coupons, onReveal }: {
   store: Store; codes: number; offers: number; similar: Store[]; popular: Store[]; coupons: Coupon[]; onReveal: (coupon: Coupon) => void;
 }) {
-  return <aside className="store-side store-side--info" aria-label={`معلومات عن ${store.name}`}>
+  return <aside className="store-side store-side--info" aria-label={`معلومات عن ${storeShortName(store.name)}`}>
     {codes + offers > 0 && <section>
-      <h2>مقتطفات عن {store.name}</h2>
+      <h2>مقتطفات عن {storeShortName(store.name)}</h2>
       <table className="store-side__facts"><tbody>
         <tr><th scope="row">عدد الكوبونات</th><td>{codes}</td></tr>
         <tr><th scope="row">عدد العروض</th><td>{offers}</td></tr>
       </tbody></table>
     </section>}
     {coupons.length > 0 && <section>
-      <h2>كوبونات {store.name}</h2>
+      <h2>كوبونات {storeShortName(store.name)}</h2>
       <ul>{coupons.map(c => <li key={c.id || c.title}><button type="button" onClick={() => onReveal(c)}>{c.discount ? `${c.code ? "كود " : ""}${benefitLabel(c)} ${c.discount}: ${splitTitle(c).rest}` : `عرض: ${c.title}`}</button></li>)}</ul>
     </section>}
     {similar.length > 0 && <section>
       <h2>كوبونات من متاجر مماثلة</h2>
-      <ul>{similar.map(s => <li key={s.name}><Link href={storePath(s.name)}>كوبونات {s.name}</Link></li>)}</ul>
+      <ul>{similar.map(s => <li key={s.name}><Link href={storePath(s.name)}>كوبونات {storeShortName(s.name)}</Link></li>)}</ul>
     </section>}
     {popular.length > 0 && <section>
       <h2>المتاجر الأكثر شعبية</h2>
-      <ul>{popular.map(s => <li key={s.name}><Link href={storePath(s.name)}>كوبونات {s.name}</Link></li>)}</ul>
+      <ul>{popular.map(s => <li key={s.name}><Link href={storePath(s.name)}>كوبونات {storeShortName(s.name)}</Link></li>)}</ul>
     </section>}
   </aside>;
 }
