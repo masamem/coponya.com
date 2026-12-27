@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pathFromSegments, routeMetadata } from "./routeMetadata";
+import { categories, renamedCategories } from "./data";
 import type { Store } from "./catalog";
 
 const stores: Store[] = [
@@ -40,8 +41,16 @@ describe("server route metadata", () => {
   });
   it("points /categories at /coupons and keeps empty categories out of the index", () => {
     expect(routeMetadata("/categories", stores)).toMatchObject({ canonical: "/coupons" });
-    const path = pathFromSegments(["categories", "أزياء"]);
-    expect(routeMetadata(path, stores, [{ category: "أزياء" }])).toMatchObject({ noindex: false });
-    expect(routeMetadata(path, stores, [{ category: "المنزل" }])).toMatchObject({ noindex: true });
+    const path = pathFromSegments(["categories", "الأزياء والملابس"]);
+    expect(routeMetadata(path, stores, [{ category: "الأزياء والملابس" }])).toMatchObject({ noindex: false });
+    expect(routeMetadata(path, stores, [{ category: "المنزل والأثاث" }])).toMatchObject({ noindex: true });
+  });
+  it("moves links to renamed categories to their new address", () => {
+    const names = categories.map(([name]) => name);
+    expect(routeMetadata(pathFromSegments(["categories", "المنزل"]), stores)).toEqual({ kind: "redirect", to: `/categories/${encodeURIComponent("المنزل والأثاث")}` });
+    for (const [old, current] of Object.entries(renamedCategories)) {
+      expect(names).not.toContain(old);
+      expect(names).toContain(current);
+    }
   });
 });

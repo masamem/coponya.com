@@ -179,25 +179,25 @@ function BannerSlideshow() {
                 <p>تعرّف على تفاصيل الكوبون وشروط الاستخدام.</p>
                 <span className="discovery-banner__cta">شاهد كوبونات نون</span>
               </Link>
-              <Link href="/categories/المنزل" className="hero-slide discovery-banner discovery-banner--orange" hidden={active !== 2}>
+              <Link href="/categories/المنزل والأثاث" className="hero-slide discovery-banner discovery-banner--orange" hidden={active !== 2}>
                 <span className="discovery-banner__eyebrow">وقت اللمسات الدافئة</span>
                 <h2>جدّد أجواء بيتك للموسم</h2>
                 <p>قارن الاختيارات وتصفح كوبونات المنزل المتاحة.</p>
                 <span className="discovery-banner__cta">كوبونات المنزل</span>
                 <Store className="discovery-banner__art" aria-hidden="true" />
               </Link>
-              <Link href="/categories/السفر" className="hero-slide discovery-banner discovery-banner--cream" hidden={active !== 3}>
+              <Link href="/categories/الكشتات والرحلات" className="hero-slide discovery-banner discovery-banner--cream" hidden={active !== 3}>
                 <span className="discovery-banner__eyebrow">طلعات وأجواء ألطف</span>
-                <h2>خطّط لرحلتك القادمة بذكاء</h2>
-                <p>استكشف كوبونات السفر وراجع التفاصيل قبل الحجز.</p>
-                <span className="discovery-banner__cta">كوبونات السفر</span>
+                <h2>جهّز كشتتك القادمة بذكاء</h2>
+                <p>استكشف كوبونات الكشتات والرحلات وراجع التفاصيل قبل الشراء.</p>
+                <span className="discovery-banner__cta">كوبونات الكشتات</span>
                 <Heart className="discovery-banner__art" aria-hidden="true" />
               </Link>
 
       <div className="hero-slideshow__controls">
         <button type="button" aria-label="البنر السابق" onClick={() => changeSlide(-1)}><ChevronRight size={18} /></button>
         <div className="hero-slideshow__dots" role="group" aria-label="اختيار البنر">
-          {["اختيارات الموسم", "عرض نون", "المنزل", "السفر"].map((label, index) => (
+          {["اختيارات الموسم", "عرض نون", "المنزل", "الكشتات"].map((label, index) => (
             <button key={label} type="button" aria-label={label} aria-current={active === index ? "true" : undefined} onClick={() => setActive(index)} />
           ))}
         </div>

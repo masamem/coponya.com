@@ -1,5 +1,5 @@
 import { articles } from "./articles";
-import { categories as categoryList } from "./data";
+import { categories as categoryList, currentCategory } from "./data";
 import { pages } from "./pageInfo";
 import { siteBrand, siteBrandStructuredData } from "./siteBrand";
 import { storeMetadata, storeStructuredData } from "./storeSeo";
@@ -68,6 +68,8 @@ export function routeMetadata(path: string, stores: Store[] | null, coupons: Pic
     return { kind: "page", ...meta, path: storePath(store.name), noindex: false, ogType: "website", schema: storeStructuredData(store, siteBrand.origin) };
   }
   if (first === "categories" && detail !== undefined) {
+    const current = currentCategory(detail);
+    if (current !== detail) return { kind: "redirect", to: `/categories/${encodeURIComponent(current)}` };
     const category = categoryList.find(c => c[0] === detail);
     if (!category) return { kind: "not-found" };
     return { kind: "page", title: pageTitle(category[0]), description: `${category[0]}: تصفح الكوبونات المتاحة في هذا التصنيف.`, path, noindex: !!coupons && !coupons.some(c => c.category === category[0]), ogType: "website" };
