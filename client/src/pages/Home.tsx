@@ -313,11 +313,11 @@ export default function Home() {
   const couponsOf = (name: string) => perStore.get(name) || 0;
   // Stores with something to offer come first; the rest are marked "قريباً".
   const rankedStores = useMemo(() => [...stores].sort((a, b) => Number(!perStore.get(a.name)) - Number(!perStore.get(b.name))), [stores, perStore]);
-  // Categories without a coupon stay off the homepage until they have one.
+  // Every category passes through the homepage strip, those with a coupon first.
   const shownCategories = useMemo(() => {
     const names = categories.map(([name]) => name);
     const filled = names.filter((name) => coupons.some((c) => c.category === name));
-    return filled.length ? filled : names;
+    return [...filled, ...names.filter((name) => !filled.includes(name))];
   }, [categories, coupons]);
   const latestCoupons = useMemo(
     () => isLive ? [...coupons].sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")).slice(0, 6) : [],
