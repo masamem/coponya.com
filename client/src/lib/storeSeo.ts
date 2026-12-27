@@ -1,3 +1,4 @@
+import { storeShortName, titleYear, withTitleYear } from "./storeName";
 import type { Store } from "./catalog";
 import { storePath } from "./storeSlug";
 
@@ -17,7 +18,8 @@ export function parseFaq(text = "") {
   }).filter(item => item.question && item.answer);
 }
 
-export function storeSeoDefaults(name: string) {
+export function storeSeoDefaults(fullName: string) {
+  const name = storeShortName(fullName);
   const primaryKeyword = `كود خصم ${name}`;
   return {
     primaryKeyword,
@@ -31,11 +33,13 @@ export function storeSeoDefaults(name: string) {
   };
 }
 
-export function storeMetadata(store: Store) {
+export function storeMetadata(store: Store, now = Date.now()) {
+  // Titles saved from the old suggestions still carry the bilingual name.
+  const short = (text: string) => text.replaceAll(store.name, storeShortName(store.name));
   const defaults = storeSeoDefaults(store.name);
   return {
-    title: store.seoTitle?.trim() || defaults.seoTitle,
-    description: store.metaDescription?.trim() || store.summary?.trim() || defaults.metaDescription,
+    title: withTitleYear(short(store.seoTitle?.trim() || defaults.seoTitle), titleYear(now)),
+    description: short(store.metaDescription?.trim() || store.summary?.trim() || defaults.metaDescription),
   };
 }
 
@@ -55,7 +59,7 @@ export function storeStructuredData(store: Store, origin: string) {
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${origin}/` },
         { "@type": "ListItem", position: 2, name: "المتاجر", item: `${origin}/stores` },
-        { "@type": "ListItem", position: 3, name: store.name, item: url },
+        { "@type": "ListItem", position: 3, name: storeShortName(store.name), item: url },
       ] },
       ...(faq.length ? [{ "@type": "FAQPage", "@id": `${url}#store-faq`, mainEntity: faq.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }] : []),
     ],

@@ -1,3 +1,4 @@
+import { storeShortName } from "@/lib/storeName";
 import { couponKey } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
 import { useEffect, useState } from "react";
@@ -60,7 +61,7 @@ export default function Discovery({ location, favorites, onFavorite, onReveal }:
       </form>
       <p className="results-count" role="status">{query.trim() ? resultCount(count) : "اكتب كلمة للبحث في جميع الأقسام"}</p>
       {foundStores.length + foundCategories.length > 0 && <div className="discovery-columns">
-      {foundStores.length > 0 && <section><h2>المتاجر</h2><div className="discovery-links">{foundStores.map(s => <Link key={s.name} href={storePath(s.name)}><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{s.name}</strong>{" "}<small>{couponsOf(s.name) ? couponCount(couponsOf(s.name)) : "قريباً"}</small></Link>)}</div></section>}
+      {foundStores.length > 0 && <section><h2>المتاجر</h2><div className="discovery-links">{foundStores.map(s => <Link key={s.name} href={storePath(s.name)}><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{storeShortName(s.name)}</strong>{" "}<small>{couponsOf(s.name) ? couponCount(couponsOf(s.name)) : "قريباً"}</small></Link>)}</div></section>}
       {foundCategories.length > 0 && <section><h2>التصنيفات</h2><div className="discovery-links">{foundCategories.map(c => <Link key={c[0]} href={`/categories/${encodeURIComponent(c[0])}`}><CategoryIcon name={c[0]}/><strong>{c[0]}</strong></Link>)}</div></section>}
       </div>}
       {foundCoupons.length > 0 && <><h2>الكوبونات</h2><div className="coupon-grid">{foundCoupons.map(c => <CouponCard key={couponKey(c)} coupon={c} favorite={favorites.includes(couponKey(c))} onFavorite={() => onFavorite(couponKey(c))} onReveal={onReveal}/>)}</div></>}

@@ -1,10 +1,6 @@
+import { storeShortName } from "./storeName";
 import type { Coupon, Store } from "./catalog";
 import { benefitLabel, discountRank } from "./couponValue";
-
-/** Arabic part of "Latin - عربي" store names, else the whole name. */
-export function arabicStoreName(name: string): string {
-  return name.split(" - ").map(p => p.trim()).find(p => /[؀-ۿ]/.test(p)) || name;
-}
 
 /** Shows only the first two characters, so the full code is still reached through Coponya's link. */
 export function maskCode(code: string | null | undefined): string {
@@ -22,7 +18,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt
 
 /** 1200x630 coupon-ticket picture in Coponya colors, as SVG text for resvg to draw. */
 export function storeImageSvg(store: Pick<Store, "name" | "initial">, coupon: (Pick<Coupon, "code" | "discount"> & Partial<Pick<Coupon, "title" | "description">>) | undefined, logo: string | null): string {
-  const name = arabicStoreName(store.name);
+  const name = storeShortName(store.name);
   // The full code is shown (the owner's choice, 2026-12-16); long codes get a smaller size to fit the ticket.
   const masked = (coupon?.code || "").trim();
   // The LTR isolate keeps "15%" in its usual order when resvg orders the right-to-left line.

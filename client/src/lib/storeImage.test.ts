@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arabicStoreName, bestCoupon, maskCode, storeImageSvg } from "./storeImage";
+import { bestCoupon, maskCode, storeImageSvg } from "./storeImage";
 import type { Coupon } from "./catalog";
 
 describe("store image", () => {
@@ -9,8 +9,7 @@ describe("store image", () => {
     expect(maskCode("AB")).toBe("A•••");
     expect(maskCode(null)).toBe("");
   });
-  it("picks the Arabic name and the best coupon with a code", () => {
-    expect(arabicStoreName("Bayte Shop - بيتي شوب")).toBe("بيتي شوب");
+  it("picks the best coupon with a code", () => {
     const c = (code: string, discount: string) => ({ code, discount } as Coupon);
     expect(bestCoupon([c("", "50%"), c("A1", "10%"), c("B2", "20%")])?.code).toBe("B2");
   });

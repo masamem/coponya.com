@@ -1,3 +1,4 @@
+import { storeShortName } from "@/lib/storeName";
 import { useState } from "react";
 import { couponKey, benefitLabel, splitTitle } from "@/lib/couponValue";
 import { offerCount } from "@/lib/arabicCount";
@@ -20,7 +21,7 @@ export default function TopOffers({ onReveal }: { onReveal: (coupon: Coupon) => 
   const [kind, setKind] = useState<"all" | "code" | "offer">("all");
   const [visible, setVisible] = useState(PAGE);
   const all = isLive ? coupons.map(c => ({
-    key: couponKey(c), brand: c.store, title: splitTitle(c).rest, fullTitle: c.title, label: benefitLabel(c) as string,
+    key: couponKey(c), brand: storeShortName(c.store), title: splitTitle(c).rest, fullTitle: c.title, label: benefitLabel(c) as string,
     description: c.description, discount: c.discount, tone: c.tone, category: c.category,
     initial: c.initial, logoUrl: c.logoUrl, coupon: c as Coupon | undefined,
     oldPrice: "", newPrice: "",

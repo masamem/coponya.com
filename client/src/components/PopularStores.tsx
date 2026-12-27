@@ -1,3 +1,4 @@
+import { storeShortName } from "@/lib/storeName";
 import { Link } from "wouter";
 import { StoreLogo } from "@/components/StoreLogo";
 import "./PopularStores.css";
@@ -48,7 +49,7 @@ export default function PopularStores({ stores }: { stores: PopularStore[] }) {
                         <span className="popular-logo">
                           <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} />
                         </span>
-                        <span className="popular-name">{store.name.split(" - ")[0]}</span>
+                        <span className="popular-name">{storeShortName(store.name)}</span>
                       </Link>
                     );
                   })}

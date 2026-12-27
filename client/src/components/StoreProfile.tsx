@@ -1,3 +1,4 @@
+import { storeShortName, titleYear } from "@/lib/storeName";
 import { storePath, storeSlug } from "@/lib/storeSlug";
 import { outboundPath } from "@/lib/outbound";
 import { storeFaq } from "@/lib/storeSeo";
@@ -9,16 +10,12 @@ import { BadgeCheck, Plus } from "lucide-react";
 import type { Coupon, Store } from "@/lib/catalog";
 import { RichText, renderInline, type CodeLinker } from "@/lib/richText";
 
-/** "noon - نون" → "نون": the Arabic part of a bilingual store name, or the name itself. */
-function storeArabicName(name: string) { const ar = name.split(" - ").map(p => p.trim()).find(p => /[\u0600-\u06FF]/.test(p)); return ar || name; }
-
-/** The store page's heading: "كود خصم متجر أريج 2026 - الهدايا", with the year in Saudi time and
+/** The store page's heading: "كود خصم أريج 2027 - الهدايا", with the title year (see titleYear) and
  * the category of its best coupon. The figure is in the badge beside it. */
 export function storeHeading(store: Pick<Store, "name">, best?: Pick<Coupon, "code" | "category">, now = Date.now()): string {
-  const name = storeArabicName(store.name);
+  const name = storeShortName(store.name);
   if (!best) return `دليل متجر ${name}`;
-  const year = new Date(now + 3 * 3_600_000).getUTCFullYear();
-  return `${best.code ? "كود خصم" : "عروض"} ${name} ${year}${best.category ? ` - ${best.category}` : ""}`;
+  return `${best.code ? "كود خصم" : "عروض"} ${name} ${titleYear(now)}${best.category ? ` - ${best.category}` : ""}`;
 }
 
 export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: Store; couponCount: number; coupons?: Coupon[]; lastVerified?: string | null}) {
@@ -28,7 +25,7 @@ export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: 
     <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"/>
     <div className="store-overview-copy"><h1>{storeHeading(store, best)}</h1>
       <p className="store-overview-reviewed"><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `يراجعها فريق كوبونيا · آخر تحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</p>
-      <p>{store.summary||`تصفح كوبونات ${store.name} واقرأ شروط العرض قبل استخدامه.`}</p>
+      <p>{store.summary||`تصفح كوبونات ${storeShortName(store.name)} واقرأ شروط العرض قبل استخدامه.`}</p>
     </div>
     {best?.discount && <p className="store-overview-deal">{couponCount > 1 && <small>حتى</small>}<strong>{best.discount}</strong><span>{benefitLabel(best)}</span></p>}
   </header>;
@@ -45,17 +42,17 @@ function codeLinker(store: Store, coupons: Coupon[] | undefined, onReveal: ((cou
 }
 export function StoreArticle({store,related,coupon,coupons,onReveal}: {store: Store; related: Store[]; coupon?: Coupon; coupons?: Coupon[]; onReveal?: (coupon: Coupon) => void}) {
   const linker = codeLinker(store, coupons, onReveal);
-  const sections = [{id:"store-about",title:`تفاصيل حول ${storeArabicName(store.name)} السعودية`,text:store.about},{id:"store-products",title:"المنتجات والأقسام",text:store.products},{id:"store-shipping",title:"الشحن والتوصيل",text:store.shipping},{id:"store-payment",title:"طرق الدفع",text:store.payment},{id:"store-returns",title:"الاستبدال والاسترجاع",text:store.returnsPolicy}].filter(s=>s.text?.trim());
+  const sections = [{id:"store-about",title:`تفاصيل حول ${storeShortName(store.name)} السعودية`,text:store.about},{id:"store-products",title:"المنتجات والأقسام",text:store.products},{id:"store-shipping",title:"الشحن والتوصيل",text:store.shipping},{id:"store-payment",title:"طرق الدفع",text:store.payment},{id:"store-returns",title:"الاستبدال والاسترجاع",text:store.returnsPolicy}].filter(s=>s.text?.trim());
   const faq = storeFaq(store);
   // Without a coupon the code picture and the "how to use it" steps would promise something that isn't there.
   const hasCoupons = !coupons || coupons.length > 0;
   return <div className="store-guide-layout store-guide-layout--single">
-    <article className="store-article" aria-label={`دليل ${store.name}`}>
-      {hasCoupons && <section id="store-code-card"><h2>ما هو كود خصم {storeArabicName(store.name)} وكيف تستفيد منه؟</h2><figure className="store-code-card">{coupon && onReveal ? <a href={outboundPath(store.name, coupon.id)} rel="nofollow sponsored" onClick={e => { e.preventDefault(); onReveal(coupon); }} aria-label={`عرض كوبون ${storeArabicName(store.name)}`}><img src={`/store-image/${storeSlug(store.name)}`} alt={`كود خصم ${storeArabicName(store.name)}`} width={1200} height={630} loading="lazy" decoding="async"/></a> : <img src={`/store-image/${storeSlug(store.name)}`} alt={`كود خصم ${storeArabicName(store.name)}`} width={1200} height={630} loading="lazy" decoding="async"/>}<figcaption>كود خصم {storeArabicName(store.name)} على كوبونيا. اضغط "عرض الكوبون" بالأعلى لنسخ الكود وفتح المتجر.</figcaption></figure></section>}
+    <article className="store-article" aria-label={`دليل ${storeShortName(store.name)}`}>
+      {hasCoupons && <section id="store-code-card"><h2>ما هو كود خصم {storeShortName(store.name)} وكيف تستفيد منه؟</h2><figure className="store-code-card">{coupon && onReveal ? <a href={outboundPath(store.name, coupon.id)} rel="nofollow sponsored" onClick={e => { e.preventDefault(); onReveal(coupon); }} aria-label={`عرض كوبون ${storeShortName(store.name)}`}><img src={`/store-image/${storeSlug(store.name)}`} alt={`كود خصم ${storeShortName(store.name)}`} width={1200} height={630} loading="lazy" decoding="async"/></a> : <img src={`/store-image/${storeSlug(store.name)}`} alt={`كود خصم ${storeShortName(store.name)}`} width={1200} height={630} loading="lazy" decoding="async"/>}<figcaption>كود خصم {storeShortName(store.name)} على كوبونيا. اضغط "عرض الكوبون" بالأعلى لنسخ الكود وفتح المتجر.</figcaption></figure></section>}
       {sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><RichText text={s.text!} linker={linker}/></section>)}
-      {hasCoupons && <section id="store-how"><h2>كيف تستخدم كوبون {store.name}؟</h2><ol><li>اختر كوبوناً متاحاً واقرأ شروطه وتاريخ انتهائه.</li><li>انسخ الكود وانتقل إلى موقع المتجر.</li><li>أضف المنتجات المشمولة بالعرض إلى السلة.</li><li>أدخل الكود في خانة الخصم عند الدفع، وتأكد من تغير الإجمالي قبل إتمام الطلب.</li></ol><p className="store-guide-note">قبول الكود يعتمد على شروط المتجر والمنتجات والطلب. راجع سياسة المتجر الحالية قبل الشراء.</p></section>}
-      {faq.length>0&&<section id="store-faq"><h2>الأسئلة الشائعة عن {store.name}</h2><div className="faq-list faq-accordion">{faq.map((f,i)=><details key={i}><summary><span>{f.question}</span><Plus size={18} aria-hidden="true"/></summary><p>{renderInline(f.answer, linker)}</p></details>)}</div></section>}
-      {related.length>0&&<section id="store-similar"><h2>متاجر مشابهة</h2><div className="store-related">{related.map(s=><Link key={s.name} href={storePath(s.name)} className="store-related-card"><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{s.name}</strong><span>{s.count}</span></Link>)}</div></section>}
+      {hasCoupons && <section id="store-how"><h2>كيف تستخدم كوبون {storeShortName(store.name)}؟</h2><ol><li>اختر كوبوناً متاحاً واقرأ شروطه وتاريخ انتهائه.</li><li>انسخ الكود وانتقل إلى موقع المتجر.</li><li>أضف المنتجات المشمولة بالعرض إلى السلة.</li><li>أدخل الكود في خانة الخصم عند الدفع، وتأكد من تغير الإجمالي قبل إتمام الطلب.</li></ol><p className="store-guide-note">قبول الكود يعتمد على شروط المتجر والمنتجات والطلب. راجع سياسة المتجر الحالية قبل الشراء.</p></section>}
+      {faq.length>0&&<section id="store-faq"><h2>الأسئلة الشائعة عن {storeShortName(store.name)}</h2><div className="faq-list faq-accordion">{faq.map((f,i)=><details key={i}><summary><span>{f.question}</span><Plus size={18} aria-hidden="true"/></summary><p>{renderInline(f.answer, linker)}</p></details>)}</div></section>}
+      {related.length>0&&<section id="store-similar"><h2>متاجر مشابهة</h2><div className="store-related">{related.map(s=><Link key={s.name} href={storePath(s.name)} className="store-related-card"><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{storeShortName(s.name)}</strong><span>{s.count}</span></Link>)}</div></section>}
     </article>
   </div>;
 }
