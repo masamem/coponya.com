@@ -1,5 +1,5 @@
 // /store-image/<store-slug>: a coupon-ticket picture for a store page (Google Images, link previews).
-// The code is masked, so the full code is still reached through Coponya's own link.
+// The full code is shown (the owner's choice).
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";

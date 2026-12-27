@@ -19,4 +19,12 @@ describe("store image", () => {
     expect(svg).toContain("UYF89");
     expect(svg).toContain("كود خصم بيتي شوب");
   });
+  it("shrinks long codes and never calls a store without coupons active", () => {
+    const store = { name: "Areej - متجر أريج", initial: "Ar" };
+    const size = (code: string) => Number(/font-size="(\d+)" fill="#ffffff">[A-Z0-9]/.exec(storeImageSvg(store, { code, discount: "15%" }, null))![1]);
+    expect(size("COPONYA2026")).toBeLessThan(size("LQYGI"));
+    const empty = storeImageSvg(store, undefined, null);
+    expect(empty).not.toContain("فعّال");
+    expect(empty).not.toContain("كود الخصم");
+  });
 });
