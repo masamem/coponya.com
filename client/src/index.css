@@ -1190,6 +1190,8 @@ html { scroll-padding-top:168px; }
 .catalog-page--store > .store-overview .store-overview-deal { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.1); color:#fff; }
 @media(max-width:700px) {
   .catalog-page--store > .breadcrumbs { padding-top:14px; }
+  .catalog-page--store > .store-overview .store-overview-reviewed { gap:4px 12px; font-size:12.5px; }
+  .store-overview-reviewed span { gap:4px; }
   .catalog-page--store > .store-overview { gap:16px; padding:16px 0 24px; margin-bottom:24px; }
   .catalog-page--store > .store-overview .store-profile-logo { width:104px; height:104px; border-radius:18px; }
   .catalog-page--store > .store-overview .store-overview-deal { align-self:center; min-height:60px; padding:8px 20px; }
