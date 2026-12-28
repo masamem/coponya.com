@@ -335,12 +335,19 @@ export default function CatalogPage({
     : [];
   return (
     <section className={`catalog-page container${store ? " catalog-page--store" : ""}`}>
-      <nav className="breadcrumbs" aria-label="مسار التصفح">
+      {isDirectory ? <header className="directory-hero">
+        <nav className="breadcrumbs" aria-label="مسار التصفح">
+          <Link href="/">الرئيسية</Link>
+          <span>/</span>
+          <span>أقسام الكوبونات</span>
+        </nav>
+        <h1>أقسام الكوبونات</h1>
+      </header> : <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
         <span>/</span>
         {store&&<><Link href="/stores">المتاجر</Link><span>/</span></>}
         <span>{info?.[0] || "الصفحة غير موجودة"}</span>
-      </nav>
+      </nav>}
       {styledLegalIcons[location] || location === "/submit-coupon" || location === "/contact" ? <div className="about-hero">
         <div className="about-hero__brand">
           <Link href="/" className="about-hero__logo-link" aria-label="كوبونيا، الرئيسية"><img className="about-hero__logo" src="/brand/coponya-logo.svg?v=20261030-colors" alt="كوبونيا Coponya" width="1356" height="535" /></Link>
