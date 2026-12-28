@@ -25,3 +25,6 @@ export function arabicDate(date: string): string {
   const month = m && MONTHS[Number(m[2]) - 1];
   return m && month ? `${Number(m[3])} ${month} ${m[1]}` : date;
 }
+
+/** Always starts with the number, so counts line up in a list: "1 كوبون", "5 كوبونات", "0 عروض". */
+export const countWithDigits = (n: number, one: string, many: string) => `${n} ${n === 0 || (n % 100 >= 3 && n % 100 <= 10) ? many : one}`;

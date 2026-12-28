@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Search } from "lucide-react";
-import { couponCount, offerCount } from "@/lib/arabicCount";
+import { countWithDigits } from "@/lib/arabicCount";
 import { matchesSearch, type Coupon } from "@/lib/catalog";
 
 /** Coupons page in the coponsa.com style: totals, a search box and every category with its coupon and offer counts. */
@@ -43,8 +43,8 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
               <Link href={`/categories/${encodeURIComponent(r.name)}`}>
                 <strong>{r.name}</strong>{" "}
                 <span className="category-directory__counts">
-                  {r.codes > 0 && <span>{couponCount(r.codes)}</span>}{" "}
-                  {r.offers > 0 && <span>{offerCount(r.offers)}</span>}
+                  <span>{countWithDigits(r.codes, "كوبون", "كوبونات")}</span>{" "}
+                  <span>{countWithDigits(r.offers, "عرض", "عروض")}</span>
                 </span>
               </Link>
             </li>
