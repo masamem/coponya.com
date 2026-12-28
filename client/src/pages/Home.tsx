@@ -558,6 +558,8 @@ export default function Home() {
               <PromoBanners />
             </section>
 
+            <div className="container home-tagline"><p><strong>كوبونيا</strong> | وجهتك لأحدث أكواد الخصم في السعودية</p></div>
+
             <CategoryStrip names={shownCategories} />
 
             <PopularStores stores={stores.filter((store) => couponsOf(store.name) > 0)} />
