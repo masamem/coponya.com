@@ -114,6 +114,12 @@ const promoBanners = [
     mobile: "/brand/banners/coponya-noon-ring-mobile.webp?v=3",
     alt: "كود خصم نون على كوبونيا — استرداد نقدي 10% بحد أقصى 75 ريال بالكود CPY10، ينتهي 30 أبريل 2027. افتح صفحة كوبونات نون",
   },
+  {
+    href: "/stores/kadi-outdoor",
+    desktop: "/brand/banners/coponya-kadi-camp-desktop.webp?v=1",
+    mobile: "/brand/banners/coponya-kadi-camp-mobile.webp?v=1",
+    alt: "كشتتك أوفر — كود خصم 10% من القاضي للرحلات بالكود HAYDS على الخيام ولوازم البر، ولا يشمل المنتجات المخفّضة. افتح صفحة كوبونات القاضي للرحلات",
+  },
 ];
 
 function PromoBanners() {
