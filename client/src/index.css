@@ -1214,5 +1214,5 @@ html { scroll-padding-top:168px; }
 /* A soft green and apricot tint. */
 .home-tagline p::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:radial-gradient(60% 150% at 88% 100%,rgba(20,107,91,.2),transparent 70%),radial-gradient(50% 150% at 10% 0,rgba(245,155,82,.26),transparent 70%),rgba(238,245,242,.7); }
 .home-tagline strong { color:var(--olive); font-weight:700; }
-/* No room for the lines on phones, so the pill stands alone. */
-@media (max-width:700px) { .home-tagline { justify-content:center; margin-top:24px; } .home-tagline::before,.home-tagline::after { display:none; } .home-tagline p { padding:8px 14px; font-size:13px; } }
+/* No room for the lines on phones, so the pill stands alone. The text scales with the screen to stay on one line from 320px up. */
+@media (max-width:700px) { .home-tagline { justify-content:center; margin-top:24px; } .home-tagline::before,.home-tagline::after { display:none; } .home-tagline p { padding:8px 12px; border-radius:24px; font-size:min(13px,3.4vw); } }
