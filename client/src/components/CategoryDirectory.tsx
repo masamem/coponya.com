@@ -43,8 +43,8 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
               <Link href={`/categories/${encodeURIComponent(r.name)}`}>
                 <strong>{r.name}</strong>{" "}
                 <span className="category-directory__counts">
-                  {r.codes > 0 && <span>{countWithDigits(r.codes, "كوبون", "كوبونات")}</span>}{" "}
-                  {r.offers > 0 && <span>{countWithDigits(r.offers, "عرض", "عروض")}</span>}
+                  <span>{countWithDigits(r.codes, "كوبون", "كوبونات")}</span>{" "}
+                  <span>{countWithDigits(r.offers, "عرض", "عروض")}</span>
                 </span>
               </Link>
             </li>
