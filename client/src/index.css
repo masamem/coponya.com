@@ -1208,11 +1208,11 @@ html { scroll-padding-top:168px; }
 }
 
 /* Home page tagline: a pill between two thin lines, under the banner. */
-.home-tagline { display:flex; align-items:center; gap:32px; margin-top:32px; }
+.home-tagline { display:flex; align-items:center; gap:32px; margin-block:32px 14px; }
 .home-tagline::before,.home-tagline::after { content:""; flex:1; min-width:0; height:1px; background:#cfdad5; }
 .home-tagline p { position:relative; isolation:isolate; margin:0; padding:11px 26px; border:1px solid rgba(0,0,0,.28); border-radius:999px; color:#000; background:#fff; font-size:17px; font-weight:600; line-height:1.7; text-align:center; text-wrap:balance; }
 /* A soft green and apricot tint. */
 .home-tagline p::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:radial-gradient(60% 150% at 88% 100%,rgba(20,107,91,.2),transparent 70%),radial-gradient(50% 150% at 10% 0,rgba(245,155,82,.26),transparent 70%),rgba(238,245,242,.7); }
 .home-tagline strong { color:var(--olive); font-weight:700; }
 /* No room for the lines on phones, so the pill stands alone. The text scales with the screen to stay on one line from 320px up. */
-@media (max-width:700px) { .home-tagline { justify-content:center; margin-top:24px; } .home-tagline::before,.home-tagline::after { display:none; } .home-tagline p { padding:8px 12px; border-radius:24px; font-size:min(13px,3.4vw); } }
+@media (max-width:700px) { .home-tagline { justify-content:center; margin-block:24px 14px; } .home-tagline::before,.home-tagline::after { display:none; } .home-tagline p { padding:8px 12px; border-radius:24px; font-size:min(13px,3.4vw); } }
