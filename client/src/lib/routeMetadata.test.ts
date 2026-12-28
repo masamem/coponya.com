@@ -32,7 +32,7 @@ describe("server route metadata", () => {
     }
   });
   it("indexes listing, blog and legal pages, and 404s unknown routes", () => {
-    for (const path of ["/", "/stores", "/coupons", "/categories", "/deals", "/blog", "/blog/use-coupon", "/privacy"]) {
+    for (const path of ["/", "/stores", "/coupons", "/categories", "/deals", "/ramadan", "/blog", "/blog/use-coupon", "/privacy"]) {
       expect(routeMetadata(path, stores)).toMatchObject({ kind: "page", noindex: false });
     }
     expect(routeMetadata("/blog/missing", stores)).toEqual({ kind: "not-found" });

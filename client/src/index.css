@@ -1227,3 +1227,22 @@ html { scroll-padding-top:168px; }
 @media (max-width:700px) { .directory-hero { margin-bottom:24px; padding:18px 0 28px; } .directory-hero .breadcrumbs { margin-bottom:8px; font-size:13px; } }
 .catalog-page .catalog-toolbar + .results-count { margin-top:16px; }
 .site-footer .signature-footer__bottom .footer-disclosure { grid-column:1 / -1; grid-row:2; color:#b7d2c8; font-size:12px; }
+
+/* Ramadan offers: the highlighted menu link and the season page. */
+.topbar__links .topbar__season { display:inline-flex; align-items:center; gap:7px; color:#B3261E; font-weight:600; }
+.topbar__links .topbar__season:hover,.topbar__links .topbar__season[aria-current="page"] { color:#8C1D18; }
+.directory-hero--ramadan { position:relative; }
+.directory-hero--ramadan::after { content:""; position:absolute; left:24px; top:50%; width:200px; height:130px; margin-top:-65px; background:url("/brand/ramadan-moon.svg") center / contain no-repeat; pointer-events:none; }
+.directory-hero--ramadan p { max-width:560px; margin:8px 0 0; color:#d4e8e0; font-size:16px; line-height:1.8; }
+.season-page .top-offers__empty svg { color:var(--apricot); }
+.season-page__section { margin-top:40px; }
+.season-page__section > h2 { margin:0 0 18px; font-size:22px; font-weight:600; line-height:1.6; }
+.season-page__tips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0; padding:0; list-style:none; }
+.season-page__tips li { padding:20px; border:1px solid var(--line); border-radius:16px; background:#fff; }
+.season-page__tips h3 { margin:0 0 8px; color:var(--olive); font-size:17px; line-height:1.6; }
+.season-page__tips p { margin:0; color:var(--muted); font-size:15px; line-height:1.8; }
+@media (max-width:700px) {
+  .directory-hero--ramadan::after { display:none; }
+  .directory-hero--ramadan p { font-size:15px; }
+  .season-page__tips { grid-template-columns:minmax(0,1fr); }
+}
