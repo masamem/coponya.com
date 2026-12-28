@@ -6,7 +6,6 @@ import { Link } from "wouter";
 import { articles, articleAuthor } from "@/lib/articles";
 import { arabicDate, couponCount, resultCount } from "@/lib/arabicCount";
 import { ArticleCover } from "./ArticleCover";
-import { CategoryIcon } from "./CategoryIcon";
 import { StoreLogo } from "./StoreLogo";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { useCatalog } from "@/contexts/CatalogContext";
@@ -62,7 +61,7 @@ export default function Discovery({ location, favorites, onFavorite, onReveal }:
       <p className="results-count" role="status">{query.trim() ? resultCount(count) : "اكتب كلمة للبحث في جميع الأقسام"}</p>
       {foundStores.length + foundCategories.length > 0 && <div className="discovery-columns">
       {foundStores.length > 0 && <section><h2>المتاجر</h2><div className="discovery-links">{foundStores.map(s => <Link key={s.name} href={storePath(s.name)}><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{storeShortName(s.name)}</strong>{" "}<small>{couponsOf(s.name) ? couponCount(couponsOf(s.name)) : "قريباً"}</small></Link>)}</div></section>}
-      {foundCategories.length > 0 && <section><h2>التصنيفات</h2><div className="discovery-links">{foundCategories.map(c => <Link key={c[0]} href={`/categories/${encodeURIComponent(c[0])}`}><CategoryIcon name={c[0]}/><strong>{c[0]}</strong></Link>)}</div></section>}
+      {foundCategories.length > 0 && <section><h2>التصنيفات</h2><div className="discovery-links">{foundCategories.map(c => <Link key={c[0]} href={`/categories/${encodeURIComponent(c[0])}`}><strong>{c[0]}</strong></Link>)}</div></section>}
       </div>}
       {foundCoupons.length > 0 && <><h2>الكوبونات</h2><div className="coupon-grid">{foundCoupons.map(c => <CouponCard key={couponKey(c)} coupon={c} favorite={favorites.includes(couponKey(c))} onFavorite={() => onFavorite(couponKey(c))} onReveal={onReveal}/>)}</div></>}
       {query.trim() && foundArticles.length > 0 && <><h2>الأدلة</h2><ArticleCards items={foundArticles} heading="h3"/></>}

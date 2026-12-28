@@ -8,7 +8,6 @@ import { Link } from "wouter";
 import { Tag } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
 import type { Coupon } from "@/lib/catalog";
-import { CategoryIcon } from "./CategoryIcon";
 import { StoreLogo } from "./StoreLogo";
 import { RiyalAmount } from "./RiyalAmount";
 
@@ -57,7 +56,6 @@ export default function TopOffers({ onReveal }: { onReveal: (coupon: Coupon) => 
         <div className="top-offers__list">
           {offers.slice(0, visible).map(offer => <article className={`top-offer top-offer--${offer.tone}`} key={offer.key}>
             <div className="top-offer__visual" aria-hidden="true">
-              <CategoryIcon name={offer.category}/>
               <StoreLogo initial={offer.initial} tone={offer.tone} logoUrl={offer.logoUrl}/>
             </div>
             <div className="top-offer__content">

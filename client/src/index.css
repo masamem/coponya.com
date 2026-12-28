@@ -321,8 +321,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .top-offers__list { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
 .top-offer { display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; padding:14px; border:1px solid var(--line); border-radius:20px; background:#fff; }
 .top-offer__visual { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:14px 10px; border-radius:14px; background:var(--olive-soft); }
-.top-offer__visual .category-icon.category-icon--art { width:84px; margin:0; }
-.top-offer__visual .store-logo { width:64px; height:64px; background:#fff; }
+.top-offer__visual .store-logo { width:96px; height:96px; background:#fff; }
 .top-offer--apricot .top-offer__visual { background:var(--apricot-soft); }
 .top-offer__content { display:flex; flex-direction:column; align-items:stretch; padding:6px 4px; min-width:0; }
 .top-offer__meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; color:var(--muted); font-size:13px; }
@@ -344,8 +343,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
   .top-offers__filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   .top-offer { grid-template-columns:92px minmax(0,1fr); gap:12px; padding:10px; border-radius:16px; }
   .top-offer__visual { padding:10px 6px; }
-  .top-offer__visual .category-icon.category-icon--art { width:60px; }
-  .top-offer__visual .store-logo { width:50px; height:50px; }
+  .top-offer__visual .store-logo { width:64px; height:64px; }
   .top-offer__discount { font-size:22px; }.top-offer__title { font-size:15px; }
 }
 
@@ -650,7 +648,6 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
   box-shadow:none;
 }
 .category-icon--art img { display:block; width:70%; height:auto; aspect-ratio:1; }
-.top-offer__visual .category-icon--art { background:#fff; }
 @media (max-width:980px) {
   .category-icon.category-icon--art { width:80px; }
 }
@@ -963,22 +960,23 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 /* Coupons/categories directory (coponsa.com style) */
 .category-directory__search { display:flex; align-items:center; gap:10px; height:48px; padding:0 16px; margin-bottom:22px; border-radius:12px; background:var(--mist,#f1f4f2); color:var(--muted); }
 .category-directory__search input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:15px; outline:none; }
-.category-directory__list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-.category-directory__list a,.category-directory__soon { display:flex; align-items:center; gap:14px; min-height:92px; padding:14px 16px; border:1px solid var(--line); border-radius:16px; color:inherit; background:#fff; text-decoration:none; }
-.category-directory__list a { box-shadow:var(--shadow-sm); }
-.category-directory__list .category-icon.category-icon--art { width:60px; margin:0; }
-.category-directory__text { display:grid; gap:2px; min-width:0; }
-.category-directory__list strong { font-size:17px; font-weight:600; line-height:1.5; }
-.category-directory__text > span { font-size:13px; color:var(--muted); }
-.category-directory__arrow { flex:none; margin-inline-start:auto; color:var(--olive); }
-.category-directory__soon { border-style:dashed; background:var(--mist); }
-@media (hover:hover) { .category-directory__list a:hover { border-color:var(--olive); background:var(--olive-soft); transform:translateY(-2px); } }
+.category-directory__list,.category-directory__soon ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:32px; }
+.category-directory__list li { border-bottom:1px solid var(--line); }
+.category-directory__list a { display:flex; flex-direction:column; justify-content:center; gap:4px; height:100%; min-height:84px; padding:14px 0; color:inherit; text-decoration:none; }
+.category-directory__list strong { font-size:18px; font-weight:500; line-height:1.5; }
+.category-directory__counts { display:flex; flex-wrap:wrap; color:var(--muted); font-size:14px; line-height:1.5; }
+.category-directory__counts > span + span { margin-inline-start:12px; padding-inline-start:12px; border-inline-start:1px solid #c9d6d0; }
+.category-directory__list a:focus-visible { outline:3px solid var(--olive); outline-offset:2px; border-radius:6px; }
+@media (hover:hover) { .category-directory__list a:hover strong { color:var(--olive); } }
+.category-directory__soon { margin-top:36px; }
+.category-directory__soon h3 { margin:0 0 6px; font-size:17px; font-weight:500; }
+.category-directory__soon li { padding:9px 0; color:var(--muted); font-size:15px; line-height:1.6; }
 .category-directory__empty { color:var(--muted); }
-@media (max-width:900px) { .category-directory__list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
+@media (max-width:900px) { .category-directory__list,.category-directory__soon ul { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; } }
 @media (max-width:600px) {
-  .category-directory__list a,.category-directory__soon { flex-direction:column; justify-content:center; gap:8px; padding:14px 8px; text-align:center; }
-  .category-directory__list strong { font-size:15px; }
-  .category-directory__arrow { display:none; }
+  .category-directory__list a { min-height:76px; padding:12px 0; }
+  .category-directory__list strong { font-size:16px; }
+  .category-directory__counts,.category-directory__soon li { font-size:13px; }
 }
 
 /* Coupon window in the coponsa.com style */
@@ -1129,7 +1127,6 @@ html { scroll-padding-top:168px; }
 .discovery-columns .discovery-links a { display:flex; align-items:center; gap:12px; background:#fff; }
 .discovery-columns .discovery-links a:hover { border-color:var(--olive); background:var(--olive-soft); }
 .discovery-columns .discovery-links small { margin-inline-start:auto; color:var(--muted); font-size:13px; white-space:nowrap; }
-.discovery-columns .category-icon.category-icon--art { width:42px; margin:0; }
 .all-stores .store-card > .store-logo { display:inline-grid; }
 .catalog-search + .filter-label { margin-top:14px; }
 .mobile-bottom-nav a:not([aria-current="page"]) { color:var(--muted); }
