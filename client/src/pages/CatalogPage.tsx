@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { pages } from "@/lib/pageInfo";
 import { Link } from "wouter";
 import { isRecent } from "@/lib/couponTime";
-import { arabicDate, couponCount, newOfferCount, offerCount, storeCount } from "@/lib/arabicCount";
+import { arabicDate, couponCount, newOfferCount, offerCount } from "@/lib/arabicCount";
 import { canonicalPath } from "@/lib/routeMetadata";
 import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, CalendarCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Clock3, Mail, type LucideIcon } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
@@ -28,6 +28,7 @@ import {
 import { CouponCard } from "@/components/CouponCard";
 import { StoreOverview, StoreArticle } from "@/components/StoreProfile";
 import { bestCoupon as pictureCoupon } from "@/lib/storeImage";
+import { DirectorySidebar } from "@/components/DirectorySidebar";
 import { CategoryDirectory } from "@/components/CategoryDirectory";
 import { StoreFilterPanel, StoreInfoPanel } from "@/components/StoreSidebar";
 import SubmitCoupon from "@/components/SubmitCoupon";
@@ -459,8 +460,9 @@ export default function CatalogPage({
       {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores.slice(0, 5)} popular={popularStores} coupons={storeCoupons} onReveal={onReveal} />}
       </div>
       {location === "/stores" && (
-        <>
-          <p className="results-count">{`${storeCount(stores.length)} · ${couponCount(coupons.length)}`}</p>
+        <div className="category-directory">
+          <DirectorySidebar page="stores" total={stores.length} coupons={coupons.length} />
+          <div className="category-directory__main">
           <label className="catalog-search">
             <Search size={20} />
             <input
@@ -507,7 +509,8 @@ export default function CatalogPage({
               </button>
             </div>
           )}
-        </>
+          </div>
+        </div>
       )}
       {isDirectory && <CategoryDirectory names={categories.map(([name]) => name)} coupons={coupons} />}
       {location === "/deals" && <TopOffers onReveal={onReveal}/>}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Search } from "lucide-react";
+import { DirectorySidebar } from "@/components/DirectorySidebar";
 import { countWithDigits } from "@/lib/arabicCount";
 import { matchesSearch, type Coupon } from "@/lib/catalog";
 
@@ -18,19 +19,7 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
   const soon = shown.filter((r) => r.codes + r.offers === 0);
   return (
     <div className="category-directory">
-      <aside className="category-directory__side" aria-label="ملخص التصنيفات">
-        <div className="category-directory__card">
-          <p className="category-directory__card-title">الكوبونات حسب التصنيف</p>
-          <dl className="category-directory__totals">
-            <div><dt>إجمالي التصنيفات:</dt><dd>{names.length}</dd></div>
-            <div><dt>إجمالي الكوبونات والعروض:</dt><dd>{coupons.length}</dd></div>
-          </dl>
-        </div>
-        <nav className="category-directory__card category-directory__links" aria-label="تصفح الموقع">
-          <Link href="/coupons" aria-current="page">شاهد كل التصنيفات</Link>
-          <Link href="/stores">شاهد كل المتاجر</Link>
-        </nav>
-      </aside>
+      <DirectorySidebar page="categories" total={names.length} coupons={coupons.length} />
       <div className="category-directory__main">
         <h2>تصفح جميع التصنيفات</h2>
         <label className="category-directory__search">
