@@ -73,7 +73,6 @@ export default function CategoryStrip({ names }: { names: string[] }) {
       <div className="container">
         <div className="category-strip__head">
           <h2 id="category-strip-title">اكتشف حسب التصنيف</h2>
-          <Link href="/categories" className="text-link">جميع التصنيفات</Link>
         </div>
         <div
           className="category-strip__body"
