@@ -1,5 +1,5 @@
 import { storeShortName } from "@/lib/storeName";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { couponKey, benefitLabel, splitTitle } from "@/lib/couponValue";
 import { offerCount } from "@/lib/arabicCount";
 import { storePath } from "@/lib/storeSlug";
@@ -13,12 +13,13 @@ import { RiyalAmount } from "./RiyalAmount";
 
 const PAGE = 8;
 
-export default function TopOffers({ onReveal }: { onReveal: (coupon: Coupon) => void }) {
+/** `only` limits the list to matching coupons; `intro` and `empty` replace the default texts for that list. */
+export default function TopOffers({ onReveal, only, intro = "عروض وكوبونات في مكان واحد", empty }: { onReveal: (coupon: Coupon) => void; only?: (coupon: Coupon) => boolean; intro?: string; empty?: ReactNode }) {
   const { coupons, deals, stores, isLive, loading, error, reload } = useCatalog();
   const [category, setCategory] = useState("all");
   const [kind, setKind] = useState<"all" | "code" | "offer">("all");
   const [visible, setVisible] = useState(PAGE);
-  const all = isLive ? coupons.map(c => ({
+  const all = isLive || only ? coupons.filter(c => !only || only(c)).map(c => ({
     key: couponKey(c), brand: storeShortName(c.store), title: splitTitle(c).rest, fullTitle: c.title, label: benefitLabel(c) as string,
     description: c.description, discount: c.discount, tone: c.tone, category: c.category,
     initial: c.initial, logoUrl: c.logoUrl, coupon: c as Coupon | undefined,
@@ -34,7 +35,7 @@ export default function TopOffers({ onReveal }: { onReveal: (coupon: Coupon) => 
   const pick = (change: () => void) => { change(); setVisible(PAGE); };
 
   return <div className="top-offers">
-    <div className="top-offers__intro"><Tag size={17} aria-hidden="true"/><span>عروض وكوبونات في مكان واحد</span><span className="top-offers__count" aria-live="polite">{loading ? "جارٍ التحميل…" : offerCount(offers.length)}</span></div>
+    <div className="top-offers__intro"><Tag size={17} aria-hidden="true"/><span>{intro}</span><span className="top-offers__count" aria-live="polite">{loading ? "جارٍ التحميل…" : offerCount(offers.length)}</span></div>
     {!loading && !error && categories.length > 1 && <div className="top-offers__filters">
       <label className="filter-label"><span>التصنيف</span>
         <select value={category} onChange={e => pick(() => setCategory(e.target.value))}>
@@ -50,7 +51,7 @@ export default function TopOffers({ onReveal }: { onReveal: (coupon: Coupon) => 
     </div>}
     {loading ? <div className="top-offers__empty" role="status">نحمّل العروض المتاحة لك…</div>
       : error ? <div className="top-offers__empty" role="alert"><h2>تعذر تحميل العروض</h2><p>حاول مرة أخرى لعرض أحدث الكوبونات.</p><button className="button button--primary" onClick={reload}>إعادة المحاولة</button></div>
-      : !all.length ? <div className="top-offers__empty"><Tag size={32} aria-hidden="true"/><h2>ترقّب العروض القادمة</h2><p>ستجد هنا العروض والكوبونات عند توفرها.</p><Link className="button button--primary" href="/stores">تصفح المتاجر</Link></div>
+      : !all.length ? empty ?? <div className="top-offers__empty"><Tag size={32} aria-hidden="true"/><h2>ترقّب العروض القادمة</h2><p>ستجد هنا العروض والكوبونات عند توفرها.</p><Link className="button button--primary" href="/stores">تصفح المتاجر</Link></div>
       : !offers.length ? <div className="top-offers__empty"><h2>لا توجد عروض بهذا الاختيار</h2><button className="button button--outline" onClick={() => pick(() => { setCategory("all"); setKind("all"); })}>عرض كل العروض</button></div>
       : <>
         <div className="top-offers__list">

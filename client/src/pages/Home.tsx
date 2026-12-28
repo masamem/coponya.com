@@ -3,6 +3,7 @@ import { benefitLabel, couponKey, splitTitle } from "@/lib/couponValue";
 import { couponCount, storeCount } from "@/lib/arabicCount";
 import { BackToTop } from "@/components/BackToTop";
 import { storePath } from "@/lib/storeSlug";
+import { RAMADAN_PATH, showRamadanLink } from "@/lib/season";
 import PopularStores from "@/components/PopularStores";
 import CategoryStrip from "@/components/CategoryStrip";
 import OperatorFooter from "@/components/OperatorFooter";
@@ -419,6 +420,7 @@ export default function Home() {
             <div>
               <Link href="/deals" aria-current={location === "/deals" ? "page" : undefined}>العروض</Link>
               <Link href="/blog" aria-current={location.startsWith("/blog") ? "page" : undefined}>المدونة</Link>
+              {showRamadanLink(coupons) && <Link href={RAMADAN_PATH} className="topbar__season" aria-current={location === RAMADAN_PATH ? "page" : undefined}><Zap size={17} aria-hidden="true" /> عروض رمضان</Link>}
             </div>
           </div>
         </nav>

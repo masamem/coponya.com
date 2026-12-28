@@ -11,7 +11,7 @@ import { couponDates } from "../scripts/couponDates";
 export const revalidate = 3600;
 
 // /categories is left out: it shows the same directory as /coupons, which is its canonical address.
-const fixedPaths = ["/", "/stores", "/coupons", "/deals", "/blog", "/contact", "/submit-coupon", "/links"];
+const fixedPaths = ["/", "/stores", "/coupons", "/deals", "/ramadan", "/blog", "/contact", "/submit-coupon", "/links"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const stores = await fetchStoreSitemapPaths(process.env.VITE_SUPABASE_URL || undefined, process.env.VITE_SUPABASE_PUBLISHABLE_KEY || undefined);
