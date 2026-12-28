@@ -25,8 +25,9 @@
   .category-strip__arrow { display:none; }
 }
 .category-strip__dots { display:flex; justify-content:center; }
-.category-strip__dots button { display:grid; place-items:center; flex:0 1 44px; min-width:24px; height:44px; padding:0; border:0; background:transparent; cursor:pointer; }
+.category-strip__dots button { display:grid; place-items:center; flex:none; width:18px; height:44px; padding:0; border:0; background:transparent; cursor:pointer; }
 .category-strip__dots button::before { content:""; width:8px; height:8px; border-radius:999px; background:#8fa39b; transition:width .25s ease, background .25s ease; }
+.category-strip__dots button.is-active { width:32px; }
 .category-strip__dots button.is-active::before { width:22px; background:var(--olive); }
 .category-strip__dots button:focus-visible { outline:2px solid var(--olive); outline-offset:-6px; border-radius:12px; }
 @media (prefers-reduced-motion:reduce) { .category-strip__dots button::before { transition:none; } }
