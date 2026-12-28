@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ChevronLeft, Search } from "lucide-react";
-import { CategoryIcon } from "@/components/CategoryIcon";
+import { Search } from "lucide-react";
 import { couponCount, offerCount } from "@/lib/arabicCount";
 import { matchesSearch, type Coupon } from "@/lib/catalog";
 
@@ -13,9 +12,10 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
     const withCode = inCategory.filter((c) => !!c.code).length;
     return { name, codes: withCode, offers: inCategory.length - withCode };
   });
-  // Categories that have something come first; the empty ones are listed as coming soon.
-  const isEmpty = (r: typeof rows[number]) => r.codes + r.offers === 0;
-  const shown = rows.filter((r) => matchesSearch(r.name, query)).sort((a, b) => Number(isEmpty(a)) - Number(isEmpty(b)));
+  const shown = rows.filter((r) => matchesSearch(r.name, query));
+  // Categories with nothing yet are listed apart, by name only.
+  const available = shown.filter((r) => r.codes + r.offers > 0);
+  const soon = shown.filter((r) => r.codes + r.offers === 0);
   return (
     <div className="category-directory">
       <aside className="category-directory__side" aria-label="ملخص التصنيفات">
@@ -37,19 +37,23 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
           <Search size={18} aria-hidden="true" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="البحث في التصنيفات" aria-label="البحث في التصنيفات" />
         </label>
-        <ul className="category-directory__list">
-          {shown.map((r) => (
+        {available.length > 0 && <ul className="category-directory__list">
+          {available.map((r) => (
             <li key={r.name}>
-              {isEmpty(r)
-                ? <div className="category-directory__soon"><CategoryIcon name={r.name} /><span className="category-directory__text"><strong>{r.name}</strong>{" "}<span>قريباً</span></span></div>
-                : <Link href={`/categories/${encodeURIComponent(r.name)}`}>
-                  <CategoryIcon name={r.name} />
-                  <span className="category-directory__text"><strong>{r.name}</strong>{" "}<span>{[r.codes && couponCount(r.codes), r.offers && offerCount(r.offers)].filter(Boolean).join(" · ")}</span></span>
-                  <ChevronLeft size={18} aria-hidden="true" className="category-directory__arrow" />
-                </Link>}
+              <Link href={`/categories/${encodeURIComponent(r.name)}`}>
+                <strong>{r.name}</strong>{" "}
+                <span className="category-directory__counts">
+                  {r.codes > 0 && <span>{couponCount(r.codes)}</span>}{" "}
+                  {r.offers > 0 && <span>{offerCount(r.offers)}</span>}
+                </span>
+              </Link>
             </li>
           ))}
-        </ul>
+        </ul>}
+        {soon.length > 0 && <section className="category-directory__soon">
+          <h3>تصنيفات قريباً</h3>
+          <ul>{soon.map((r) => <li key={r.name}>{r.name}</li>)}</ul>
+        </section>}
         {!shown.length && <p className="category-directory__empty">لا يوجد تصنيف بهذا الاسم.</p>}
       </div>
     </div>
