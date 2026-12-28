@@ -1229,7 +1229,7 @@ html { scroll-padding-top:168px; }
   .category-directory__links a + a { border-top:0; }
 }
 
-/* Coupons page header: a full-width green band with the breadcrumb and title. */
+/* Coupons, stores and deals page header: a full-width green band with the breadcrumb and title. */
 .catalog-page:has(> .directory-hero) { padding-top:0; }
 .directory-hero { margin-bottom:32px; padding:26px 0 44px; color:#fff; border-image:linear-gradient(180deg,var(--olive),var(--olive-dark)) fill 0 / / 0 100vmax; }
 .directory-hero .breadcrumbs { margin-bottom:14px; color:#d4e8e0; font-size:14px; }

@@ -284,6 +284,8 @@ export default function CatalogPage({
     });
   }, [location, isLive, store, info?.[0], info?.[1], emptyCategory]);
   const isDirectory = location === "/coupons" || location === "/categories";
+  // Pages under the main menu share the green header band.
+  const bandTitle = isDirectory ? "أقسام الكوبونات" : location === "/stores" || location === "/deals" ? info?.[0] : undefined;
   const isCoupons =
     location === "/favorites" ||
     !!store ||
@@ -335,13 +337,13 @@ export default function CatalogPage({
     : [];
   return (
     <section className={`catalog-page container${store ? " catalog-page--store" : ""}`}>
-      {isDirectory ? <header className="directory-hero">
+      {bandTitle ? <header className="directory-hero">
         <nav className="breadcrumbs" aria-label="مسار التصفح">
           <Link href="/">الرئيسية</Link>
           <span>/</span>
-          <span>أقسام الكوبونات</span>
+          <span>{bandTitle}</span>
         </nav>
-        <h1>أقسام الكوبونات</h1>
+        <h1>{bandTitle}</h1>
       </header> : <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
         <span>/</span>
@@ -355,7 +357,7 @@ export default function CatalogPage({
         </div>
         
         
-      </div> : isDirectory ? null : store ? <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}/> : <div className="page-heading">
+      </div> : bandTitle ? null : store ? <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}/> : <div className="page-heading">
         {location !== "/about" && <span className="eyebrow">كوبونيا · أوفر لك، أسرع لك</span>}
         <h1>{info?.[0] || "الصفحة غير موجودة"}</h1>
         {location !== "/about" && <p>
