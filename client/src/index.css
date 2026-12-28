@@ -1210,6 +1210,10 @@ html { scroll-padding-top:168px; }
 /* Home page tagline: a pill between two thin lines, under the banner. */
 .home-tagline { display:flex; align-items:center; gap:32px; margin-top:32px; }
 .home-tagline::before,.home-tagline::after { content:""; flex:1; min-width:0; height:1px; background:#cfdad5; }
-.home-tagline p { margin:0; padding:10px 24px; border:1px solid #8fa39b; border-radius:999px; color:#000; font-size:17px; font-weight:600; line-height:1.7; text-align:center; text-wrap:balance; }
+.home-tagline p { position:relative; isolation:isolate; margin:0; padding:11px 26px; border:1px solid rgba(255,255,255,.9); border-radius:999px; color:#000; background:#fff; box-shadow:0 0 0 1px rgba(20,107,91,.2),0 10px 26px rgba(20,60,48,.13),inset 0 1px 1px #fff,inset 0 -6px 12px rgba(255,255,255,.55); font-size:17px; font-weight:600; line-height:1.7; text-align:center; text-wrap:balance; }
+/* The glass needs color behind it to show: a soft green and apricot glow. */
+.home-tagline p::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:radial-gradient(60% 150% at 88% 100%,rgba(20,107,91,.2),transparent 70%),radial-gradient(50% 150% at 10% 0,rgba(245,155,82,.26),transparent 70%),rgba(238,245,242,.7); }
+.home-tagline p::after { content:""; position:absolute; inset:2px 14px auto; height:44%; z-index:-1; border-radius:999px; background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.12)); }
+.home-tagline strong { color:var(--olive); font-weight:700; }
 /* No room for the lines on phones, so the pill stands alone. */
 @media (max-width:700px) { .home-tagline { justify-content:center; margin-top:24px; } .home-tagline::before,.home-tagline::after { display:none; } .home-tagline p { padding:8px 14px; font-size:13px; } }
