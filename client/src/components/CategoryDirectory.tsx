@@ -22,7 +22,6 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
         <div><dt>إجمالي التصنيفات:</dt><dd>{names.length}</dd></div>
         <div><dt>الكوبونات والعروض:</dt><dd>{coupons.length}</dd></div>
       </dl>
-      <h1>تصفح جميع التصنيفات</h1>
       <label className="category-directory__search">
         <Search size={18} aria-hidden="true" />
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="البحث في التصنيفات" aria-label="البحث في التصنيفات" />
