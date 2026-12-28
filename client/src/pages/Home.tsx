@@ -111,9 +111,9 @@ const promoBanners = [
   },
   {
     href: "/stores/noon",
-    desktop: "/brand/banners/coponya-noon-ring-desktop.webp?v=1",
-    mobile: "/brand/banners/coponya-noon-ring-mobile.webp?v=1",
-    alt: "كود خصم نون على كوبونيا — استرداد نقدي 10% بحد أقصى 75 ريال بالكود CPY10، ينتهي 31 ديسمبر 2026. افتح صفحة كوبونات نون",
+    desktop: "/brand/banners/coponya-noon-ring-desktop.webp?v=2",
+    mobile: "/brand/banners/coponya-noon-ring-mobile.webp?v=2",
+    alt: "كود خصم نون على كوبونيا — استرداد نقدي 10% بحد أقصى 75 ريال بالكود CPY10، ينتهي 30 أبريل 2027. افتح صفحة كوبونات نون",
   },
 ];
 
