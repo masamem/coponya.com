@@ -16,7 +16,6 @@ import { Link } from "wouter";
 import { isRecent } from "@/lib/couponTime";
 import { arabicDate, couponCount, newOfferCount, offerCount, storeCount } from "@/lib/arabicCount";
 import { canonicalPath } from "@/lib/routeMetadata";
-import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, CalendarCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Clock3, Mail, type LucideIcon } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
 import {
@@ -284,6 +283,8 @@ export default function CatalogPage({
     });
   }, [location, isLive, store, info?.[0], info?.[1], emptyCategory]);
   const isDirectory = location === "/coupons" || location === "/categories";
+  // Pages under the main menu share the green header band.
+  const bandTitle = isDirectory ? "أقسام الكوبونات" : location === "/stores" || location === "/deals" ? info?.[0] : undefined;
   const isCoupons =
     location === "/favorites" ||
     !!store ||
@@ -335,13 +336,13 @@ export default function CatalogPage({
     : [];
   return (
     <section className={`catalog-page container${store ? " catalog-page--store" : ""}`}>
-      {isDirectory ? <header className="directory-hero">
+      {bandTitle ? <header className="directory-hero">
         <nav className="breadcrumbs" aria-label="مسار التصفح">
           <Link href="/">الرئيسية</Link>
           <span>/</span>
-          <span>أقسام الكوبونات</span>
+          <span>{bandTitle}</span>
         </nav>
-        <h1>أقسام الكوبونات</h1>
+        <h1>{bandTitle}</h1>
       </header> : <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
         <span>/</span>
@@ -355,7 +356,7 @@ export default function CatalogPage({
         </div>
         
         
-      </div> : isDirectory ? null : store ? <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}/> : <div className="page-heading">
+      </div> : bandTitle ? null : store ? <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}/> : <div className="page-heading">
         {location !== "/about" && <span className="eyebrow">كوبونيا · أوفر لك، أسرع لك</span>}
         <h1>{info?.[0] || "الصفحة غير موجودة"}</h1>
         {location !== "/about" && <p>
@@ -407,7 +408,6 @@ export default function CatalogPage({
               </select>
             </label>
           </div>}
-          {filtered.length > 0 && isLive && !store && <AffiliateDisclosure />}
           <p className="results-count results-summary" aria-live="polite" hidden={!filtered.length}>
             <span><BadgeCheck size={16} aria-hidden="true" /> {offerCount(filtered.length)}</span>
             {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {`${newOfferCount(addedThisWeek)} هذا الأسبوع`}</span>}

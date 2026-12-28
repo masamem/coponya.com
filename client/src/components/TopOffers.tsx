@@ -9,7 +9,6 @@ import { Tag } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
 import type { Coupon } from "@/lib/catalog";
 import { CategoryIcon } from "./CategoryIcon";
-import AffiliateDisclosure from "./AffiliateDisclosure";
 import { StoreLogo } from "./StoreLogo";
 import { RiyalAmount } from "./RiyalAmount";
 
@@ -37,7 +36,6 @@ export default function TopOffers({ onReveal }: { onReveal: (coupon: Coupon) => 
 
   return <div className="top-offers">
     <div className="top-offers__intro"><Tag size={17} aria-hidden="true"/><span>عروض وكوبونات في مكان واحد</span><span className="top-offers__count" aria-live="polite">{loading ? "جارٍ التحميل…" : offerCount(offers.length)}</span></div>
-    {isLive && all.length > 0 && <AffiliateDisclosure/>}
     {!loading && !error && categories.length > 1 && <div className="top-offers__filters">
       <label className="filter-label"><span>التصنيف</span>
         <select value={category} onChange={e => pick(() => setCategory(e.target.value))}>
