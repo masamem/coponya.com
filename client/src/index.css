@@ -1229,3 +1229,4 @@ html { scroll-padding-top:168px; }
 .directory-hero h1 { margin:0; color:#fff; font-size:clamp(26px,3vw,36px); font-weight:500; line-height:1.5; }
 @media (max-width:700px) { .directory-hero { margin-bottom:24px; padding:18px 0 28px; } .directory-hero .breadcrumbs { margin-bottom:8px; font-size:13px; } }
 .catalog-page .catalog-toolbar + .results-count { margin-top:16px; }
+.site-footer .signature-footer__bottom .footer-disclosure { grid-column:1 / -1; grid-row:2; color:#b7d2c8; font-size:12px; }

@@ -789,6 +789,7 @@ export default function Home() {
           <OperatorFooter />
           <div className="signature-footer__bottom">
             <p>جميع الحقوق محفوظة <Link href="/" className="footer-copyright-link">كوبونيا</Link> © <span suppressHydrationWarning>{new Date().getFullYear()}</span></p>
+            <p className="footer-disclosure">بعض الروابط والأكواد تسويقية وقد نربح منها عمولة</p>
           </div>
         </div>
       </footer>
