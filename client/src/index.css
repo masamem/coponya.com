@@ -1196,3 +1196,11 @@ html { scroll-padding-top:168px; }
   .catalog-page--store > .store-overview .store-overview-deal { align-self:center; min-height:60px; padding:8px 20px; }
   .catalog-page--store > .store-overview .store-overview-deal strong { font-size:30px; }
 }
+
+/* Home page: every section heading matches «اكتشف حسب التصنيف», and card titles sit one step below. */
+.section-heading h2,.savings-guide__heading h2,.newsletter-inner h2 { font-size:20px; font-weight:400; line-height:1.7; }
+.savings-guide__card h3,.section > .container > .article-grid .article-card h3 { font-size:17px; }
+@media (max-width:700px) {
+  .section-heading h2,.savings-guide__heading h2,.newsletter-inner h2 { font-size:18px; }
+  .savings-guide__card h3,.section > .container > .article-grid .article-card h3 { font-size:16px; }
+}
