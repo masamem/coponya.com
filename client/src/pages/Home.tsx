@@ -2,7 +2,6 @@ import { storeShortName } from "@/lib/storeName";
 import { benefitLabel, couponKey, splitTitle } from "@/lib/couponValue";
 import { couponCount, storeCount } from "@/lib/arabicCount";
 import { BackToTop } from "@/components/BackToTop";
-import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { storePath } from "@/lib/storeSlug";
 import PopularStores from "@/components/PopularStores";
 import CategoryStrip from "@/components/CategoryStrip";
@@ -617,7 +616,6 @@ export default function Home() {
                     <p>
                       {isLive ? "اقرأ الشروط واختر الكوبون المناسب، واحفظه للوصول إليه بسرعة." : "استكشف الأكواد التجريبية، واحفظ اختياراتك للوصول إليها بسرعة."}
                     </p>
-                    {isLive && <AffiliateDisclosure />}
                   </div>
                   <img src={spotlightUrl} alt="رسوم تجريدية لقسائم التوفير" />
                 </div>

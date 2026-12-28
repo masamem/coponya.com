@@ -16,7 +16,6 @@ import { Link } from "wouter";
 import { isRecent } from "@/lib/couponTime";
 import { arabicDate, couponCount, newOfferCount, offerCount, storeCount } from "@/lib/arabicCount";
 import { canonicalPath } from "@/lib/routeMetadata";
-import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, CalendarCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Clock3, Mail, type LucideIcon } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
 import {
@@ -409,7 +408,6 @@ export default function CatalogPage({
               </select>
             </label>
           </div>}
-          {filtered.length > 0 && isLive && !store && <AffiliateDisclosure />}
           <p className="results-count results-summary" aria-live="polite" hidden={!filtered.length}>
             <span><BadgeCheck size={16} aria-hidden="true" /> {offerCount(filtered.length)}</span>
             {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {`${newOfferCount(addedThisWeek)} هذا الأسبوع`}</span>}

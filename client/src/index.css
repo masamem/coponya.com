@@ -1,9 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-.affiliate-disclosure { margin:14px 0; font-size:12px; line-height:1.9; }
-.coupon-reveal .affiliate-disclosure { color:var(--muted); }
-.signature-footer .affiliate-disclosure { color:#d4e4dd; }
 .operator-footer { margin:0 0 14px; font-size:12px; line-height:1.9; color:#d4e4dd; }
 .operator-footer a { color:inherit; text-decoration:underline; }
 .legal-content section + section { margin-top:22px; }
@@ -897,7 +894,6 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .code-modal__info ol { margin:0; padding-inline-start:20px; font-size:13px; line-height:1.9; color:var(--ink); }
 .code-modal__shop { display:flex; align-items:center; justify-content:center; gap:8px; width:min(300px,100%); min-height:50px; border-radius:999px; background:var(--olive); color:#fff; font-size:16px; font-weight:700; text-decoration:none; }
 .code-modal__shop:hover { background:var(--olive-dark); }
-.code-modal .affiliate-disclosure { margin:0; color:var(--muted); font-size:11px; }
 @media (prefers-reduced-motion:reduce) { .code-modal__copied { transition:none; } }
 
 /* Hidden coupon code: a "عرض الكوبون" cover with a diagonal cut showing only the first character. */
@@ -1088,10 +1084,6 @@ html { scroll-padding-top:168px; }
 .filter-label { font-size:13px; font-weight:600; color:var(--ink); }
 .filter-label > span { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
 .filter-label select { min-height:44px; padding:8px 12px; border:1px solid #CBD6D1; border-radius:10px; background:#fff; font-weight:400; }
-.catalog-toolbar + .affiliate-disclosure { margin-bottom:0; }
-.affiliate-disclosure { color:var(--muted); }
-.store-overview .affiliate-disclosure { margin:12px 0 0; font-size:12px; }
-.coupon-intro .affiliate-disclosure { max-width:none; margin:6px 0 0; font-size:12px; }
 .article-byline { margin:0 0 10px !important; color:var(--muted); font-size:13px; }
 .article-card h3 { font-size:1.25rem; line-height:1.8; margin-block:.75rem; }
 .article-card h3 a:hover { color:var(--olive); text-decoration:underline; }
@@ -1236,3 +1228,4 @@ html { scroll-padding-top:168px; }
 .directory-hero .breadcrumbs a { color:#fff; }
 .directory-hero h1 { margin:0; color:#fff; font-size:clamp(26px,3vw,36px); font-weight:500; line-height:1.5; }
 @media (max-width:700px) { .directory-hero { margin-bottom:24px; padding:18px 0 28px; } .directory-hero .breadcrumbs { margin-bottom:8px; font-size:13px; } }
+.catalog-page .catalog-toolbar + .results-count { margin-top:16px; }
