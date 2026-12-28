@@ -9,3 +9,7 @@ Use case stylized-concept. Create a single website UI sprite sheet of exactly ei
 ## Unified set (December 2026)
 
 `public/brand/category-icons-mint-1.jpg` to `-4.jpg` replace the earlier sheets. All icons share one colour scheme: the same pale mint circle (#DDF3E8), a deep green object, a small orange accent and ivory details. Each sheet is a 4×2 grid of 256px cells.
+
+## Line set (current)
+
+`public/brand/categories/*.svg` replace the 3D sheets on the site: 31 hand-written SVGs on a 48×48 grid with a 2.8 rounded ink line (#14231F), a white body, and one green (#17917A) or apricot (#F7943A) shape behind it. `client/src/lib/categoryIcons.ts` maps each category name to its file. To add a category, add the SVG and one line there. Gradient ids start with `cc-` and must stay unique per file.
