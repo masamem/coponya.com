@@ -119,7 +119,6 @@ const promoBanners = [
 
 function PromoBanners() {
   const [active, setActive] = useState(0);
-  const step = (by: number) => setActive((current) => (current + by + promoBanners.length) % promoBanners.length);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -141,13 +140,11 @@ function PromoBanners() {
       ))}
       </div>
       <div className="promo-slider__controls" role="group" aria-label="اختيار البنر">
-        <button type="button" className="promo-slider__arrow" aria-label="البنر السابق" onClick={() => step(-1)}><ChevronRight size={20} aria-hidden="true" /></button>
         <div className="promo-slider__dots">
           {promoBanners.map((banner, index) => (
             <button key={banner.href} type="button" aria-label={`البنر ${index + 1}`} aria-current={active === index ? "true" : undefined} onClick={() => setActive(index)} />
           ))}
         </div>
-        <button type="button" className="promo-slider__arrow" aria-label="البنر التالي" onClick={() => step(1)}><ChevronLeft size={20} aria-hidden="true" /></button>
       </div>
     </div>
   );
