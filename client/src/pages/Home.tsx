@@ -12,6 +12,7 @@ import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
 import CouponDialog from "@/components/CouponDialog";
+import WelcomeTicket from "@/components/WelcomeTicket";
 import { copyCouponCode } from "@/lib/couponAffiliate";
 import type { CouponReveal } from "@/lib/couponReveal";
 import { applyPageMetadata } from "@/lib/pageMetadata";
@@ -825,6 +826,7 @@ export default function Home() {
         </Link>
       </div>
 
+      <WelcomeTicket coupons={coupons} blocked={!!modalCoupon || menuOpen}/>
       <CouponDialog coupon={modalCoupon} revealed={revealResult} onClose={closeCoupon} returnFocusTo={couponTrigger.current}/>
     </div>
     </>
