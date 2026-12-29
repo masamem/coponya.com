@@ -1232,3 +1232,15 @@ html { scroll-padding-top:142px; }
   .directory-hero--ramadan p { font-size:15px; }
   .season-page__tips { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Homepage: tighter spacing, so coupons follow the store logos closely. */
+.home-tagline { margin-block:24px 0; }
+.section.coupons-section { padding-block:28px 32px; }
+.coupons-section .section-heading { margin-bottom:16px; }
+.section.deals-section { padding-block:32px; }
+.deals-section .section-heading { margin-bottom:18px; }
+.latest-card__copy small { color:var(--muted); font-size:13px; }
+@media (max-width:700px) {
+  .home-tagline { margin-block:16px 0; }
+  .section.coupons-section { padding-block:18px 24px; }
+}
