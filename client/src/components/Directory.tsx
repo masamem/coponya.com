@@ -8,7 +8,7 @@ import { matchesSearch, type Coupon } from "@/lib/catalog";
 export type DirectoryEntry = { key: string; name: string; href: string; coupons: Coupon[] };
 
 const texts = {
-  categories: { search: "تصفح جميع التصنيفات", empty: "لا يوجد تصنيف بهذا الاسم." },
+  categories: { search: "البحث في التصنيفات", empty: "لا يوجد تصنيف بهذا الاسم." },
   stores: { search: "تصفح جميع المتاجر", empty: "لا يوجد متجر بهذا الاسم." },
 };
 

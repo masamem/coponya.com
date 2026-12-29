@@ -957,7 +957,9 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .category-directory__search { display:flex; align-items:center; gap:10px; max-width:500px; height:52px; padding:0 16px; margin:0 auto 22px; border:1px solid #DCE5E0; border-radius:12px; background:#fff; box-shadow:0 6px 16px rgba(72,102,92,.07); color:var(--muted); }
 .category-directory__search svg { flex:none; color:var(--olive); }
 .category-directory__search:focus-within { outline:3px solid var(--olive); outline-offset:2px; }
-.category-directory__search input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:15px; outline:none; }
+.category-directory__search input { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:15px; line-height:2; outline:none; }
+/* A taller line keeps the dots and tails of the Arabic placeholder from being cut. */
+.category-directory__search input::placeholder { line-height:2; overflow:visible; }
 .category-directory__list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:24px; }
 .category-directory__list a { display:flex; flex-direction:column; justify-content:center; gap:6px; height:100%; min-height:84px; padding:12px 0; color:inherit; text-decoration:none; }
 .category-directory__list strong { font-size:17px; font-weight:400; line-height:1.5; }
