@@ -26,6 +26,8 @@ export default function Admin() {
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   /** Outbound /go clicks per store id over the last 30 days; null until the click migration is applied. */
   const [clicks, setClicks] = useState<Record<string, number> | null>(null);
+  /** "فعال / غير فعال" answers per coupon id over the last 30 days; null when they can't be read. */
+  const [votes, setVotes] = useState<Record<string, { worked: number; failed: number }> | null>(null);
   const [store, setStore] = useState(blankStore);
   const [coupon, setCoupon] = useState(blankCoupon);
   const [tab, setTab] = useState("stores");
@@ -38,6 +40,8 @@ export default function Admin() {
     setStores(s); setCoupons(c); setSubmissions(r); setMessages(m); reload();
     const stats = await backendRequest<{store_id:string; clicks:number}[]>("/rest/v1/rpc/outbound_click_stats", {method:"POST", body:{p_days:30}, token:accessToken}).catch(() => null);
     setClicks(stats ? Object.fromEntries(stats.map(x => [x.store_id, Number(x.clicks)])) : null);
+    const answers = await backendRequest<{coupon_id:string; worked:number; failed:number}[]>("/rest/v1/rpc/coupon_vote_stats", {method:"POST", body:{p_days:30}, token:accessToken}).catch(() => null);
+    setVotes(answers ? Object.fromEntries(answers.map(x => [x.coupon_id, { worked: Number(x.worked), failed: Number(x.failed) }])) : null);
   }
   async function run(action: () => Promise<void>) { setBusy(true); setNotice(""); try { await action(); } catch(e) { if(e instanceof BackendError && e.status === 401) { setToken(""); setStores([]); setCoupons([]); } setNotice(e instanceof Error ? e.message : "تعذر تنفيذ الإجراء."); } finally { setBusy(false); } }
   return <section className="catalog-page container admin-page" dir="rtl">
@@ -125,7 +129,7 @@ export default function Admin() {
           <p>الكوبون المنتهي أو التابع لمتجر مخفي لا يظهر للزوار.</p>
           <button disabled={busy||!stores.length} className="button button--primary">حفظ الكوبون</button><button type="button" className="text-link" onClick={()=>setCoupon(blankCoupon)}>إلغاء التعديل</button>
         </form>
-        <div className="admin-list">{!coupons.length&&<p>لا توجد كوبونات بعد.</p>}{coupons.map(c=><article className="content-panel" key={c.id}><h2>{c.title}</h2><p>{stores.find(s=>s.id===c.store_id)?.name} · {c.published?"محدد للنشر":"مسودة"}</p><p dir="auto">{c.code||"بدون كود"} · {c.discount||"بدون رقم"}</p><button className="button button--outline" onClick={()=>setCoupon({...c,expires_at:c.expires_at||""})}>تعديل</button></article>)}</div>
+        <div className="admin-list">{!coupons.length&&<p>لا توجد كوبونات بعد.</p>}{coupons.map(c=><article className="content-panel" key={c.id}><h2>{c.title}</h2><p>{stores.find(s=>s.id===c.store_id)?.name} · {c.published?"محدد للنشر":"مسودة"}</p><p dir="auto">{c.code||"بدون كود"} · {c.discount||"بدون رقم"}</p>{votes&&<p>تقييم الزوار آخر 30 يوم: {votes[c.id]?.worked??0} فعال · {votes[c.id]?.failed??0} غير فعال</p>}<button className="button button--outline" onClick={()=>setCoupon({...c,expires_at:c.expires_at||""})}>تعديل</button></article>)}</div>
       </>}
       </div>
     </>}
