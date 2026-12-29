@@ -1194,8 +1194,7 @@ html { scroll-padding-top:168px; }
 .category-directory { display:grid; grid-template-columns:260px minmax(0,1fr); align-items:start; gap:32px; }
 .category-directory__side { display:grid; gap:16px; }
 .category-directory__card { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fff; }
-.category-directory__card-title { margin:0; padding:34px 18px; color:#fff; background:var(--olive); font-size:21px; font-weight:500; line-height:1.6; text-align:center; text-wrap:balance; }
-.category-directory__card-title--mint { color:var(--olive); background:#E8F1ED; }
+.category-directory__card-title { margin:0; padding:34px 18px; color:var(--olive); background:#E8F1ED; font-size:21px; font-weight:500; line-height:1.6; text-align:center; text-wrap:balance; }
 .category-directory__totals { display:grid; gap:16px; margin:0; padding:20px; }
 .category-directory__totals dt { color:var(--muted); font-size:14px; }
 .category-directory__totals dd { margin:2px 0 0; color:var(--ink); font-size:22px; font-weight:800; }
