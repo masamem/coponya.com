@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { CalendarDays, Check, Scissors, X } from "lucide-react";
+import { CalendarDays, Check, Scissors, Search, X } from "lucide-react";
 import { toast } from "sonner";
 import "./WelcomeTicket.css";
 import { logoUrl } from "@/lib/brandLogo";
@@ -10,7 +10,7 @@ import { copyCouponCode, couponCopyOpensUrl } from "@/lib/couponAffiliate";
 import { benefitLabel } from "@/lib/couponValue";
 import { storeShortName } from "@/lib/storeName";
 import { CONSENT_EVENT, readConsent } from "@/lib/tracking";
-import { WELCOME_DELAY_MS, WELCOME_KEY, WELCOME_SHRINK_MS, welcomeCoupon, welcomeDue, welcomeTerms } from "@/lib/welcomeTicket";
+import { WELCOME_DELAY_MS, WELCOME_KEY, WELCOME_SHRINK_MS, couponOfTheDay, dailyCandidates, welcomeDue, welcomeTerms } from "@/lib/welcomeTicket";
 
 /** Phones, and any window too short for the hanging ticket, get the small card at the bottom. */
 const HANGING = "(min-width: 701px) and (min-height: 600px)";
@@ -23,12 +23,13 @@ const isBusy = () => document.hidden
   || !!document.activeElement?.matches("input,textarea,select");
 
 /**
- * A ticket that swings in, tears along its dotted line and shows a real code. Once a week per
+ * A ticket that swings in and tears along its dotted line. The first one introduces Coponya and leads
+ * to the search; later ones hold the code of the day. Once a week per
  * browser, a few seconds after the privacy message is answered, never over another window
  * (`blocked`: a coupon window, the menu or a search). The phone card then shrinks to a small tab
  * at the edge of the screen, which opens it again.
  */
-export default function WelcomeTicket({ coupons, blocked }: { coupons: readonly Coupon[]; blocked: boolean }) {
+export default function WelcomeTicket({ coupons, blocked, onSearch }: { coupons: readonly Coupon[]; blocked: boolean; onSearch: () => void }) {
   const [view, setView] = useState<"hanging" | "card" | "tab" | null>(null);
   const [consented, setConsented] = useState(false);
   useEffect(() => {
@@ -37,17 +38,21 @@ export default function WelcomeTicket({ coupons, blocked }: { coupons: readonly 
     window.addEventListener(CONSENT_EVENT, update);
     return () => window.removeEventListener(CONSENT_EVENT, update);
   }, []);
-  const coupon = welcomeCoupon(coupons);
-  const ready = !!coupon && consented && !blocked && !view;
+  const picks = dailyCandidates(coupons);
+  const [first, setFirst] = useState(true);
+  const coupon = first ? null : couponOfTheDay(coupons);
+  const ready = picks.length > 0 && consented && !blocked && !view;
   useEffect(() => {
     if (!ready) return;
     let timer = 0;
     const attempt = () => {
       try {
-        if (!welcomeDue(localStorage.getItem(WELCOME_KEY))) return;
+        const saved = localStorage.getItem(WELCOME_KEY);
+        if (!welcomeDue(saved)) return;
         if (isBusy()) { timer = window.setTimeout(attempt, 2000); return; }
         // Saved first: a browser that can't remember it would show the ticket on every visit.
         localStorage.setItem(WELCOME_KEY, String(Date.now()));
+        setFirst(!saved);
       } catch { return; }
       setView(window.matchMedia(HANGING).matches ? "hanging" : "card");
     };
@@ -65,20 +70,25 @@ export default function WelcomeTicket({ coupons, blocked }: { coupons: readonly 
     return () => media.removeEventListener("change", close);
   }, [view]);
 
-  if (!coupon || !view) return null;
-  const close = () => setView(null);
-  if (view === "tab") return <button type="button" className="wt-tab" dir="rtl" aria-label={`عرض كود ${storeShortName(coupon.store)}، ${benefitLabel(coupon)} ${coupon.discount}`} onClick={() => { setReopened(true); setView("card"); }}>
-    <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} className="wt__logo"/><strong>{coupon.discount}</strong>
+  if (!picks.length || !view) return null;
+  const label = coupon ? `كود اليوم من ${storeShortName(coupon.store)}` : "قبل ما تدفع، شيّك على كوبونيا";
+  const ticket = { coupon, stores: picks, onSearch, onClose: () => setView(null) };
+  const close = ticket.onClose;
+  if (view === "tab") return <button type="button" className="wt-tab" dir="rtl" aria-label={`فتح: ${label}`} onClick={() => { setReopened(true); setView("card"); }}>
+    {coupon ? <><StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} className="wt__logo"/><strong>{coupon.discount}</strong></>
+      : <><img className="wt__icon" src={ICON} alt=""/><strong>وفّر</strong></>}
   </button>;
-  if (view === "card") return <aside className="wt wt--card" dir="rtl" aria-label={`كود ${storeShortName(coupon.store)}`}><Ticket coupon={coupon} card reopened={reopened} onClose={close} onShrink={() => setView("tab")}/></aside>;
+  if (view === "card") return <aside className="wt wt--card" dir="rtl" aria-label={label}><Ticket {...ticket} card reopened={reopened} onShrink={() => setView("tab")}/></aside>;
   return <Dialog.Root open onOpenChange={open => { if (!open) close(); }}><Dialog.Portal>
     <Dialog.Overlay className="wt__shade"/>
     <Dialog.Content className="wt wt--hanging" dir="rtl" aria-describedby={undefined} onOpenAutoFocus={event => { event.preventDefault(); (event.currentTarget as HTMLElement | null)?.focus(); }}>
-      <Dialog.Title className="sr-only">{`كود ${storeShortName(coupon.store)} من كوبونيا`}</Dialog.Title>
-      <Ticket coupon={coupon} card={false} onClose={close}/>
+      <Dialog.Title className="sr-only">{label}</Dialog.Title>
+      <Ticket {...ticket} card={false}/>
     </Dialog.Content>
   </Dialog.Portal></Dialog.Root>;
 }
+
+const ICON = "/brand/coponya-icon.svg?v=20261030-colors";
 
 /** A pendulum losing its swing, as animation steps. */
 function swing(size: number, turns: number, fade: number): Keyframe[] {
@@ -92,7 +102,7 @@ function swing(size: number, turns: number, fade: number): Keyframe[] {
 const TUCKED: Keyframe[] = [{ opacity: 0, transform: "translateX(12px) scale(.2)" }, { opacity: 1, transform: "none" }];
 const SCRAPS = [0, 1, 2, 3, 4, 5, 6, 7];
 
-function Ticket({ coupon, card, reopened, onClose, onShrink }: { coupon: Coupon; card: boolean; reopened?: boolean; onClose: () => void; onShrink?: () => void }) {
+function Ticket({ coupon, stores, card, reopened, onSearch, onClose, onShrink }: { coupon: Coupon | null; stores: readonly Coupon[]; onSearch: () => void; card: boolean; reopened?: boolean; onClose: () => void; onShrink?: () => void }) {
   // Without motion, or back from the small tab, the ticket is simply already open.
   const [phase, setPhase] = useState<"covered" | "ripping" | "open">(() => reopened || window.matchMedia(CALM).matches ? "open" : "covered");
   const [copied, setCopied] = useState(false);
@@ -182,41 +192,52 @@ function Ticket({ coupon, card, reopened, onClose, onShrink }: { coupon: Coupon;
     return () => { window.clearTimeout(timer); element.removeEventListener("pointerdown", wait); };
   }, [phase, card]);
 
-  const storeName = storeShortName(coupon.store);
-  const benefit = benefitLabel(coupon);
-  const terms = welcomeTerms(coupon).slice(0, card ? 1 : 2);
-  const storeUrl = couponCopyOpensUrl(coupon) ?? undefined;
   // As in the coupon window: a real link opens the store, so pop-up blockers let it through.
   const copy = async () => {
+    if (!coupon) return;
     const result = await copyCouponCode(coupon, { open: () => {} });
     if (result.copied) setCopied(true);
     else toast.error("تعذر النسخ. حدد الكود وانسخه يدوياً.");
   };
+  const storeName = coupon ? storeShortName(coupon.store) : "";
+  const storeUrl = (coupon && couponCopyOpensUrl(coupon)) ?? undefined;
+  const terms = coupon ? welcomeTerms(coupon).slice(0, card ? 1 : 2) : [];
+  const logo = (c: Coupon) => <StoreLogo key={c.id} initial={c.initial} tone={c.tone} logoUrl={c.logoUrl} className="wt__logo"/>;
+  const brand = <img className="wt__brand" src={logoUrl} alt="كوبونيا" width="1356" height="535"/>;
   const TermIcon = ({ line }: { line: string }) => line.startsWith("ينتهي في") ? <CalendarDays size={16} aria-hidden="true"/> : <Check size={16} aria-hidden="true"/>;
 
   return <div ref={root} className="wt__drop" data-part="drop"><div className="wt__hang" data-part="hang"><div className="wt__kick" data-part="kick">
     <div className="wt__paper">
       <div className="wt__top">
-        {!card && <img className="wt__brand" src={logoUrl} alt="كوبونيا" width="1356" height="535"/>}
-        {card && <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} className="wt__logo"/>}
-        <strong className="wt__figure">{coupon.discount}</strong>
-        {card ? <span className="wt__benefit">{benefit}</span>
-          : <span className="wt__benefit"><StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} className="wt__logo"/>{benefit} من {storeName}</span>}
+        {!coupon && (card ? <><img className="wt__icon" src={ICON} alt=""/><strong className="wt__side-name">كوبونيا</strong></>
+          : <>{brand}<p className="wt__headline">قبل ما تدفع،<br/>شيّك على كوبونيا</p></>)}
+        {coupon && <>
+          {card ? logo(coupon) : brand}
+          <strong className="wt__figure">{coupon.discount}</strong>
+          {card ? <span className="wt__benefit">{benefitLabel(coupon)} {storeName}</span>
+            : <span className="wt__benefit" data-long={storeName.length > 14 || undefined}>{logo(coupon)}{benefitLabel(coupon)} من {storeName}</span>}
+        </>}
       </div>
       <div className="wt__stub">
         <div className="wt__inside" data-hidden={phase === "covered" || undefined}>
-          {card && <strong className="wt__name">كود {storeName}</strong>}
-          <div className="wt__code" data-part="code">
-            <strong dir="ltr">{coupon.code}</strong>
-            <a className="wt__copy" href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" onClick={copy} aria-label={`نسخ الكود وفتح ${storeName} في تبويب جديد`}>{copied ? "تم النسخ" : "نسخ"}</a>
-          </div>
-          {(!card || copied) && <p className="wt__note" role="status" data-copied={copied || undefined}>{copied ? (card ? `الصقه في ${storeName} عند الدفع` : "تم نسخ الكود، الصقه في خانة الخصم عند الدفع") : `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد`}</p>}
-          {!(card && copied) && terms.length > 0 && <ul className="wt__terms" aria-label="شروط الاستخدام">{terms.map(line => <li key={line}><TermIcon line={line}/>{line}</li>)}</ul>}
+          <strong className="wt__name">{coupon ? "كود اليوم" : card ? "أكواد خصم لمتاجرك" : "أكواد خصم لمتاجرك المفضلة"}</strong>
+          {!coupon && <>
+            <div className="wt__stores" aria-hidden="true">{stores.slice(0, 5).map(logo)}</div>
+            <button type="button" className="wt__copy wt__search" data-part="code" onClick={onSearch}><Search size={18} aria-hidden="true"/> ابحث عن متجرك</button>
+          </>}
+          {coupon && <>
+            <div className="wt__code" data-part="code">
+              <strong dir="ltr">{coupon.code}</strong>
+              <a className="wt__copy" href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" onClick={copy} aria-label={`نسخ الكود وفتح ${storeName} في تبويب جديد`}>{copied ? "تم النسخ" : "نسخ"}</a>
+            </div>
+            {(!card || copied || !terms.length) && <p className="wt__note" role="status" data-copied={copied || undefined}>{card ? "الصقه في المتجر عند الدفع" : copied ? "تم نسخ الكود، الصقه في خانة الخصم عند الدفع" : "اضغط نسخ وسنفتح لك المتجر في تبويب جديد"}</p>}
+            {!(card && copied) && terms.length > 0 && <ul className="wt__terms" aria-label="شروط الاستخدام">{terms.map(line => <li key={line}><TermIcon line={line}/>{line}</li>)}</ul>}
+          </>}
         </div>
       </div>
     </div>
     {phase !== "open" && <div className="wt__cover" data-part="cover">
-      <p>كودك داخل التذكرة</p>
+      <p>{coupon ? "كود اليوم داخل التذكرة" : card ? <>قبل ما تدفع،<br/>شيّك على كوبونيا</> : "وفّر في طلبك الجاي"}</p>
       <button type="button" className="wt__cut" onClick={() => setPhase("ripping")}><Scissors size={card ? 18 : 20} aria-hidden="true"/> اقطعها الآن</button>
     </div>}
     {!card && <svg className="wt__string" width="400" height="640" viewBox="0 0 400 640" aria-hidden="true"><circle cx="200" cy="612" r="13" fill="#0f2f29"/><circle cx="200" cy="612" r="16" fill="none" stroke="#0d4e43" strokeWidth="6"/><path d="M200 0V470C200 510 191 556 196 612M200 0V470C201 510 210 556 204 612" fill="none" stroke="#e3efe9" strokeWidth="4" strokeLinecap="round"/></svg>}

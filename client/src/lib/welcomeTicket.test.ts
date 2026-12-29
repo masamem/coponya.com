@@ -1,19 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { WELCOME_EVERY_MS, welcomeCoupon, welcomeDue, welcomeTerms } from "./welcomeTicket";
+import { WELCOME_EVERY_MS, couponOfTheDay, dailyCandidates, welcomeDue, welcomeTerms } from "./welcomeTicket";
 
-const noon = { code: "CPY10", isDemo: false, discount: "10%", expiresAt: "2027-04-30", websiteUrl: "https://example.com/a" };
+const base = { id: "a", store: "A", code: "X1", isDemo: false, discount: "10%", expiresAt: null, verifiedAt: "2026-12-01", websiteUrl: "https://example.com/a", logoUrl: "/a.png" };
 const day = (value: string) => Date.parse(value);
+const now0 = day("2026-12-29T12:00:00Z");
 
-describe("welcomeCoupon", () => {
-  it("finds the live coupon", () => expect(welcomeCoupon([{ ...noon, code: "X" }, noon], day("2026-12-29"))).toBe(noon));
-  it("keeps it through its last day in Saudi time, then drops it", () => {
-    expect(welcomeCoupon([noon], day("2027-04-30T20:59:00Z"))).toBe(noon);
-    expect(welcomeCoupon([noon], day("2027-04-30T21:01:00Z"))).toBeNull();
+describe("code of the day", () => {
+  it("keeps only live, checked coupons of 10% or more, one per store", () => {
+    const list = [base, { ...base, id: "b" }, { ...base, id: "c", store: "C", discount: "5%" }, { ...base, id: "d", store: "D", verifiedAt: null },
+      { ...base, id: "e", store: "E", isDemo: true }, { ...base, id: "f", store: "F", websiteUrl: "" }, { ...base, id: "g", store: "G", expiresAt: "2026-12-28" }, { ...base, id: "h", store: "H", discount: "20%" }];
+    expect(dailyCandidates(list, now0).map(c => c.id)).toEqual(["h", "a"]);
   });
-  it("skips demo coupons and stores without a safe link", () => {
-    expect(welcomeCoupon([{ ...noon, isDemo: true }], 0)).toBeNull();
-    expect(welcomeCoupon([{ ...noon, websiteUrl: "" }], 0)).toBeNull();
+  it("stays the same all day in Saudi time and changes the next day", () => {
+    const list = ["A", "B", "C"].map(store => ({ ...base, id: store, store }));
+    const at = (value: string) => couponOfTheDay(list, day(value))!.id;
+    expect(at("2026-12-28T21:00:00Z")).toBe(at("2026-12-29T20:59:00Z"));
+    expect(at("2026-12-29T21:00:00Z")).not.toBe(at("2026-12-29T20:59:00Z"));
   });
+  it("is empty without a fitting coupon", () => expect(couponOfTheDay([], now0)).toBeNull());
 });
 
 describe("welcomeDue", () => {
