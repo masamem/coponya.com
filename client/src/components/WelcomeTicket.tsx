@@ -9,7 +9,7 @@ import { copyCouponCode, couponCopyOpensUrl } from "@/lib/couponAffiliate";
 import { benefitLabel } from "@/lib/couponValue";
 import { storeShortName } from "@/lib/storeName";
 import { CONSENT_EVENT, readConsent } from "@/lib/tracking";
-import { WELCOME_DELAY_MS, WELCOME_KEY, welcomeCoupon, welcomeDue, welcomeTerms } from "@/lib/welcomeTicket";
+import { WELCOME_DELAY_MS, WELCOME_KEY, WELCOME_SHRINK_MS, welcomeCoupon, welcomeDue, welcomeTerms } from "@/lib/welcomeTicket";
 
 /** Phones, and any window too short for the hanging ticket, get the small card at the bottom. */
 const HANGING = "(min-width: 701px) and (min-height: 600px)";
@@ -23,10 +23,12 @@ const isBusy = () => document.hidden
 
 /**
  * A ticket that swings in, tears along its dotted line and shows a real code. Once a week per
- * browser, a few seconds after the privacy message is answered, never over another window.
+ * browser, a few seconds after the privacy message is answered, never over another window
+ * (`blocked`: a coupon window, the menu or a search). The phone card then shrinks to a small tab
+ * at the edge of the screen, which opens it again.
  */
 export default function WelcomeTicket({ coupons, blocked }: { coupons: readonly Coupon[]; blocked: boolean }) {
-  const [view, setView] = useState<"hanging" | "card" | null>(null);
+  const [view, setView] = useState<"hanging" | "card" | "tab" | null>(null);
   const [consented, setConsented] = useState(false);
   useEffect(() => {
     const update = () => setConsented(!!readConsent());
@@ -51,7 +53,8 @@ export default function WelcomeTicket({ coupons, blocked }: { coupons: readonly 
     timer = window.setTimeout(attempt, WELCOME_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [ready]);
-  // A coupon window or the menu opened over the card, or the window changed shape.
+  const [reopened, setReopened] = useState(false);
+  // Something opened over the card, or the window changed shape.
   useEffect(() => { if (blocked) setView(null); }, [blocked]);
   useEffect(() => {
     if (!view) return;
@@ -63,7 +66,10 @@ export default function WelcomeTicket({ coupons, blocked }: { coupons: readonly 
 
   if (!coupon || !view) return null;
   const close = () => setView(null);
-  if (view === "card") return <aside className="wt wt--card" dir="rtl" aria-label={`كود ${storeShortName(coupon.store)}`}><Ticket coupon={coupon} card onClose={close}/></aside>;
+  if (view === "tab") return <button type="button" className="wt-tab" dir="rtl" aria-label={`عرض كود ${storeShortName(coupon.store)}، ${benefitLabel(coupon)} ${coupon.discount}`} onClick={() => { setReopened(true); setView("card"); }}>
+    <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} className="wt__logo"/><strong>{coupon.discount}</strong>
+  </button>;
+  if (view === "card") return <aside className="wt wt--card" dir="rtl" aria-label={`كود ${storeShortName(coupon.store)}`}><Ticket coupon={coupon} card reopened={reopened} onClose={close} onShrink={() => setView("tab")}/></aside>;
   return <Dialog.Root open onOpenChange={open => { if (!open) close(); }}><Dialog.Portal>
     <Dialog.Overlay className="wt__shade"/>
     <Dialog.Content className="wt wt--hanging" dir="rtl" aria-describedby={undefined} onOpenAutoFocus={event => { event.preventDefault(); (event.currentTarget as HTMLElement | null)?.focus(); }}>
@@ -81,17 +87,24 @@ function swing(size: number, turns: number, fade: number): Keyframe[] {
     return { transform: `rotate(${angle.toFixed(3)}deg)` };
   });
 }
+/** From the small tab at the bottom right to the full card. */
+const TUCKED: Keyframe[] = [{ opacity: 0, transform: "translateX(12px) scale(.2)" }, { opacity: 1, transform: "none" }];
 const SCRAPS = [0, 1, 2, 3, 4, 5, 6, 7];
 
-function Ticket({ coupon, card, onClose }: { coupon: Coupon; card: boolean; onClose: () => void }) {
-  // Without motion the ticket is simply already open.
-  const [phase, setPhase] = useState<"covered" | "ripping" | "open">(() => window.matchMedia(CALM).matches ? "open" : "covered");
+function Ticket({ coupon, card, reopened, onClose, onShrink }: { coupon: Coupon; card: boolean; reopened?: boolean; onClose: () => void; onShrink?: () => void }) {
+  // Without motion, or back from the small tab, the ticket is simply already open.
+  const [phase, setPhase] = useState<"covered" | "ripping" | "open">(() => reopened || window.matchMedia(CALM).matches ? "open" : "covered");
   const [copied, setCopied] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const play = (part: string, frames: Keyframe[], options: KeyframeAnimationOptions) =>
     root.current?.querySelector(`[data-part="${part}"]`)?.animate(frames, { fill: "backwards", ...options });
 
   useLayoutEffect(() => {
+    if (reopened) {
+      root.current?.querySelector<HTMLElement>(".wt__copy")?.focus({ preventScroll: true });
+      if (!window.matchMedia(CALM).matches) play("drop", TUCKED, { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" });
+      return;
+    }
     if (phase !== "covered") return;
     const running = card ? [
       play("drop", [{ transform: "translateY(280px)" }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(.2,.9,.3,1.1)" }),
@@ -143,6 +156,29 @@ function Ticket({ coupon, card, onClose }: { coupon: Coupon; card: boolean; onCl
     if (root.current?.querySelector('[data-part="cover"]')?.contains(document.activeElement)) root.current.querySelector<HTMLElement>(".wt__copy")?.focus();
     const timer = window.setTimeout(() => setPhase("open"), card ? 1050 : 1150);
     return () => window.clearTimeout(timer);
+  }, [phase, card]);
+
+  // The open phone card gives the page back after a while, but not under a finger or the keyboard's focus.
+  const shrink = useRef(onShrink);
+  shrink.current = onShrink;
+  useEffect(() => {
+    const element = root.current;
+    if (!card || phase !== "open" || !element) return;
+    let timer = 0;
+    let leaving: Animation | undefined;
+    const wait = () => {
+      window.clearTimeout(timer);
+      leaving?.cancel();
+      timer = window.setTimeout(() => {
+        if (element.querySelector(":focus-visible")) { wait(); return; }
+        if (window.matchMedia(CALM).matches) { shrink.current?.(); return; }
+        leaving = play("drop", [...TUCKED].reverse(), { duration: 260, easing: "ease-in", fill: "forwards" });
+        timer = window.setTimeout(() => shrink.current?.(), 260);
+      }, WELCOME_SHRINK_MS);
+    };
+    wait();
+    element.addEventListener("pointerdown", wait);
+    return () => { window.clearTimeout(timer); element.removeEventListener("pointerdown", wait); };
   }, [phase, card]);
 
   const storeName = storeShortName(coupon.store);

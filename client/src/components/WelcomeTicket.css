@@ -63,6 +63,7 @@
 /* Phones: a card above the bottom bar (z-index 25), so the torn part falls behind it. The page stays usable. */
 .wt--card { --wt-side:120px; position:fixed; z-index:24; bottom:24px; left:50%; width:min(400px,calc(100vw - 24px)); transform:translateX(-50%); }
 .wt--card .wt__hang,.wt--card .wt__kick { transform-origin:88% 100%; }
+.wt--card .wt__drop { transform-origin:100% 100%; }
 .wt--card .wt__kick { position:relative; }
 .wt--card .wt__paper { display:flex; height:170px; filter:drop-shadow(0 10px 22px rgba(4,24,19,.34)); }
 .wt--card .wt__top { flex:none; justify-content:center; gap:8px; box-sizing:border-box; width:var(--wt-side); padding:0 6px; border-radius:0 20px 20px 0; background:
@@ -87,5 +88,15 @@
 .wt--card .wt__cover p { font-size:19px; }
 .wt--card .wt__cut { gap:8px; min-height:44px; padding:0 18px; font-size:15px; }
 .wt--card .wt__close { top:4px; left:4px; color:var(--ink); }
-@media (max-width:700px) { .wt--card { bottom:calc(92px + env(safe-area-inset-bottom)); } }
+/* What the card shrinks to: a small ticket on the right edge ("back to top" is on the left). */
+.wt-tab { position:fixed; z-index:24; right:0; bottom:24px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; width:56px; height:76px; padding:0; border:0; color:#2b1700; cursor:pointer; filter:drop-shadow(0 6px 12px rgba(4,24,19,.3)); animation:wt-tab .22s ease-out; border-radius:14px 0 0 14px; background:
+  radial-gradient(circle 6px at 0 50%,#0000 5.5px,#fba55c 6px); }
+.wt-tab strong { font-size:16px; font-weight:800; line-height:1.2; }
+.wt-tab .wt__logo.store-logo { width:32px; height:32px; border-radius:8px; font-size:15px; }
+.wt-tab:focus-visible { outline:3px solid var(--olive-dark); outline-offset:2px; }
+@keyframes wt-tab { from { opacity:0; transform:translateX(100%); } }
+@media (prefers-reduced-motion:reduce) { .wt-tab { animation:none; } }
+/* Typing brings up the phone keyboard, which would push both over what is being typed. */
+body:has(input:focus,textarea:focus) :is(.wt--card,.wt-tab) { visibility:hidden; }
+@media (max-width:700px) { .wt-tab { bottom:calc(92px + env(safe-area-inset-bottom)); }.wt--card { bottom:calc(92px + env(safe-area-inset-bottom)); } }
 @media (max-width:359px) { .wt--card { --wt-side:98px; }.wt--card .wt__figure { font-size:32px; }.wt--card .wt__benefit { font-size:12px; }.wt--card .wt__cover p { font-size:16px; }.wt--card .wt__copy { padding:0 8px; font-size:14px; }.wt--card .wt__code strong { font-size:15px; } }
