@@ -28,7 +28,9 @@ import { CodePeekButton } from "@/components/CodePeekButton";
 import { CouponCard } from "@/components/CouponCard";
 import { useCatalog } from "@/contexts/CatalogContext";
 const Admin = lazy(() => import("./Admin"));
-import { readSaved, saveLocal, searchItems, searchRank } from "@/lib/catalog";
+import { readSaved, saveLocal, searchItems, type Coupon } from "@/lib/catalog";
+import { endsIn } from "@/lib/couponTime";
+import { homeCoupons, popularStores } from "@/lib/homePicks";
 import {
   ArrowUpLeft,
   BadgeCheck,
@@ -61,8 +63,6 @@ const SHOW_LEGACY_HERO = false;
 
 const logoUrl = "/brand/coponya-logo.svg?v=20261030-colors";
 const heroUrl = "/brand/seasonal/merchant-gifts-2026.webp";
-const spotlightUrl =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663890167905/YhatHEeNFLBL9m3u6y3Nwp/sahm-savings-spotlight-knrB4G87CxRHwAHAo2WEjz.webp";
 
 function BrandMark({ compact = false, inverse = false }: { compact?: boolean; inverse?: boolean }) {
   return (
@@ -97,6 +97,27 @@ function SectionHeading({
         {link}
 
       </Link>
+    </div>
+  );
+}
+
+/** Compact offer cards for the homepage's "ending soon" and "latest" sections. */
+function OfferGrid({ coupons, onReveal, showExpiry = false }: { coupons: Coupon[]; onReveal: (coupon: Coupon) => void; showExpiry?: boolean }) {
+  return (
+    <div className="latest-grid">
+      {coupons.map((coupon) => (
+        <article className="latest-card" key={couponKey(coupon)}>
+          <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} />
+          <div className="latest-card__copy">
+            <Link href={storePath(coupon.store)}>{storeShortName(coupon.store)}</Link>
+            <h3>{coupon.discount && <><b>{coupon.discount} {benefitLabel(coupon)}</b>{" "}</>}{splitTitle(coupon).rest}</h3>
+            {showExpiry && <small>{endsIn(coupon.expiresAt)}</small>}
+          </div>
+          {coupon.code
+            ? <CodePeekButton coupon={coupon} onReveal={onReveal} className="latest-card__cta" label={`عرض كوبون ${storeShortName(coupon.store)}`}/>
+            : <button type="button" className="button button--outline button--small" onClick={() => onReveal(coupon)} aria-label={`عرض ${storeShortName(coupon.store)}`}>اذهب للعرض</button>}
+        </article>
+      ))}
     </div>
   );
 }
@@ -313,18 +334,14 @@ export default function Home() {
     return counts;
   }, [coupons]);
   const couponsOf = (name: string) => perStore.get(name) || 0;
-  // Stores with something to offer come first; the rest are marked "قريباً".
-  const rankedStores = useMemo(() => [...stores].sort((a, b) => Number(!perStore.get(a.name)) - Number(!perStore.get(b.name))), [stores, perStore]);
   // Categories without a coupon stay off the homepage until they have one.
   const shownCategories = useMemo(() => {
     const names = categories.map(([name]) => name);
     const filled = names.filter((name) => coupons.some((c) => c.category === name));
     return filled.length ? filled : names;
   }, [categories, coupons]);
-  const latestCoupons = useMemo(
-    () => isLive ? [...coupons].sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "")).slice(0, 6) : [],
-    [coupons, isLive],
-  );
+  const picks = useMemo(() => homeCoupons(coupons), [coupons]);
+  const popular = useMemo(() => popularStores(stores, coupons), [stores, coupons]);
   const toggleFavorite = (name: string) =>
     setFavorites((current) =>
       current.includes(name)
@@ -563,69 +580,14 @@ export default function Home() {
 
             <div className="container home-tagline"><p><strong>كوبونيا</strong> | وجهتك لأحدث أكواد الخصم في السعودية</p></div>
 
-            <CategoryStrip names={shownCategories} />
-
-            <PopularStores stores={stores.filter((store) => couponsOf(store.name) > 0)} />
-
-            <section className="section stores-section">
-              <div className="container">
-                <SectionHeading
-                  eyebrow="ابدأ من هنا"
-                  title="تصفّح المتاجر والعروض"
-                  link="عرض جميع المتاجر"
-                  href="/stores"
-                />
-                <div className="store-rail">
-                  {rankedStores.map((store) => (
-                    <Link
-                      href={storePath(store.name)}
-                      className="store-card"
-                      key={store.name}
-                    >
-                      <div className="store-card__head">
-                        <div className="store-visual">
-                          <StoreLogo
-                            initial={store.initial}
-                            logoUrl={store.logoUrl}
-                            tone={store.tone}
-                          />
-                          <span className="store-mini-badge">
-                            <Tag size={10} /> {isLive ? "متجر" : "تجريبي"}
-                          </span>
-                        </div>
-                        <ChevronLeft size={18} className="store-arrow" />
-                      </div>
-                      <strong>{storeShortName(store.name)}</strong>
-                      <span>
-                        {couponsOf(store.name) ? couponCount(couponsOf(store.name)) : "قريباً"}
-                      </span>
-                      <small>
-                        {store.discount ? <>{store.cashback ? "استرداد نقدي يصل إلى" : "خصم يصل إلى"} <b>{store.discount}</b></> : couponsOf(store.name) ? "عروض متاحة" : "دليل المتجر"}
-                      </small>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </section>
+            <PopularStores stores={popular} />
 
             <section className="section coupons-section" id="coupons">
               <div className="container">
-                <div className="coupon-intro">
-                  <div>
-                    <SectionHeading
-                      eyebrow="مختارة لك اليوم"
-                      title="أفضل كوبونات اليوم"
-                      link="كل الكوبونات"
-                    />
-                    <p>
-                      {isLive ? "اقرأ الشروط واختر الكوبون المناسب، واحفظه للوصول إليه بسرعة." : "استكشف الأكواد التجريبية، واحفظ اختياراتك للوصول إليها بسرعة."}
-                    </p>
-                  </div>
-                  <img src={spotlightUrl} alt="رسوم تجريدية لقسائم التوفير" />
-                </div>
+                <SectionHeading title="أفضل كوبونات اليوم" link="عرض كل الكوبونات" href="/deals" />
                 <div className="coupon-grid">
-                  {coupons.length ? (
-                    coupons.map((coupon) => (
+                  {picks.best.length ? (
+                    picks.best.map((coupon) => (
                       <CouponCard
                         key={couponKey(coupon)}
                         coupon={coupon}
@@ -645,29 +607,19 @@ export default function Home() {
               </div>
             </section>
 
+            <CategoryStrip names={shownCategories} />
 
-            {latestCoupons.length > 0 && <section className="section deals-section">
+            {isLive && picks.endingSoon.length > 0 && <section className="section deals-section">
               <div className="container">
-                <SectionHeading
-                  eyebrow="أضيفت مؤخراً"
-                  title="أحدث العروض"
-                  link="مشاهدة كل العروض"
-                  href="/deals"
-                />
-                <div className="latest-grid">
-                  {latestCoupons.map((coupon) => (
-                    <article className="latest-card" key={couponKey(coupon)}>
-                      <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} />
-                      <div className="latest-card__copy">
-                        <Link href={storePath(coupon.store)}>{storeShortName(coupon.store)}</Link>
-                        <h3>{coupon.discount && <><b>{coupon.discount} {benefitLabel(coupon)}</b>{" "}</>}{splitTitle(coupon).rest}</h3>
-                      </div>
-                      {coupon.code
-                        ? <CodePeekButton coupon={coupon} onReveal={openCoupon} className="latest-card__cta" label={`عرض كوبون ${storeShortName(coupon.store)}`}/>
-                        : <button type="button" className="button button--outline button--small" onClick={() => openCoupon(coupon)} aria-label={`عرض ${storeShortName(coupon.store)}`}>اذهب للعرض</button>}
-                    </article>
-                  ))}
-                </div>
+                <SectionHeading title="عروض تنتهي قريباً" link="مشاهدة كل العروض" href="/deals" />
+                <OfferGrid coupons={picks.endingSoon} onReveal={openCoupon} showExpiry />
+              </div>
+            </section>}
+
+            {isLive && picks.latest.length > 0 && <section className="section deals-section">
+              <div className="container">
+                <SectionHeading eyebrow="أضيفت مؤخراً" title="أحدث العروض" link="مشاهدة كل العروض" href="/deals" />
+                <OfferGrid coupons={picks.latest} onReveal={openCoupon} />
               </div>
             </section>}
 

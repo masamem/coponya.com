@@ -29,12 +29,17 @@ function riyadhDay(ms: number): number {
   return Math.floor((ms + 3 * 3_600_000) / DAY);
 }
 
+/** Whole days until an expiry date (YYYY-MM-DD): 0 on the last day, negative once it has passed, null when there is none. */
+export function daysLeft(date: string | null | undefined, now = Date.now()): number | null {
+  if (!date) return null;
+  const end = Date.parse(`${date.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(end) ? null : Math.floor(end / DAY) - riyadhDay(now);
+}
+
 /** "ينتهي خلال 9 أيام" for an expiry date (YYYY-MM-DD), or "" when there is none. */
 export function endsIn(date: string | null | undefined, now = Date.now()): string {
-  if (!date) return "";
-  const end = Date.parse(`${date.slice(0, 10)}T00:00:00Z`);
-  if (Number.isNaN(end)) return "";
-  const left = Math.floor(end / DAY) - riyadhDay(now);
+  const left = daysLeft(date, now);
+  if (left === null) return "";
   if (left < 0) return "انتهى";
   if (left === 0) return "ينتهي اليوم";
   if (left === 1) return "ينتهي غداً";
