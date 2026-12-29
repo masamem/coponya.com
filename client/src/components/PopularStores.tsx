@@ -1,11 +1,15 @@
 import { storeShortName } from "@/lib/storeName";
 import { storePath } from "@/lib/storeSlug";
-import { POPULAR_STORES } from "@/lib/homePicks";
+import { useSwipeMarquee } from "@/lib/useSwipeMarquee";
+import { useRef } from "react";
 import { Link } from "wouter";
 import { StoreLogo } from "@/components/StoreLogo";
 import "./PopularStores.css";
 
 type PopularStore = { name: string; initial: string; tone?: string; logoUrl?: string; discount?: string; cashback?: boolean };
+
+/** Time each store takes to pass, so the speed stays the same however many there are. */
+const SECONDS_PER_STORE = 6.8;
 
 // Short lists repeat so the moving row is wider than the screen.
 function fill<T>(items: T[], min: number): T[] {
@@ -15,9 +19,11 @@ function fill<T>(items: T[], min: number): T[] {
   return out;
 }
 
-/** One moving row of store logos, in the order given; each opens that store's page. */
+/** One moving row of store logos, in the order given; each opens that store's page. A finger can swipe it. */
 export default function PopularStores({ stores }: { stores: PopularStore[] }) {
-  const withLogos = stores.filter((store) => store.logoUrl).slice(0, POPULAR_STORES);
+  const track = useRef<HTMLDivElement>(null);
+  useSwipeMarquee(track);
+  const withLogos = stores.filter((store) => store.logoUrl);
   if (withLogos.length < 4) return null;
   const items = fill(withLogos, 10);
 
@@ -31,7 +37,7 @@ export default function PopularStores({ stores }: { stores: PopularStore[] }) {
           <Link href="/stores" className="text-link">عرض جميع المتاجر</Link>
         </div>
         <div className="popular-window">
-          <div className="popular-track">
+          <div className="popular-track" ref={track} style={{ animationDuration: `${items.length * SECONDS_PER_STORE}s` }}>
             {[0, 1].map((copy) => (
               <div className="popular-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
                 {items.map((store, index) => {

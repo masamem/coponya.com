@@ -4,7 +4,6 @@ import { discountRank } from "./couponValue";
 
 export const BEST_COUPONS = 8;
 export const LATEST_COUPONS = 6;
-export const POPULAR_STORES = 12;
 const ENDING_WITHIN_DAYS = 14;
 /** One coupon on its own does not make a section. */
 const ENDING_MIN = 2;
