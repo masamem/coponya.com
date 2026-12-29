@@ -287,7 +287,7 @@ export default function CatalogPage({
   }, [location, isLive, store, info?.[0], info?.[1], emptyCategory]);
   const isDirectory = location === "/coupons" || location === "/categories";
   // Pages under the main menu share the green header band.
-  const bandTitle = isDirectory ? "أقسام الكوبونات" : location === "/stores" || location === "/deals" || location === RAMADAN_PATH ? info?.[0] : undefined;
+  const bandTitle = isDirectory ? "أقسام التصنيفات" : location === "/stores" || location === "/deals" || location === RAMADAN_PATH ? info?.[0] : undefined;
   const isCoupons =
     location === "/favorites" ||
     !!store ||
@@ -339,7 +339,7 @@ export default function CatalogPage({
     : [];
   return (
     <section className={`catalog-page container${store ? " catalog-page--store" : ""}`}>
-      {bandTitle ? <header className={`directory-hero${location === RAMADAN_PATH ? " directory-hero--ramadan" : ""}`}>
+      {bandTitle ? <header className={`directory-hero${isDirectory ? " directory-hero--boxed" : ""}${location === RAMADAN_PATH ? " directory-hero--ramadan" : ""}`}>
         <nav className="breadcrumbs" aria-label="مسار التصفح">
           <Link href="/">الرئيسية</Link>
           <span>/</span>
