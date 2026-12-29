@@ -37,8 +37,6 @@
 .catalog-toolbar select { padding:12px; border:1px solid #dce5e0; border-radius:10px; background:white; font:inherit; }
 .filter-label { display:flex; align-items:center; gap:8px; }
 .results-count { color:#73807c; margin-block:22px; }
-.all-stores { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px; margin-top:28px; }
-.all-stores .store-logo { margin-bottom:20px; }
 .catalog-empty { display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; background:#f7f9f7; padding:50px 20px; border:1px dashed #dce5e0; border-radius:18px; }
 .catalog-empty h2,.catalog-empty p { margin:0; }
 .content-panel { max-width:800px; padding:32px; background:#f7f9f7; border:1px solid #e6ece8; border-radius:18px; }
@@ -284,8 +282,6 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
   .catalog-toolbar .catalog-search { grid-column:1/-1; min-width:0; }
   .catalog-toolbar input,.catalog-toolbar select,.catalog-search input,.support-form input,.support-form textarea { font-size:16px; min-width:0; }
   .catalog-toolbar select { width:100%; min-height:48px; }
-  .all-stores { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  .all-stores .store-card { min-width:0; padding:14px 10px; overflow-wrap:anywhere; }
   .store-overview-actions { display:grid; grid-template-columns:1fr; width:100%; }
   .store-overview-actions .button { min-width:0; width:100%; min-height:48px; }
   .store-overview-copy { width:100%; }
@@ -1078,7 +1074,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 html { scroll-padding-top:168px; }
 @media (max-width:700px) { html { scroll-padding-top:92px; } }
 /* Re-sorting a list must not shift the page under the sticky header. */
-.all-stores,.coupon-grid { overflow-anchor:none; }
+.coupon-grid { overflow-anchor:none; }
 .filter-label { font-size:13px; font-weight:600; color:var(--ink); }
 .filter-label > span { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
 .filter-label select { min-height:44px; padding:8px 12px; border:1px solid #CBD6D1; border-radius:10px; background:#fff; font-weight:400; }
@@ -1127,8 +1123,6 @@ html { scroll-padding-top:168px; }
 .discovery-columns .discovery-links a { display:flex; align-items:center; gap:12px; background:#fff; }
 .discovery-columns .discovery-links a:hover { border-color:var(--olive); background:var(--olive-soft); }
 .discovery-columns .discovery-links small { margin-inline-start:auto; color:var(--muted); font-size:13px; white-space:nowrap; }
-.all-stores .store-card > .store-logo { display:inline-grid; }
-.catalog-search + .filter-label { margin-top:14px; }
 .mobile-bottom-nav a:not([aria-current="page"]) { color:var(--muted); }
 
 /* Store page header: compact, with the best discount on its free side. */
@@ -1194,7 +1188,7 @@ html { scroll-padding-top:168px; }
 /* No room for the lines on phones, so the pill stands alone. The text scales with the screen to stay on one line from 320px up. */
 @media (max-width:700px) { .home-tagline { justify-content:center; margin-block:24px 14px; } .home-tagline::before,.home-tagline::after { display:none; } .home-tagline p { padding:8px 12px; border-radius:24px; font-size:min(13px,3.4vw); } }
 
-/* Coupons page: totals and links in a side column, categories beside it. */
+/* Categories and stores pages: totals in a side column, the list beside it. */
 .category-directory { display:grid; grid-template-columns:260px minmax(0,1fr); align-items:start; gap:32px; }
 .category-directory__side { display:grid; gap:16px; }
 .category-directory__card { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fff; }
@@ -1202,10 +1196,6 @@ html { scroll-padding-top:168px; }
 .category-directory__totals { display:grid; gap:16px; margin:0; padding:20px; }
 .category-directory__totals dt { color:var(--muted); font-size:14px; }
 .category-directory__totals dd { margin:2px 0 0; color:var(--ink); font-size:22px; font-weight:800; }
-.category-directory__links { display:grid; padding:10px 20px; }
-.category-directory__links a { padding:11px 0; color:var(--ink); font-size:15px; text-decoration:none; }
-.category-directory__links a + a { border-top:1px solid var(--line); }
-.category-directory__links a:hover,.category-directory__links a[aria-current="page"] { color:var(--olive); font-weight:600; }
 .category-directory__main h2 { margin:0 0 16px; font-size:20px; font-weight:500; line-height:1.7; }
 @media (max-width:900px) {
   .category-directory { grid-template-columns:minmax(0,1fr); gap:24px; }
@@ -1213,12 +1203,9 @@ html { scroll-padding-top:168px; }
   .category-directory__card-title { display:none; }
   .category-directory__totals { grid-template-columns:auto auto; justify-content:space-between; align-items:end; gap:12px; padding:14px 16px; }
   .category-directory__totals dt { font-size:13px; }
-  .category-directory__links { grid-template-columns:auto auto; justify-content:space-between; padding:2px 16px; gap:12px; }
-  .category-directory__links a { font-size:14px; }
-  .category-directory__links a + a { border-top:0; }
 }
 
-/* Coupons, stores and deals page header: a full-width green band with the breadcrumb and title. */
+/* Categories, stores, deals and Ramadan page header: a full-width green band with the breadcrumb and title. */
 .catalog-page:has(> .directory-hero) { padding-top:0; }
 .directory-hero { margin-bottom:32px; padding:26px 0 44px; color:#fff; }
 .directory-hero:not(.directory-hero--boxed) { border-image:linear-gradient(180deg,var(--olive),var(--olive-dark)) fill 0 / / 0 100vmax; }
@@ -1226,7 +1213,7 @@ html { scroll-padding-top:168px; }
 .directory-hero .breadcrumbs a { color:#fff; }
 .directory-hero h1 { margin:0; color:#fff; font-size:clamp(26px,3vw,36px); font-weight:500; line-height:1.5; }
 @media (max-width:700px) { .directory-hero { margin-bottom:24px; padding:18px 0 28px; } .directory-hero .breadcrumbs { margin-bottom:8px; font-size:13px; } }
-/* Categories page: the band stays as wide as the header content. */
+/* Categories and stores pages: the band stays as wide as the header content. */
 .directory-hero--boxed { margin-top:24px; padding:20px 28px 26px; border-radius:16px; background:linear-gradient(180deg,var(--olive),var(--olive-dark)); }
 @media (max-width:700px) { .directory-hero--boxed { margin-top:16px; padding:14px 18px 18px; } }
 .catalog-page .catalog-toolbar + .results-count { margin-top:16px; }

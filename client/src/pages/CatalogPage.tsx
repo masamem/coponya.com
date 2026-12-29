@@ -7,7 +7,6 @@ import { legalPages, legalTextParts, legalUpdated, type LegalPage } from "@/lib/
 import { navigate } from "wouter/use-browser-location";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { storeMetadata, storeStructuredData } from "@/lib/storeSeo";
-import { StoreLogo } from "@/components/StoreLogo";
 import TopOffers from "@/components/TopOffers";
 import RamadanPage from "@/components/RamadanPage";
 import { RAMADAN_PATH } from "@/lib/season";
@@ -16,22 +15,20 @@ import { useEffect, useState } from "react";
 import { pages } from "@/lib/pageInfo";
 import { Link } from "wouter";
 import { isRecent } from "@/lib/couponTime";
-import { arabicDate, couponCount, newOfferCount, offerCount } from "@/lib/arabicCount";
+import { arabicDate, newOfferCount, offerCount } from "@/lib/arabicCount";
 import { canonicalPath } from "@/lib/routeMetadata";
 import { Search, Heart, SlidersHorizontal, Tag, BadgeCheck, CalendarCheck, Target, Database, Cookie, ExternalLink, RefreshCw, Clock3, Mail, type LucideIcon } from "lucide-react";
 import { useCatalog } from "@/contexts/CatalogContext";
 import {
   type Coupon,
   matchesSearch,
-  searchItems,
   readSaved,
   saveLocal,
 } from "@/lib/catalog";
 import { CouponCard } from "@/components/CouponCard";
 import { StoreOverview, StoreArticle } from "@/components/StoreProfile";
 import { bestCoupon as pictureCoupon } from "@/lib/storeImage";
-import { DirectorySidebar } from "@/components/DirectorySidebar";
-import { CategoryDirectory } from "@/components/CategoryDirectory";
+import { Directory } from "@/components/Directory";
 import { StoreFilterPanel, StoreInfoPanel } from "@/components/StoreSidebar";
 import SubmitCoupon from "@/components/SubmitCoupon";
 
@@ -326,7 +323,6 @@ export default function CatalogPage({
         .slice(0, 6)
         .map(({ s }) => s)
     : [];
-  const couponsOf = (name: string) => coupons.filter((c) => c.store === name).length;
   const storeCodes = storeCoupons.filter((c) => !!c.code).length;
   const popularStores = store
     ? stores
@@ -339,7 +335,7 @@ export default function CatalogPage({
     : [];
   return (
     <section className={`catalog-page container${store ? " catalog-page--store" : ""}`}>
-      {bandTitle ? <header className={`directory-hero${isDirectory ? " directory-hero--boxed" : ""}${location === RAMADAN_PATH ? " directory-hero--ramadan" : ""}`}>
+      {bandTitle ? <header className={`directory-hero${isDirectory || location === "/stores" ? " directory-hero--boxed" : ""}${location === RAMADAN_PATH ? " directory-hero--ramadan" : ""}`}>
         <nav className="breadcrumbs" aria-label="مسار التصفح">
           <Link href="/">الرئيسية</Link>
           <span>/</span>
@@ -462,60 +458,11 @@ export default function CatalogPage({
       </div>
       {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores.slice(0, 5)} popular={popularStores} coupons={storeCoupons} onReveal={onReveal} />}
       </div>
-      {location === "/stores" && (
-        <div className="category-directory">
-          <DirectorySidebar page="stores" total={stores.length} coupons={coupons.length} />
-          <div className="category-directory__main">
-          <label className="catalog-search">
-            <Search size={20} />
-            <input
-              id="catalog-search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="ابحث باسم المتجر"
-              aria-label="ابحث باسم المتجر"
-            />
-          </label>
-          <label className="filter-label"><span>ترتيب المتاجر</span>
-            <select value={sort} onChange={e => setSort(e.target.value)}>
-              <option value="default">حسب الاسم</option><option value="available">الأكثر كوبونات</option>
-            </select>
-          </label>
-          <div className="all-stores">
-            {searchItems(stores, query, (s) => s.name)
-              .sort((a, b) => Number(!couponsOf(a.name)) - Number(!couponsOf(b.name)) || (sort === "available" ? couponsOf(b.name) - couponsOf(a.name) : 0) || storeShortName(a.name).localeCompare(storeShortName(b.name), "ar"))
-              .map((s) => (
-                <Link
-                  href={storePath(s.name)}
-                  key={s.name}
-                  className="store-card"
-                >
-                  <StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/>
-                  <strong>{storeShortName(s.name)}</strong>
-                  <span>
-                    {couponsOf(s.name) ? couponCount(couponsOf(s.name)) : "قريباً"}
-                  </span>
-                  <small>
-                    {couponsOf(s.name) ? "تصفح الكوبونات" : "دليل المتجر"}
-                  </small>
-                </Link>
-              ))}
-          </div>
-          {!stores.some((s) => matchesSearch(s.name, query)) && (
-            <div className="catalog-empty">
-              <h2>لم نجد هذا المتجر</h2>
-              <button
-                className="button button--outline"
-                onClick={() => setQuery("")}
-              >
-                مسح البحث
-              </button>
-            </div>
-          )}
-          </div>
-        </div>
-      )}
-      {isDirectory && <CategoryDirectory names={categories.map(([name]) => name)} coupons={coupons} />}
+      {location === "/stores" && <Directory key="stores" page="stores" total={coupons.length} entries={stores
+        .map((s) => ({ key: s.name, name: storeShortName(s.name), href: storePath(s.name), coupons: coupons.filter((c) => c.store === s.name) }))
+        .sort((a, b) => a.name.localeCompare(b.name, "ar"))} />}
+      {isDirectory && <Directory key="categories" page="categories" total={coupons.length} entries={categories
+        .map(([name]) => ({ key: name, name, href: `/categories/${encodeURIComponent(name)}`, coupons: coupons.filter((c) => c.category === name) }))} />}
       {location === "/deals" && <TopOffers onReveal={onReveal}/>}
       {location === RAMADAN_PATH && <RamadanPage onReveal={onReveal} />}
       {location === "/submit-coupon" && <SubmitCoupon />}
