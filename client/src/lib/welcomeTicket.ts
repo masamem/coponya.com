@@ -1,9 +1,8 @@
 import type { Coupon } from "./catalog";
 import { termLines } from "./couponTerms";
+import { discountRank } from "./couponValue";
 import { safeOutboundUrl } from "./outbound";
 
-/** The coupon shown in the welcome ticket. When it is unpublished or expired, no ticket appears. */
-export const WELCOME_CODE = "CPY10";
 /** How long after the visitor becomes free (privacy message answered, no window open) it appears. */
 export const WELCOME_DELAY_MS = 4000;
 /** How long the open phone card stays before it shrinks to the small tab. */
@@ -14,10 +13,22 @@ export const WELCOME_KEY = "coponya-welcome-seen";
 /** Today's date in Saudi time, as the database writes dates (YYYY-MM-DD). */
 const riyadhDay = (now: number) => new Date(now + 3 * 3_600_000).toISOString().slice(0, 10);
 
-type Candidate = Pick<Coupon, "code" | "isDemo" | "discount" | "expiresAt" | "websiteUrl">;
-export function welcomeCoupon<T extends Candidate>(coupons: readonly T[], now = Date.now()): T | null {
-  return coupons.find(c => c.code === WELCOME_CODE && c.isDemo === false && !!c.discount
-    && !!safeOutboundUrl(c.websiteUrl) && (!c.expiresAt || c.expiresAt.slice(0, 10) >= riyadhDay(now))) ?? null;
+type Candidate = Pick<Coupon, "id" | "store" | "code" | "isDemo" | "discount" | "expiresAt" | "verifiedAt" | "websiteUrl" | "logoUrl">;
+
+/** Coupons good enough for "code of the day": live, checked, 10% or more, from a store with a logo; one per store. */
+export function dailyCandidates<T extends Candidate>(coupons: readonly T[], now = Date.now()): T[] {
+  const stores = new Set<string>();
+  return coupons.filter(c => c.isDemo === false && !!c.code && !!c.verifiedAt && !!c.logoUrl
+    && discountRank(c.discount) >= discountRank("10%") && !!safeOutboundUrl(c.websiteUrl)
+    && (!c.expiresAt || c.expiresAt.slice(0, 10) >= riyadhDay(now)))
+    .sort((a, b) => discountRank(b.discount) - discountRank(a.discount) || (a.id || "").localeCompare(b.id || ""))
+    .filter(c => !stores.has(c.store) && !!stores.add(c.store));
+}
+
+/** The same coupon for everyone all day in Saudi time, and the next one tomorrow. */
+export function couponOfTheDay<T extends Candidate>(coupons: readonly T[], now = Date.now()): T | null {
+  const list = dailyCandidates(coupons, now);
+  return list.length ? list[Math.floor(Date.parse(riyadhDay(now)) / 86_400_000) % list.length] : null;
 }
 
 /** True when this browser has not shown the ticket in the last week. A time in the future (a changed clock) is ignored. */

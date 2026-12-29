@@ -773,7 +773,7 @@ export default function Home() {
         </Link>
       </div>
 
-      <WelcomeTicket coupons={coupons} blocked={!!modalCoupon || menuOpen || location === "/search" || !!query.trim()}/>
+      <WelcomeTicket coupons={coupons} blocked={!!modalCoupon || menuOpen || location === "/search" || !!query.trim()} onSearch={goSearch}/>
       <CouponDialog coupon={modalCoupon} revealed={revealResult} onClose={closeCoupon} returnFocusTo={couponTrigger.current}/>
     </div>
     </>
