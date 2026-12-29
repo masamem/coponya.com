@@ -690,18 +690,18 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .topbar__search-wrap .search-discovery { position:absolute; z-index:30; top:calc(100% + 8px); right:0; left:0; max-width:none; margin:0; box-shadow:var(--shadow); }
 .topbar__mobile-actions { display:none; }
 @media (max-width:700px) {
-  .topbar__main { justify-content:space-between; min-height:68px; gap:12px; }
+  .topbar__main { justify-content:space-between; min-height:76px; gap:12px; }
   .topbar__search-wrap { display:none; }
   .topbar__mobile-actions { display:flex; align-items:center; gap:10px; }
-  .topbar__round { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#ECECEC; color:#1E2A28; }
+  .topbar__round { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#ECECEC; color:#1E2A28; }
   .topbar__round:hover, .topbar__round[aria-expanded="true"] { background:var(--olive-soft); color:var(--olive); }
-  /* Closed: one row under the logo that can be swiped. Open: a full list. */
-  .topbar__links { justify-content:space-between; gap:14px; min-height:46px; overflow-x:auto; scrollbar-width:none; }
-  .topbar__links::-webkit-scrollbar { display:none; }
-  .topbar__links a { flex:none; font-size:14px; }
-  .topbar__nav--open .topbar__links { flex-direction:column; justify-content:flex-start; gap:0; padding-block:6px; }
-  .topbar__nav--open .topbar__links a { padding:14px 4px; font-size:17px; border-bottom:1px solid #E8E8E8; box-shadow:none; }
-  .topbar__nav--open .topbar__links a:last-child { border-bottom:0; }
+  .topbar__nav { display:none; box-shadow:0 6px 10px rgba(0,0,0,.08); }
+  .topbar__nav--open { display:block; }
+  .topbar__links { flex-direction:column; gap:0; min-height:0; padding-block:6px; }
+  .topbar__links a { padding:14px 4px; font-size:17px; border-bottom:1px solid #E8E8E8; }
+  .topbar__links a[aria-current="page"] { font-weight:400; box-shadow:none; }
+  .topbar__links a:last-child { border-bottom:0; }
+  .topbar__links .topbar__home { display:none; }
 }
 /* Brand promo banner under the hero (desktop and mobile art via <picture>). */
 .promo-banner { padding-top:32px; }
@@ -1067,7 +1067,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 
 /* Site audit fixes (2026-12-26) */
 html { scroll-padding-top:142px; }
-@media (max-width:700px) { html { scroll-padding-top:130px; } }
+@media (max-width:700px) { html { scroll-padding-top:92px; } }
 /* Re-sorting a list must not shift the page under the sticky header. */
 .coupon-grid { overflow-anchor:none; }
 .filter-label { font-size:13px; font-weight:600; color:var(--ink); }

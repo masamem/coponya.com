@@ -229,15 +229,6 @@ export default function Home() {
   }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement | null>(null);
-  const topbarLinks = useRef<HTMLDivElement | null>(null);
-  // On phones the links are one swipeable row: keep the current page's link in view.
-  useEffect(() => {
-    const row = topbarLinks.current;
-    const current = row?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!row || !current || row.scrollWidth <= row.clientWidth) return;
-    const rowBox = row.getBoundingClientRect(), linkBox = current.getBoundingClientRect();
-    row.scrollLeft += linkBox.left + linkBox.width / 2 - (rowBox.left + rowBox.width / 2);
-  }, [location, menuOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (event: KeyboardEvent) => {
@@ -420,8 +411,8 @@ export default function Home() {
           </div>
         </div>
         <nav id="topbar-nav" className={`topbar__nav ${menuOpen ? "topbar__nav--open" : ""}`} aria-label="التنقل الرئيسي">
-          <div className="container topbar__links" ref={topbarLinks}>
-            <Link href="/" aria-current={location === "/" ? "page" : undefined}>الرئيسية</Link>
+          <div className="container topbar__links">
+            <Link href="/" className="topbar__home" aria-current={location === "/" ? "page" : undefined}>الرئيسية</Link>
             <Link href="/stores" aria-current={location === "/stores" ? "page" : undefined}>جميع المتاجر</Link>
             <Link href="/coupons" aria-current={location === "/coupons" ? "page" : undefined}>الكوبونات</Link>
             <Link href="/deals" aria-current={location === "/deals" ? "page" : undefined}>العروض</Link>
