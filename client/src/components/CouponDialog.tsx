@@ -15,13 +15,18 @@ import { trackCouponFeedback } from "@/lib/tracking";
 import type { CouponReveal } from "@/lib/couponReveal";
 import { outboundPath, safeOutboundUrl } from "@/lib/outbound";
 
-export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo }: { coupon: Coupon | null; revealed?: CouponReveal | null; onClose: () => void; returnFocusTo?: HTMLElement | null }) {
+export default function CouponDialog({ coupon: openCoupon, revealed: openReveal, onClose, returnFocusTo }: { coupon: Coupon | null; revealed?: CouponReveal | null; onClose: () => void; returnFocusTo?: HTMLElement | null }) {
+  // The window keeps showing its last coupon while it fades out.
+  const last = useRef({ coupon: openCoupon, revealed: openReveal });
+  if (openCoupon) last.current = { coupon: openCoupon, revealed: openReveal };
+  const { coupon, revealed } = last.current;
   const [copied, setCopied] = useState(false);
   const [used, setUsed] = useState<CouponReveal | null>(null);
   useEffect(() => {
+    if (!openCoupon) return;
     setCopied(false);
     setUsed(null);
-  }, [coupon]);
+  }, [openCoupon]);
   // The button says "copied" for a few seconds; the note under it stays.
   useEffect(() => {
     if (!copied) return;
@@ -46,7 +51,7 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
   const storeUrl = directUrl && coupon ? (coupon.isDemo === false ? outboundPath(coupon.store, coupon.id) : directUrl) : null;
   const demo = coupon?.isDemo !== false;
   const [linkCopied, setLinkCopied] = useState(false);
-  useEffect(() => setLinkCopied(false), [coupon]);
+  useEffect(() => { if (openCoupon) setLinkCopied(false); }, [openCoupon]);
   const shareUrl = coupon && typeof window !== "undefined" ? `${window.location.origin}${storePath(coupon.store)}${coupon.id ? `?coupon=${encodeURIComponent(coupon.id)}` : ""}` : "";
   const storeName = coupon ? storeShortName(coupon.store) : "";
   const shareText = coupon ? `${coupon.title} من ${storeName} على كوبونيا` : "";
@@ -58,7 +63,7 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
 
   // "فعال / غير فعال" shows at once and is saved in the background; a failed save puts it back.
   const [vote, setVote] = useState<boolean | null>(null);
-  useEffect(() => setVote(coupon?.id ? savedVote(coupon.id) : null), [coupon]);
+  useEffect(() => { if (openCoupon) setVote(openCoupon.id ? savedVote(openCoupon.id) : null); }, [openCoupon]);
   const currentId = useRef(coupon?.id);
   currentId.current = coupon?.id;
   const sendAnswer = async (worked: boolean) => {
@@ -74,7 +79,7 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
   };
   const kind = coupon?.code ? "كود" : "عرض";
 
-  return <Dialog.Root open={!!coupon} onOpenChange={open => { if (!open) onClose(); }}><Dialog.Portal><Dialog.Overlay className="modal-backdrop coupon-reveal-overlay"/>{coupon && <Dialog.Content className="code-modal accessible-modal cm2" dir="rtl" onCloseAutoFocus={event => { if (returnFocusTo?.isConnected) { event.preventDefault(); returnFocusTo.focus(); } }}>
+  return <Dialog.Root open={!!openCoupon} onOpenChange={open => { if (!open) onClose(); }}><Dialog.Portal><Dialog.Overlay className="modal-backdrop coupon-reveal-overlay cm2-shade"/>{coupon && <Dialog.Content className="code-modal accessible-modal cm2" dir="rtl" onCloseAutoFocus={event => { if (returnFocusTo?.isConnected) { event.preventDefault(); returnFocusTo.focus(); } }}>
     <Dialog.Close className="cm2__close" aria-label="إغلاق"><X size={24}/></Dialog.Close>
     <div className="cm2__panel">
       <div className="cm2__notch"><span className={`cm2__tag ${coupon.code ? "" : "cm2__tag--deal"}`}><Tag size={16} aria-hidden="true"/> {kind}</span></div>
