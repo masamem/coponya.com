@@ -9,7 +9,7 @@ export type DirectoryEntry = { key: string; name: string; href: string; coupons:
 
 const texts = {
   categories: { heading: "تصفح جميع التصنيفات", search: "البحث في التصنيفات", empty: "لا يوجد تصنيف بهذا الاسم." },
-  stores: { heading: "تصفح جميع المتاجر", search: "البحث في المتاجر", empty: "لا يوجد متجر بهذا الاسم." },
+  stores: { heading: "", search: "تصفح جميع المتاجر", empty: "لا يوجد متجر بهذا الاسم." },
 };
 
 /** Categories and stores pages in the coponsa.com style: totals, a search box and every name with its coupon and offer counts.
@@ -24,7 +24,7 @@ export function Directory({ page, entries, total }: { page: "stores" | "categori
     <div className="category-directory">
       <DirectorySidebar page={page} total={entries.length} coupons={total} />
       <div className="category-directory__main">
-        <h2>{text.heading}</h2>
+        {text.heading && <h2>{text.heading}</h2>}
         <label className="category-directory__search">
           <Search size={18} aria-hidden="true" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={text.search} aria-label={text.search} />
