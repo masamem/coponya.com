@@ -229,6 +229,15 @@ export default function Home() {
   }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement | null>(null);
+  const topbarLinks = useRef<HTMLDivElement | null>(null);
+  // On phones the links are one swipeable row: keep the current page's link in view.
+  useEffect(() => {
+    const row = topbarLinks.current;
+    const current = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!row || !current || row.scrollWidth <= row.clientWidth) return;
+    const rowBox = row.getBoundingClientRect(), linkBox = current.getBoundingClientRect();
+    row.scrollLeft += linkBox.left + linkBox.width / 2 - (rowBox.left + rowBox.width / 2);
+  }, [location, menuOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (event: KeyboardEvent) => {
@@ -359,9 +368,7 @@ export default function Home() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="ابحث عن متجر أو كود خصم..."
               />
-              <button type="submit">
-                ابحث عن كوبون
-              </button>
+              <button type="submit">بحث</button>
             </form>
             {query.trim() && (
               <div className="search-discovery">
@@ -413,16 +420,13 @@ export default function Home() {
           </div>
         </div>
         <nav id="topbar-nav" className={`topbar__nav ${menuOpen ? "topbar__nav--open" : ""}`} aria-label="التنقل الرئيسي">
-          <div className="container topbar__links">
-            <div>
-              <Link href="/stores" aria-current={location === "/stores" ? "page" : undefined}>جميع المتاجر</Link>
-              <Link href="/coupons" aria-current={location === "/coupons" ? "page" : undefined}>الكوبونات</Link>
-            </div>
-            <div>
-              <Link href="/deals" aria-current={location === "/deals" ? "page" : undefined}>العروض</Link>
-              <Link href="/blog" aria-current={location.startsWith("/blog") ? "page" : undefined}>المدونة</Link>
-              {showRamadanLink(coupons) && <Link href={RAMADAN_PATH} className="topbar__season" aria-current={location === RAMADAN_PATH ? "page" : undefined}><Zap size={17} aria-hidden="true" /> عروض رمضان</Link>}
-            </div>
+          <div className="container topbar__links" ref={topbarLinks}>
+            <Link href="/" aria-current={location === "/" ? "page" : undefined}>الرئيسية</Link>
+            <Link href="/stores" aria-current={location === "/stores" ? "page" : undefined}>جميع المتاجر</Link>
+            <Link href="/coupons" aria-current={location === "/coupons" ? "page" : undefined}>الكوبونات</Link>
+            <Link href="/deals" aria-current={location === "/deals" ? "page" : undefined}>العروض</Link>
+            <Link href="/blog" aria-current={location.startsWith("/blog") ? "page" : undefined}>المدونة</Link>
+            {showRamadanLink(coupons) && <Link href={RAMADAN_PATH} className="topbar__season" aria-current={location === RAMADAN_PATH ? "page" : undefined}><Zap size={17} aria-hidden="true" /> عروض رمضان</Link>}
           </div>
         </nav>
       </header>
