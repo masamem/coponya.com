@@ -341,7 +341,7 @@ export default function CatalogPage({
           <span>/</span>
           <span>{bandTitle}</span>
         </nav>
-        <h1>{location === "/stores" ? "تصفح جميع المتاجر" : bandTitle}</h1>
+        <h1>{location === "/stores" ? "تصفح جميع المتاجر" : isDirectory ? "تصفح جميع الكوبونات" : bandTitle}</h1>
         {location === RAMADAN_PATH && <p>{info?.[1]}</p>}
       </header> : <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
