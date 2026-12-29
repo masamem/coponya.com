@@ -341,7 +341,7 @@ export default function CatalogPage({
           <span>/</span>
           <span>{bandTitle}</span>
         </nav>
-        <h1>{location === "/stores" ? "تصفح جميع المتاجر" : isDirectory ? "تصفح جميع الكوبونات" : location === "/deals" ? "تصفح جميع العروض" : bandTitle}</h1>
+        <h1>{isDirectory ? "تصفح جميع الكوبونات" : bandTitle}</h1>
         {location === RAMADAN_PATH && <p>{info?.[1]}</p>}
       </header> : <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
@@ -463,7 +463,7 @@ export default function CatalogPage({
         .sort((a, b) => a.name.localeCompare(b.name, "ar"))} />}
       {isDirectory && <Directory key="categories" page="categories" total={coupons.length} entries={categories
         .map(([name]) => ({ key: name, name, href: `/categories/${encodeURIComponent(name)}`, coupons: coupons.filter((c) => c.category === name) }))} />}
-      {location === "/deals" && <TopOffers onReveal={onReveal}/>}
+      {location === "/deals" && <><h2 className="deals-heading">تصفح جميع العروض</h2><TopOffers onReveal={onReveal}/></>}
       {location === RAMADAN_PATH && <RamadanPage onReveal={onReveal} />}
       {location === "/submit-coupon" && <SubmitCoupon />}
       {location === "/account" && <Profile />}

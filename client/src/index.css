@@ -1198,6 +1198,7 @@ html { scroll-padding-top:168px; }
 .category-directory__totals { display:grid; gap:16px; margin:0; padding:20px; }
 .category-directory__totals dt { color:var(--muted); font-size:14px; }
 .category-directory__totals dd { margin:2px 0 0; color:var(--ink); font-size:22px; font-weight:800; }
+.category-directory__main h2, .deals-heading { margin:0 0 20px; font-size:20px; font-weight:500; line-height:1.7; }
 @media (max-width:900px) {
   .category-directory { grid-template-columns:minmax(0,1fr); gap:24px; }
   .category-directory__side { gap:10px; }
