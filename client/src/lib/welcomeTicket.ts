@@ -6,6 +6,8 @@ import { safeOutboundUrl } from "./outbound";
 export const WELCOME_CODE = "CPY10";
 /** How long after the visitor becomes free (privacy message answered, no window open) it appears. */
 export const WELCOME_DELAY_MS = 4000;
+/** How long the open phone card stays before it shrinks to the small tab. */
+export const WELCOME_SHRINK_MS = 8000;
 export const WELCOME_EVERY_MS = 7 * 24 * 60 * 60 * 1000;
 export const WELCOME_KEY = "coponya-welcome-seen";
 
