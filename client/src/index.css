@@ -1233,7 +1233,7 @@ html { scroll-padding-top:142px; }
   .season-page__tips { grid-template-columns:minmax(0,1fr); }
 }
 
-/* Homepage: coupons follow the banner and the store logos closely, so the first one shows without scrolling far. */
+/* Homepage: tighter spacing, so coupons follow the store logos closely. */
 .home-tagline { margin-block:24px 0; }
 .section.coupons-section { padding-block:28px 32px; }
 .coupons-section .section-heading { margin-bottom:16px; }

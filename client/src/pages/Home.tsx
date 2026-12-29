@@ -580,6 +580,8 @@ export default function Home() {
 
             <div className="container home-tagline"><p><strong>كوبونيا</strong> | وجهتك لأحدث أكواد الخصم في السعودية</p></div>
 
+            <CategoryStrip names={shownCategories} />
+
             <PopularStores stores={popular} />
 
             <section className="section coupons-section" id="coupons">
@@ -606,8 +608,6 @@ export default function Home() {
                 </div>
               </div>
             </section>
-
-            <CategoryStrip names={shownCategories} />
 
             {isLive && picks.endingSoon.length > 0 && <section className="section deals-section">
               <div className="container">
