@@ -14,9 +14,8 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
     return { name, codes: withCode, offers: inCategory.length - withCode };
   });
   const shown = rows.filter((r) => matchesSearch(r.name, query));
-  // Categories with nothing yet are listed apart, by name only.
-  const available = shown.filter((r) => r.codes + r.offers > 0);
-  const soon = shown.filter((r) => r.codes + r.offers === 0);
+  // Categories with nothing yet come last, with zero counts.
+  const ordered = [...shown.filter((r) => r.codes + r.offers > 0), ...shown.filter((r) => r.codes + r.offers === 0)];
   return (
     <div className="category-directory">
       <DirectorySidebar page="categories" total={names.length} coupons={coupons.length} />
@@ -26,8 +25,8 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
           <Search size={18} aria-hidden="true" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="البحث في التصنيفات" aria-label="البحث في التصنيفات" />
         </label>
-        {available.length > 0 && <ul className="category-directory__list">
-          {available.map((r) => (
+        {ordered.length > 0 && <ul className="category-directory__list">
+          {ordered.map((r) => (
             <li key={r.name}>
               <Link href={`/categories/${encodeURIComponent(r.name)}`}>
                 <strong>{r.name}</strong>{" "}
@@ -39,10 +38,6 @@ export function CategoryDirectory({ names, coupons }: { names: string[]; coupons
             </li>
           ))}
         </ul>}
-        {soon.length > 0 && <section className="category-directory__soon">
-          <h3>تصنيفات قريباً</h3>
-          <ul>{soon.map((r) => <li key={r.name}>{r.name}</li>)}</ul>
-        </section>}
         {!shown.length && <p className="category-directory__empty">لا يوجد تصنيف بهذا الاسم.</p>}
       </div>
     </div>
