@@ -284,7 +284,7 @@ export default function CatalogPage({
   }, [location, isLive, store, info?.[0], info?.[1], emptyCategory]);
   const isDirectory = location === "/coupons" || location === "/categories";
   // Pages under the main menu share the green header band.
-  const bandTitle = isDirectory ? "تصنيفات الكوبونات" : location === "/stores" || location === "/deals" || location === RAMADAN_PATH ? info?.[0] : undefined;
+  const bandTitle = isDirectory ? "تصنيفات الكوبونات" : location === "/deals" ? "جميع العروض" : location === "/stores" || location === RAMADAN_PATH ? info?.[0] : undefined;
   const isCoupons =
     location === "/favorites" ||
     !!store ||
@@ -335,13 +335,13 @@ export default function CatalogPage({
     : [];
   return (
     <section className={`catalog-page container${store ? " catalog-page--store" : ""}`}>
-      {bandTitle ? <header className={`directory-hero${isDirectory || location === "/stores" ? " directory-hero--boxed" : ""}${location === RAMADAN_PATH ? " directory-hero--ramadan" : ""}`}>
+      {bandTitle ? <header className={`directory-hero${location === RAMADAN_PATH ? " directory-hero--ramadan" : " directory-hero--boxed"}`}>
         <nav className="breadcrumbs" aria-label="مسار التصفح">
           <Link href="/">الرئيسية</Link>
           <span>/</span>
           <span>{bandTitle}</span>
         </nav>
-        <h1>{location === "/stores" ? "تصفح جميع المتاجر" : isDirectory ? "تصفح جميع الكوبونات" : bandTitle}</h1>
+        <h1>{location === "/stores" ? "تصفح جميع المتاجر" : isDirectory ? "تصفح جميع الكوبونات" : location === "/deals" ? "تصفح جميع العروض" : bandTitle}</h1>
         {location === RAMADAN_PATH && <p>{info?.[1]}</p>}
       </header> : <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
