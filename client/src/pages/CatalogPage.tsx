@@ -284,7 +284,7 @@ export default function CatalogPage({
   }, [location, isLive, store, info?.[0], info?.[1], emptyCategory]);
   const isDirectory = location === "/coupons" || location === "/categories";
   // Pages under the main menu share the green header band.
-  const bandTitle = isDirectory ? "أقسام التصنيفات" : location === "/stores" || location === "/deals" || location === RAMADAN_PATH ? info?.[0] : undefined;
+  const bandTitle = isDirectory ? "تصنيفات" : location === "/stores" || location === "/deals" || location === RAMADAN_PATH ? info?.[0] : undefined;
   const isCoupons =
     location === "/favorites" ||
     !!store ||
