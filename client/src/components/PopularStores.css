@@ -7,7 +7,11 @@
 .popular-logo { display:grid; place-items:center; width:108px; height:108px; padding:10px; border:1px solid #e6ece8; border-radius:10px; background:#fff; }
 .popular-logo img { display:block; width:100%; height:100%; object-fit:contain; }
 .popular-name { margin-top:7px; font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.popular-window:hover .popular-track,.popular-window:focus-within .popular-track { animation-play-state:paused; }
+.popular-window:focus-within .popular-track,.popular-track.is-held { animation-play-state:paused; }
+/* A phone keeps :hover after a touch, which would leave the row stopped. */
+@media(hover:hover) { .popular-window:hover .popular-track { animation-play-state:paused; } }
+/* Sideways swipes move the row; up and down still scrolls the page. */
+@media(prefers-reduced-motion:no-preference) { .popular-window { touch-action:pan-y pinch-zoom; } }
 .popular-deal { font-size:11px; font-weight:600; line-height:1.7; color:var(--olive); white-space:nowrap; }
 @keyframes popular-loop { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 @media(max-width:600px) { .popular-stores { padding-block:12px 20px; } .popular-logo { width:90px; height:90px; padding:8px; } .popular-store { width:90px; } }
