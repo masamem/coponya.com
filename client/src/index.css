@@ -994,14 +994,6 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .code-modal__nocode,.code-modal__hint { text-align:center; }
 .code-modal__shop { align-self:center; }
 .code-modal__vote { align-self:center; }
-.code-modal__share { display:grid; gap:12px; padding-top:14px; border-top:1px solid var(--line); }
-.code-modal__share label { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink); }
-.code-modal__share label span { flex:none; }
-.code-modal__share input { flex:1; min-width:0; border:0; border-bottom:1px solid var(--line); padding:6px 2px; font:inherit; font-size:13px; color:var(--muted); background:transparent; }
-.code-modal__share-actions { display:flex; flex-wrap:wrap; gap:8px 18px; }
-.code-modal__share-actions a,.code-modal__share-actions button { display:inline-flex; align-items:center; gap:6px; padding:4px 0; border:0; background:none; font:inherit; font-size:13px; color:var(--ink); text-decoration:none; cursor:pointer; }
-.code-modal__share-actions svg { color:var(--olive); }
-.code-modal__share-actions .code-modal__share-report svg { color:#d92d20; }
 
 /* Store page sidebar (coponsa.com style) */
 .catalog-body { display:contents; }

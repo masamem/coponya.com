@@ -1,14 +1,17 @@
 import { storeShortName } from "@/lib/storeName";
 import { storePath } from "@/lib/storeSlug";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "wouter";
-import { X, AlertCircle, Link2, Share2, Tag, Check } from "lucide-react";
+import { X, Link2, Share2, Tag, Check, CalendarDays, ThumbsUp, ThumbsDown } from "lucide-react";
 import "./CouponDialog.css";
 import { toast } from "sonner";
 import { StoreLogo } from "./StoreLogo";
 import type { Coupon } from "@/lib/catalog";
 import { copyCouponCode } from "@/lib/couponAffiliate";
+import { termLines } from "@/lib/couponTerms";
+import { savedVote, sendVote } from "@/lib/couponVote";
+import { trackCouponFeedback } from "@/lib/tracking";
 import type { CouponReveal } from "@/lib/couponReveal";
 import { outboundPath, safeOutboundUrl } from "@/lib/outbound";
 
@@ -49,7 +52,25 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
   const shareText = coupon ? `${coupon.title} من ${storeName} على كوبونيا` : "";
   const copyLink = async () => {
     try { await navigator.clipboard.writeText(shareUrl); setLinkCopied(true); }
-    catch { toast.error("تعذر نسخ الرابط. انسخه من الخانة."); }
+    catch { toast.error("تعذر نسخ الرابط. حاول مرة أخرى."); }
+  };
+  const terms = coupon ? termLines(coupon.terms, coupon.expiresAt) : [];
+
+  // "فعال / غير فعال" shows at once and is saved in the background; a failed save puts it back.
+  const [vote, setVote] = useState<boolean | null>(null);
+  useEffect(() => setVote(coupon?.id ? savedVote(coupon.id) : null), [coupon]);
+  const currentId = useRef(coupon?.id);
+  currentId.current = coupon?.id;
+  const sendAnswer = async (worked: boolean) => {
+    const id = coupon?.id;
+    if (!id || vote === worked) return;
+    const before = vote;
+    setVote(worked);
+    try { await sendVote(id, worked); trackCouponFeedback(id, coupon.store, worked); }
+    catch {
+      if (currentId.current === id) setVote(before);
+      toast.error("تعذر حفظ تقييمك. حاول مرة أخرى.");
+    }
   };
   const kind = coupon?.code ? "كود" : "عرض";
 
@@ -71,27 +92,30 @@ export default function CouponDialog({ coupon, revealed, onClose, returnFocusTo 
             ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__copy" onClick={copy} aria-label={`نسخ الكود وفتح ${storeName} في تبويب جديد`}>{copied ? "تم النسخ" : "نسخ"}</a>
             : <button type="button" className="cm2__copy" onClick={copy}>{copied ? "تم النسخ" : "نسخ"}</button>}
         </div>
-        <p className="cm2__copied" role="status" aria-live="polite">{used?.copied ? <><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</> : ""}</p>
       </div> : <p className="cm2__note">لا يحتاج هذا العرض إلى كود، يُطبَّق الخصم لدى المتجر.</p>}
 
-      <p className="cm2__note">{revealed?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، استخدم الزر التالي.` : used?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${storeName}" لتحصل على العرض`}</p>
+      <p className="cm2__note" role="status">{used?.copied ? <strong className="cm2__copied"><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</strong> : revealed?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، استخدم الزر التالي.` : used?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${storeName}" لتحصل على العرض`}</p>
 
       {/* Coupons with a code reach the store through "نسخ"; only offers need this button. */}
       {!coupon.code && (storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
         : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {storeName}</Link></Dialog.Close>)}
+      {!demo && terms.length > 0 && <ul className="cm2__terms" aria-label="شروط الاستخدام">{terms.map(line => <li key={line}>{line.startsWith("ينتهي في") ? <CalendarDays size={16} aria-hidden="true"/> : <Check size={16} aria-hidden="true"/>}<span>{line}</span></li>)}</ul>}
       </div>
 
       {demo && <p className="cm2__note">مثال توضيحي لتجربة الموقع. لا تستخدم هذا الكود باعتباره عرضاً فعلياً.</p>}
 
-      <div className="code-modal__share cm2__share">
-        <label><span>شارك الرابط</span><input readOnly value={shareUrl} onFocus={e => e.currentTarget.select()} dir="ltr" aria-label="رابط الكوبون"/></label>
-        <div className="code-modal__share-actions">
-          <button type="button" onClick={copyLink}><Link2 size={17} aria-hidden="true"/> {linkCopied ? "تم نسخ الرابط" : "نسخ الرابط"}</button>
-          <a href={`https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`} target="_blank" rel="noopener noreferrer"><Share2 size={17} aria-hidden="true"/> واتساب</a>
-          <a href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span> إكس</a>
-          <Dialog.Close asChild><Link href={`/report${coupon.code ? `?code=${encodeURIComponent(coupon.code)}` : ""}`} className="code-modal__share-report"><AlertCircle size={17} aria-hidden="true"/> أبلغ عن الكود</Link></Dialog.Close>
-        </div>
+    </div>
+    <div className="cm2__stub">
+      <div className="cm2__share">
+        <button type="button" onClick={copyLink}><Link2 size={17} aria-hidden="true"/> {linkCopied ? "تم نسخ الرابط" : "نسخ الرابط"}</button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`} target="_blank" rel="noopener noreferrer"><Share2 size={17} aria-hidden="true"/> واتساب</a>
+        <a href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span> إكس</a>
       </div>
+      {!demo && coupon.id && <div className="cm2__vote" role="group" aria-label={`هل عمل ${kind === "كود" ? "الكود" : "العرض"}؟`}>
+        <span role="status">{vote === null ? `هل عمل ${kind === "كود" ? "الكود" : "العرض"}؟` : "شكراً لك"}</span>
+        <button type="button" className="cm2__yes" aria-pressed={vote === true} onClick={() => sendAnswer(true)}><ThumbsUp size={17} aria-hidden="true"/> فعال</button>
+        <button type="button" className="cm2__no" aria-pressed={vote === false} onClick={() => sendAnswer(false)}><ThumbsDown size={17} aria-hidden="true"/> غير فعال</button>
+      </div>}
     </div>
   </Dialog.Content>}</Dialog.Portal></Dialog.Root>;
 }

@@ -1,10 +1,16 @@
-/* Coupon window in Coponya colors: one soft green panel with a "كود"/"عرض" tag in its corner. */
-.code-modal.accessible-modal.cm2 { --cm2-r:24px; display:block; width:min(440px,calc(100% - 24px)); padding:0; border-radius:28px; background:#edf4f1; text-align:center; }
+/* Coupon window in Coponya colors: a ticket, white above and pale mint below, with a "كود"/"عرض" tag in its corner. The two
+   parts paint their own background with a round bite in each side, so the page shows through the notches. */
+.code-modal.accessible-modal.cm2 { --cm2-r:24px; --cm2-bg:#fff; --cm2-bite:22px; display:block; width:min(440px,calc(100% - 24px)); padding:0; border-radius:28px; background:none; box-shadow:none; filter:drop-shadow(0 18px 40px rgba(16,39,30,.25)); text-align:center; }
 /* Above the panel, which fills the whole window and comes later in the page. */
 .cm2__close { position:absolute; z-index:1; top:16px; inset-inline-start:auto; inset-inline-end:18px; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; color:#111; background:transparent; cursor:pointer; }
 .cm2__close:hover { background:#dbe8e2; }
 .cm2__close:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
 
+.cm2__panel,.cm2__stub { --cm2-y:100%; background:
+  radial-gradient(circle var(--cm2-bite) at 0 var(--cm2-y),transparent calc(var(--cm2-bite) - .5px),var(--cm2-bg) var(--cm2-bite)) left/51% 100% no-repeat,
+  radial-gradient(circle var(--cm2-bite) at 100% var(--cm2-y),transparent calc(var(--cm2-bite) - .5px),var(--cm2-bg) var(--cm2-bite)) right/51% 100% no-repeat; }
+.cm2__stub { --cm2-y:0%; --cm2-bg:#e3efe9; position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; min-height:112px; margin-top:-1px; padding:14px 32px; }
+.cm2__stub::before { content:""; position:absolute; top:-1px; inset-inline:calc(var(--cm2-bite) + 6px); height:3px; background:repeating-linear-gradient(90deg,#4b5753 0 14px,transparent 14px 24px); }
 .cm2__panel { position:relative; display:flex; flex-direction:column; align-items:center; gap:16px; padding:72px 20px 20px; }
 .cm2__notch { position:absolute; top:0; right:0; }
 .cm2__tag { position:relative; display:flex; align-items:center; justify-content:center; gap:6px; min-width:92px; min-height:46px; padding:6px 16px; border-radius:0 28px 0 var(--cm2-r); color:#3a1d00; background:#f7a35c; font-size:14px; font-weight:800; }
@@ -14,7 +20,7 @@
 .cm2__title { margin:0; font-size:19px; font-weight:800; line-height:1.55; color:#111; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 
 .cm2__code-wrap { position:relative; display:flex; flex-direction:column; align-items:center; width:100%; }
-.cm2__copied { display:flex; align-items:center; justify-content:center; gap:6px; min-height:22px; margin:8px 0 0; color:var(--olive-dark); font-size:13px; font-weight:600; line-height:1.6; }
+.cm2__copied { display:inline-flex; align-items:center; gap:6px; color:var(--olive-dark); font-weight:600; }
 .cm2__code { display:flex; align-items:center; width:100%; padding:5px; border:1.5px dashed #1e2a28; border-radius:999px; }
 .cm2__code strong { flex:1; font-size:18px; font-weight:800; letter-spacing:.04em; color:#111; user-select:all; }
 .cm2__copy { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; min-height:46px; min-width:46%; padding:0 22px; border:0; border-radius:999px; color:#fff; background:var(--olive-dark); font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
@@ -25,10 +31,21 @@
 .cm2__shop { display:inline-flex; align-items:center; justify-content:center; min-width:min(170px,100%); min-height:46px; padding:0 30px; border:1.5px solid var(--olive-dark); border-radius:999px; color:var(--olive-dark); background:transparent; font-size:16px; font-weight:700; text-decoration:none; }
 .cm2__shop:hover { color:#fff; background:var(--olive-dark); }
 
-.cm2__share { align-self:stretch; margin:0; text-align:start; border-top-color:#cfddd7; }
-.cm2__share .code-modal__share-actions { justify-content:center; }
+.cm2__terms { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; margin:0; padding:0; list-style:none; color:var(--olive-dark); font-size:13px; font-weight:500; line-height:1.6; }
+.cm2__terms li { display:flex; align-items:flex-start; gap:6px; text-align:start; }
+.cm2__terms svg { flex:none; margin-top:2px; color:var(--olive); }
 
-.cm2__hint { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.7; }
+.cm2__share,.cm2__vote { display:flex; align-items:center; gap:8px; }
+.cm2__share a,.cm2__share button,.cm2__vote button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; font:inherit; font-size:14px; white-space:nowrap; cursor:pointer; }
+.cm2__share a,.cm2__share button { padding:0 8px; border:0; border-radius:10px; color:var(--ink); background:none; text-decoration:none; }
+.cm2__share a:hover,.cm2__share button:hover { color:var(--olive-dark); text-decoration:underline; }
+.cm2__share svg { color:var(--olive); }
+.cm2__vote > span { color:var(--ink); font-size:14px; white-space:nowrap; }
+.cm2__vote button { padding:0 16px; border:1px solid #b9d0c6; border-radius:999px; color:var(--olive-dark); background:#fff; font-weight:600; }
+.cm2__vote button:hover { border-color:var(--olive); }
+.cm2__vote .cm2__yes[aria-pressed="true"] { border-color:var(--olive-dark); color:#fff; background:var(--olive-dark); }
+.cm2__vote .cm2__no[aria-pressed="true"] { border-color:#f7a35c; color:#3a1d00; background:#f7a35c; }
+.cm2__share a:focus-visible,.cm2__share button:focus-visible,.cm2__vote button:focus-visible { outline:3px solid var(--apricot); outline-offset:2px; }
 
 @media (max-width:700px) { .cm2__title { font-size:17px; } }
 
@@ -37,25 +54,23 @@
 .cm2__code strong { min-width:0; overflow-wrap:anywhere; }
 @media (min-width:640px) {
   .code-modal.accessible-modal.cm2 { width:min(820px,calc(100% - 32px)); }
-  .cm2__panel { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:20px 28px; padding:72px 32px 22px; }
+  .cm2__panel { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:20px 28px; padding:64px 32px 26px; }
   .cm2__main { padding-inline-start:28px; border-inline-start:1px solid #cfddd7; }
   .cm2__logo.store-logo { width:88px; height:88px; }
-  .cm2__share { grid-column:1 / -1; }
-  .cm2__share label { max-width:560px; width:100%; justify-self:center; }
 }
 /* Phones: logo beside the title so the code and the store button show without scrolling. */
 @media (max-width:639px) {
   .code-modal.accessible-modal.cm2 { width:calc(100% - 20px); max-height:calc(100dvh - 20px); border-radius:24px; overscroll-behavior:contain; }
   .cm2__tag { border-top-right-radius:24px; }
   .cm2__close { top:7px; inset-inline-end:10px; width:44px; height:44px; }
-  .cm2__panel { gap:16px; padding:66px 18px 18px; }
+  .cm2__panel { gap:16px; padding:66px 18px 28px; }
   .cm2__intro { flex-direction:row; gap:12px; text-align:start; }
   .cm2__logo.store-logo { flex:none; width:60px; height:60px; }
   .cm2__title { flex:1; min-width:0; }
   .cm2__main { gap:12px; }
   .cm2__shop { width:100%; min-height:48px; }
-  .cm2__share input { font-size:16px; }
-  .cm2__share .code-modal__share-actions a,.cm2__share .code-modal__share-actions button { min-height:44px; }
+  .code-modal.accessible-modal.cm2 { --cm2-bite:16px; }
+  .cm2__stub { flex-direction:column-reverse; justify-content:center; gap:6px; min-height:0; padding:20px 10px 14px; }
 }
 /* Phones held sideways: little height, so tighten everything. */
 @media (min-width:640px) and (max-height:480px) {
@@ -63,5 +78,5 @@
   .cm2__panel { gap:10px 20px; padding:54px 22px 12px; }
   .cm2__intro,.cm2__main { gap:8px; }
   .cm2__logo.store-logo { width:60px; height:60px; }
-  .cm2__copied { margin-top:4px; }
+  .cm2__stub { min-height:0; padding:10px 22px; }
 }
