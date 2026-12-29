@@ -12,6 +12,7 @@ import { operatorAddress } from "@/lib/legal";
 import { siteBrand } from "@/lib/siteBrand";
 import Discovery, { ArticleCards } from "@/components/Discovery";
 import CouponDialog from "@/components/CouponDialog";
+import { logoUrl } from "@/lib/brandLogo";
 import WelcomeTicket from "@/components/WelcomeTicket";
 import { copyCouponCode } from "@/lib/couponAffiliate";
 import type { CouponReveal } from "@/lib/couponReveal";
@@ -59,7 +60,6 @@ const SHOW_LEGACY_HEADER = false;
 /** The earlier homepage hero is hidden for now; flip to true to restore it. */
 const SHOW_LEGACY_HERO = false;
 
-const logoUrl = "/brand/coponya-logo.svg?v=20261030-colors";
 const heroUrl = "/brand/seasonal/merchant-gifts-2026.webp";
 const spotlightUrl =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663890167905/YhatHEeNFLBL9m3u6y3Nwp/sahm-savings-spotlight-knrB4G87CxRHwAHAo2WEjz.webp";

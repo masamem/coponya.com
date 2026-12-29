@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { CalendarDays, Check, Scissors, X } from "lucide-react";
 import { toast } from "sonner";
 import "./WelcomeTicket.css";
+import { logoUrl } from "@/lib/brandLogo";
 import { StoreLogo } from "./StoreLogo";
 import type { Coupon } from "@/lib/catalog";
 import { copyCouponCode, couponCopyOpensUrl } from "@/lib/couponAffiliate";
@@ -196,7 +197,7 @@ function Ticket({ coupon, card, reopened, onClose, onShrink }: { coupon: Coupon;
   return <div ref={root} className="wt__drop" data-part="drop"><div className="wt__hang" data-part="hang"><div className="wt__kick" data-part="kick">
     <div className="wt__paper">
       <div className="wt__top">
-        {!card && <span className="wt__brand" role="img" aria-label="كوبونيا"/>}
+        {!card && <img className="wt__brand" src={logoUrl} alt="كوبونيا" width="1356" height="535"/>}
         {card && <StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl} className="wt__logo"/>}
         <strong className="wt__figure">{coupon.discount}</strong>
         {card ? <span className="wt__benefit">{benefit}</span>
