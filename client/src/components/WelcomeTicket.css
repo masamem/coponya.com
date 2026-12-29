@@ -1,0 +1,91 @@
+/* The welcome ticket: an orange tag whose lower part tears off to show the code. Hanging from the top of the
+   screen on computers, a small card above the bottom bar on phones. Motion lives in WelcomeTicket.tsx. */
+.wt { --wt-orange:#fba55c; --wt-brown:#2b1700; color:var(--ink); }
+.wt a,.wt button { font-family:inherit; }
+.wt__shade { position:fixed; inset:0; z-index:50; background:rgba(10,35,29,.68); animation:wt-fade .35s ease-out; }
+@keyframes wt-fade { from { opacity:0; } }
+
+.wt__top { display:flex; flex-direction:column; align-items:center; text-align:center; color:var(--wt-brown); }
+.wt__brand { width:112px; height:44px; background:#0d4e43; -webkit-mask:url(/brand/coponya-footer.svg?v=20261019-1) center/contain no-repeat; mask:url(/brand/coponya-footer.svg?v=20261019-1) center/contain no-repeat; }
+.wt__figure { font-weight:800; line-height:1; letter-spacing:-.03em; }
+.wt__benefit { display:flex; align-items:center; gap:10px; font-weight:800; line-height:1.4; }
+.wt__logo.store-logo { flex:none; border:0; background:#fff; overflow:hidden; }
+.wt__logo.store-logo img { width:100%; height:100%; object-fit:contain; }
+.wt__stub { position:relative; }
+.wt__stub::before { content:""; position:absolute; }
+.wt__inside { display:flex; flex-direction:column; box-sizing:border-box; height:100%; }
+.wt__inside[data-hidden] { visibility:hidden; }
+.wt__code { display:flex; align-items:center; width:100%; padding:5px; border:1.5px dashed #1e2a28; border-radius:999px; }
+.wt__code strong { flex:1; min-width:0; text-align:center; font-weight:800; letter-spacing:.04em; color:#111; user-select:all; }
+.wt__copy { display:flex; align-items:center; justify-content:center; padding:0 14px; border-radius:999px; color:#fff; background:var(--olive-dark); font-size:16px; font-weight:700; text-decoration:none; white-space:nowrap; transition:background-color .18s; /* not "all": it must be focusable the moment the cover tears */ }
+.wt__copy:hover { color:#fff; background:#093a32; }
+.wt__note { margin:0; font-size:14px; line-height:1.6; color:#111; text-align:center; }
+.wt__note[data-copied] { font-weight:700; color:var(--olive-dark); }
+.wt__terms { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 16px; margin:0; padding:0; list-style:none; font-size:13px; font-weight:500; line-height:1.6; color:var(--olive-dark); }
+.wt__terms li { display:flex; align-items:center; gap:6px; }
+.wt__terms svg { flex:none; color:var(--olive); }
+.wt__cover { position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; box-sizing:border-box; color:var(--wt-brown); will-change:transform; }
+.wt__cover p { margin:0; font-weight:800; white-space:nowrap; }
+.wt__cut { display:flex; align-items:center; gap:10px; border:2px solid var(--wt-brown); border-radius:999px; color:var(--wt-brown); background:transparent; font-weight:700; white-space:nowrap; cursor:pointer; }
+.wt__close { position:absolute; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; }
+.wt__close:hover { background:rgba(43,23,0,.1); }
+.wt__copy:focus-visible,.wt__cut:focus-visible,.wt__close:focus-visible { outline:3px solid var(--olive-dark); outline-offset:2px; }
+
+/* Computers: the string is as long as it takes to centre the 524px ticket. */
+.wt--hanging { --wt-string:clamp(36px,calc(50vh - 262px),200px); position:fixed; z-index:51; top:0; left:50%; width:400px; margin-left:-200px; outline:none; }
+.wt--hanging .wt__hang,.wt--hanging .wt__kick { transform-origin:200px 0; }
+.wt--hanging .wt__kick { position:relative; padding-top:var(--wt-string); }
+.wt--hanging .wt__paper { filter:drop-shadow(0 18px 34px rgba(4,24,19,.38)); }
+.wt--hanging .wt__top { box-sizing:border-box; height:292px; padding:60px 28px 20px; border-radius:28px 28px 0 0; background:
+  radial-gradient(circle 20px at 0 100%,#0000 19.5px,var(--wt-orange) 20px) left/51% 100% no-repeat,
+  radial-gradient(circle 20px at 100% 100%,#0000 19.5px,var(--wt-orange) 20px) right/51% 100% no-repeat; }
+.wt--hanging .wt__figure { margin-top:10px; font-size:92px; }
+.wt--hanging .wt__benefit { margin-top:16px; font-size:21px; }
+.wt--hanging .wt__logo.store-logo { width:38px; height:38px; border-radius:9px; font-size:18px; }
+.wt--hanging .wt__stub { height:232px; margin-top:-1px; border-radius:0 0 28px 28px; background:
+  radial-gradient(circle 20px at 0 0,#0000 19.5px,#fff 20px) left/51% 100% no-repeat,
+  radial-gradient(circle 20px at 100% 0,#0000 19.5px,#fff 20px) right/51% 100% no-repeat; }
+.wt--hanging .wt__stub::before { top:0; inset-inline:20px; height:5px; background:radial-gradient(circle 4.5px at 50% 0,var(--wt-orange) 4px,#0000 4.5px) 50% 0/15px 5px repeat-x; }
+.wt--hanging .wt__inside { align-items:center; justify-content:center; gap:14px; padding:28px 28px 24px; }
+.wt--hanging .wt__code strong { font-size:22px; }
+.wt--hanging .wt__copy { min-width:44%; min-height:48px; }
+.wt--hanging .wt__cover { top:calc(var(--wt-string) + 291px); left:0; width:400px; height:232px; gap:18px; padding:24px 28px; border-radius:0 0 28px 28px; transform-origin:390px 0; background:
+  radial-gradient(circle 20px at 0 0,#0000 19.5px,var(--wt-orange) 20px) left/51% 100% no-repeat,
+  radial-gradient(circle 20px at 100% 0,#0000 19.5px,var(--wt-orange) 20px) right/51% 100% no-repeat;
+  -webkit-mask:radial-gradient(circle 4.5px at 50% 0,#0000 4px,#000 4.5px) 50% 0/15px 100% repeat-x; mask:radial-gradient(circle 4.5px at 50% 0,#0000 4px,#000 4.5px) 50% 0/15px 100% repeat-x; }
+.wt--hanging .wt__cover p { font-size:26px; }
+.wt--hanging .wt__cut { min-height:48px; padding:0 26px; font-size:17px; }
+.wt__string { position:absolute; top:calc(var(--wt-string) + 28px - 612px); left:0; max-width:none; pointer-events:none; }
+.wt__scrap { position:absolute; top:calc(var(--wt-string) + 288px); background:#d9731c; opacity:0; pointer-events:none; }
+.wt__scrap:nth-of-type(odd) { background:#f08a34; }
+.wt--hanging .wt__close { top:calc(var(--wt-string) + 12px); left:12px; color:var(--wt-brown); }
+
+/* Phones: a card above the bottom bar (z-index 25), so the torn part falls behind it. The page stays usable. */
+.wt--card { --wt-side:120px; position:fixed; z-index:24; bottom:24px; left:50%; width:min(400px,calc(100vw - 24px)); transform:translateX(-50%); }
+.wt--card .wt__hang,.wt--card .wt__kick { transform-origin:88% 100%; }
+.wt--card .wt__kick { position:relative; }
+.wt--card .wt__paper { display:flex; height:170px; filter:drop-shadow(0 10px 22px rgba(4,24,19,.34)); }
+.wt--card .wt__top { flex:none; justify-content:center; gap:8px; box-sizing:border-box; width:var(--wt-side); padding:0 6px; border-radius:0 20px 20px 0; background:
+  radial-gradient(circle 13px at 0 0,#0000 12.5px,var(--wt-orange) 13px) top/100% 51% no-repeat,
+  radial-gradient(circle 13px at 0 100%,#0000 12.5px,var(--wt-orange) 13px) bottom/100% 51% no-repeat; }
+.wt--card .wt__figure { font-size:38px; }
+.wt--card .wt__benefit { font-size:14px; font-weight:700; }
+.wt--card .wt__logo.store-logo { width:40px; height:40px; border-radius:10px; font-size:18px; }
+.wt--card .wt__stub { flex:1; min-width:0; margin-right:-1px; border-radius:20px 0 0 20px; background:
+  radial-gradient(circle 13px at 100% 0,#0000 12.5px,#fff 13px) top/100% 51% no-repeat,
+  radial-gradient(circle 13px at 100% 100%,#0000 12.5px,#fff 13px) bottom/100% 51% no-repeat; }
+.wt--card .wt__stub::before { right:0; inset-block:13px; width:5px; background:radial-gradient(circle 4px at 100% 50%,var(--wt-orange) 3.5px,#0000 4px) 0 50%/5px 13px repeat-y; }
+.wt--card .wt__inside { justify-content:space-between; padding:6px 18px 14px 12px; }
+.wt--card .wt__name { display:flex; align-items:center; min-height:44px; padding-left:40px; font-size:16px; font-weight:800; }
+.wt--card .wt__code strong { font-size:17px; }
+.wt--card .wt__copy { min-width:54px; min-height:44px; }
+.wt--card .wt__note { font-size:13px; }
+.wt--card .wt__cover { inset-block:0; left:0; right:calc(var(--wt-side) - 1px); gap:14px; padding:24px 12px 12px; border-radius:20px 0 0 20px; transform-origin:calc(100% - 5px) 6px; background:
+  radial-gradient(circle 13px at 100% 0,#0000 12.5px,var(--wt-orange) 13px) top/100% 51% no-repeat,
+  radial-gradient(circle 13px at 100% 100%,#0000 12.5px,var(--wt-orange) 13px) bottom/100% 51% no-repeat;
+  -webkit-mask:radial-gradient(circle 4px at 100% 50%,#0000 3.5px,#000 4px) 0 50%/100% 13px repeat-y; mask:radial-gradient(circle 4px at 100% 50%,#0000 3.5px,#000 4px) 0 50%/100% 13px repeat-y; }
+.wt--card .wt__cover p { font-size:19px; }
+.wt--card .wt__cut { gap:8px; min-height:44px; padding:0 18px; font-size:15px; }
+.wt--card .wt__close { top:4px; left:4px; color:var(--ink); }
+@media (max-width:700px) { .wt--card { bottom:calc(92px + env(safe-area-inset-bottom)); } }
+@media (max-width:359px) { .wt--card { --wt-side:98px; }.wt--card .wt__figure { font-size:32px; }.wt--card .wt__benefit { font-size:12px; }.wt--card .wt__cover p { font-size:16px; }.wt--card .wt__copy { padding:0 8px; font-size:14px; }.wt--card .wt__code strong { font-size:15px; } }
