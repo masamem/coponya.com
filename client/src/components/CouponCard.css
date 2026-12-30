@@ -68,8 +68,9 @@
 .store-layout .cpn__inner { border-radius:11px; }
 /* The owner's ticket sketch: green rounded sides, the button centred in its own part behind a dotted line, and the footer
    line under the text part only. */
-.store-layout .cpn { border-width:1px 12px; border-color:#dadada var(--olive); border-radius:36px; }
-.store-layout .cpn__inner { display:grid; grid-template-columns:minmax(0,1fr) max(196px,32.4%); grid-template-rows:minmax(14px,1fr) auto auto auto minmax(12px,1fr) auto auto; grid-template-areas:"top side" "discount side" "meta side" "title side" "gap side" "bar side" "details side"; min-height:178px; border-radius:24px; }
+/* Each green side keeps one width around the corner, so the white panel has the card's own radius. No top or bottom line. */
+.store-layout .cpn { --cap:13px; --curve:22px; padding:0 var(--cap); border:0; border-radius:var(--curve); box-shadow:none; background:linear-gradient(var(--olive) 0 0) left/calc(var(--cap) + var(--curve)) 100% no-repeat,linear-gradient(var(--olive) 0 0) right/calc(var(--cap) + var(--curve)) 100% no-repeat; }
+.store-layout .cpn__inner { display:grid; grid-template-columns:minmax(0,1fr) max(196px,32.4%); grid-template-rows:minmax(14px,1fr) auto auto auto minmax(12px,1fr) auto auto; grid-template-areas:"top side" "discount side" "meta side" "title side" "gap side" "bar side" "details side"; min-height:179px; border-radius:var(--curve); background:#fff; }
 .store-layout .cpn__body { display:contents; }
 .store-layout .cpn__discount,.store-layout .cpn__meta,.store-layout .cpn__title { margin-inline:26px 24px; }
 .store-layout .cpn__meta { margin-block:4px; }
@@ -81,8 +82,8 @@
 .store-layout .cpn__more { min-height:42px; font-size:14px; font-weight:600; }
 .store-layout .cpn__icons button { width:40px; height:40px; }
 @media (max-width:700px) {
-  .store-layout .cpn { border-inline-width:8px; border-radius:26px; }
-  .store-layout .cpn__inner { grid-template-columns:minmax(0,1fr) clamp(136px,41%,156px); grid-template-areas:"top side" "discount side" "meta side" "title side" "gap side" "bar side" "details details"; min-height:168px; border-radius:18px; }
+  .store-layout .cpn { --cap:9px; --curve:18px; }
+  .store-layout .cpn__inner { grid-template-columns:minmax(0,1fr) clamp(136px,41%,156px); grid-template-areas:"top side" "discount side" "meta side" "title side" "gap side" "bar side" "details details"; min-height:168px; }
   .store-layout .cpn__discount,.store-layout .cpn__meta,.store-layout .cpn__title { margin-inline:12px 8px; }
   .store-layout .cpn__meta { gap:2px 8px; }
   .store-layout .cpn__title { font-size:15px; }
