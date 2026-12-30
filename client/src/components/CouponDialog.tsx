@@ -99,7 +99,7 @@ export default function CouponDialog({ coupon: openCoupon, revealed: openReveal,
         </div>
       </div> : <p className="cm2__note">لا يحتاج هذا العرض إلى كود، يُطبَّق الخصم لدى المتجر.</p>}
 
-      <p className="cm2__note" role="status">{used?.copied ? <strong className="cm2__copied"><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</strong> : revealed?.opened ? (coupon.code ? `فتحنا لك ${storeName} في التبويب الآخر. اضغط نسخ لننسخ الكود ونأخذك إليه` : `فتحنا لك ${storeName} في التبويب الآخر. إن لم يظهر لك، استخدم الزر التالي.`) : used?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${storeName}" لتحصل على العرض`}</p>
+      <p className="cm2__note" role="status">{used?.copied ? <strong className="cm2__copied"><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</strong> : revealed?.opened && !coupon.code ? `فتحنا لك ${storeName} في التبويب الآخر. إن لم يظهر لك، استخدم الزر التالي.` : used?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${storeName}" لتحصل على العرض`}</p>
 
       {/* Only offers without a code need this button (owner's request, 2026-12-30). */}
       {!coupon.code && (storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
