@@ -34,8 +34,8 @@ export default function CouponDialog({ coupon: openCoupon, revealed: openReveal,
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  // Opened by "عرض الكوبون", the store is already in the other tab: "نسخ" only copies, and a
-  // separate button goes to the store. Otherwise "نسخ" copies the code and opens the store in a
+  // Opened by "عرض الكوبون", the store is already in the other tab, so "نسخ" only copies.
+  // Otherwise "نسخ" copies the code and opens the store in a
   // new tab. It is a real link whenever there is a store to open: browsers that block pop-ups also block window.open,
   // even on a click, but they still follow a link. So the copy itself opens nothing.
   const copy = async () => {
@@ -102,8 +102,8 @@ export default function CouponDialog({ coupon: openCoupon, revealed: openReveal,
 
       <p className="cm2__note" role="status">{used?.copied ? <strong className="cm2__copied"><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</strong> : revealed?.opened ? (coupon.code ? `فتحنا لك ${storeName} في التبويب الآخر. انسخ الكود والصقه عند الدفع` : `فتحنا لك ${storeName} في التبويب الآخر. إن لم يظهر لك، استخدم الزر التالي.`) : used?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${storeName}" لتحصل على العرض`}</p>
 
-      {/* While the store isn't open yet, coupons with a code reach it through "نسخ". */}
-      {(!coupon.code || revealed?.opened) && (storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
+      {/* Only offers without a code need this button (owner's request, 2026-12-30). */}
+      {!coupon.code && (storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
         : <Dialog.Close asChild><Link href={storePath(coupon.store)} className="cm2__shop">صفحة {storeName}</Link></Dialog.Close>)}
       {!demo && terms.length > 0 && <ul className="cm2__terms" aria-label="شروط الاستخدام">{terms.map(line => <li key={line}>{line.startsWith("ينتهي في") ? <CalendarDays size={16} aria-hidden="true"/> : <Check size={16} aria-hidden="true"/>}<span>{line}</span></li>)}</ul>}
       </div>
