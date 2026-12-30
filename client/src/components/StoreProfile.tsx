@@ -1,12 +1,11 @@
 import { storeShortName, titleYear } from "@/lib/storeName";
-import { storePath, storeSlug } from "@/lib/storeSlug";
+import { storeSlug } from "@/lib/storeSlug";
 import { outboundPath, safeOutboundUrl } from "@/lib/outbound";
 import { storeFaq } from "@/lib/storeSeo";
 import { timeAgo } from "@/lib/couponTime";
 import { discountRank } from "@/lib/couponValue";
 import { StoreLogo } from "./StoreLogo";
 import type { ReactNode } from "react";
-import { Link } from "wouter";
 import { BadgeCheck, Clock3, Plus } from "lucide-react";
 import type { Coupon, Store } from "@/lib/catalog";
 import { RichText, hasSteps, renderInline, type CodeLinker } from "@/lib/richText";
@@ -51,7 +50,7 @@ function codeMarker(coupons: Coupon[] | undefined): CodeLinker | undefined {
   if (!codes.length) return undefined;
   return { codes, render: (code, key) => <bdi key={key} dir="ltr" className="cpn__code">{codes.find(c => c.toLowerCase() === code.toLowerCase())}</bdi> };
 }
-export function StoreArticle({store,related,coupon,coupons,onReveal}: {store: Store; related: Store[]; coupon?: Coupon; coupons?: Coupon[]; onReveal?: (coupon: Coupon) => void}) {
+export function StoreArticle({store,coupon,coupons,onReveal}: {store: Store; coupon?: Coupon; coupons?: Coupon[]; onReveal?: (coupon: Coupon) => void}) {
   const linker = codeMarker(coupons);
   const faq = storeFaq(store);
   // Without a coupon the code picture and the "how to use it" steps would promise something that isn't there.
@@ -66,7 +65,6 @@ export function StoreArticle({store,related,coupon,coupons,onReveal}: {store: St
       {sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><RichText text={s.text!} linker={linker} afterSteps={s.id === "store-about" ? ticket : undefined}/></section>)}
       {hasCoupons && <section id="store-how"><h2>كيف تستخدم كوبون {storeShortName(store.name)}؟</h2><ol><li>اختر كوبوناً متاحاً واقرأ شروطه وتاريخ انتهائه.</li><li>انسخ الكود وانتقل إلى موقع المتجر.</li><li>أضف المنتجات المشمولة بالعرض إلى السلة.</li><li>أدخل الكود في خانة الخصم عند الدفع، وتأكد من تغير الإجمالي قبل إتمام الطلب.</li></ol>{!ticketInAbout && ticket}<p className="store-guide-note">قبول الكود يعتمد على شروط المتجر والمنتجات والطلب. راجع سياسة المتجر الحالية قبل الشراء.</p></section>}
       {faq.length>0&&<section id="store-faq"><h2>الأسئلة الشائعة عن {storeShortName(store.name)}</h2><div className="faq-list faq-accordion">{faq.map((f,i)=><details key={i}><summary><span>{f.question}</span><Plus size={18} aria-hidden="true"/></summary><p>{renderInline(f.answer, linker)}</p></details>)}</div></section>}
-      {related.length>0&&<section id="store-similar"><h2>متاجر مشابهة</h2><div className="store-related">{related.map(s=><Link key={s.name} href={storePath(s.name)} className="store-related-card"><StoreLogo initial={s.initial} tone={s.tone} logoUrl={s.logoUrl}/><strong>{storeShortName(s.name)}</strong><span>{s.count}</span></Link>)}</div></section>}
     </article>
   </div>;
 }

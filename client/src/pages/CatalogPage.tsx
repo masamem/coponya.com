@@ -324,7 +324,7 @@ export default function CatalogPage({
         .map((s) => ({ s, overlap: coupons.filter((c) => c.store === s.name && storeCategories.has(c.category)).length }))
         .filter(({ overlap }) => overlap > 0)
         .sort((a, b) => b.overlap - a.overlap || Number(!!b.s.logoUrl) - Number(!!a.s.logoUrl))
-        .slice(0, 6)
+        .slice(0, 5)
         .map(({ s }) => s)
     : [];
   const storeCodes = storeCoupons.filter((c) => !!c.code).length;
@@ -469,9 +469,9 @@ export default function CatalogPage({
           )}
         </>
       )}
-      {store&&<StoreArticle store={store} related={similarStores} coupon={pictureCoupon(storeCoupons)} coupons={storeCoupons} onReveal={onReveal}/>}
+      {store&&<StoreArticle store={store} coupon={pictureCoupon(storeCoupons)} coupons={storeCoupons} onReveal={onReveal}/>}
       </div>
-      {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores.slice(0, 5)} popular={popularStores} coupons={storeCoupons} onReveal={onReveal} />}
+      {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores} popular={popularStores} coupons={storeCoupons} onReveal={onReveal} />}
       </div>
       {location === "/stores" && <Directory key="stores" page="stores" total={coupons.length} entries={stores
         .map((s) => ({ key: s.name, name: storeShortName(s.name), href: storePath(s.name), coupons: coupons.filter((c) => c.store === s.name) }))
