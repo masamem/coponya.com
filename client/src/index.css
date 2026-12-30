@@ -1271,7 +1271,7 @@ html { scroll-padding-top:142px; }
 .store-layout .store-guide-layout { margin-top:24px; }
 .store-layout .store-article { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
 .store-layout .store-article > section { overflow:hidden; margin:0; padding:0 24px 24px; border:1px solid #dadada; border-radius:12px; background:#fff; }
-.store-layout .store-article > section > h2 { margin:0 -24px 20px; padding:10px 24px; color:#fff; background:var(--olive-dark); font-size:17px; font-weight:600; line-height:1.6; }
+.store-layout .store-article > section > h2 { margin:0 -24px 20px; padding:10px 24px; color:var(--olive-dark); background:var(--olive-soft); font-size:17px; font-weight:600; line-height:1.6; }
 .store-layout .store-side--info { gap:0; padding:0 18px; border-color:#dadada; border-radius:12px; }
 .store-layout .store-side--info section { padding:18px 0; }
 .store-layout .store-side--info section + section { border-top:1px solid #dadada; }
