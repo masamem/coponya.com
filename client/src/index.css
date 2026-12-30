@@ -1208,11 +1208,10 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
 }
 /* Wider screens: the store band is as wide as the header content, with a one-line title and a larger logo. */
 @media (min-width:701px) {
-  /* The breadcrumb sits beside the logo, level with its top, so that the band is only as tall as the logo. */
-  .store-band { --store-logo:clamp(148px,15vw,188px); position:relative; margin-top:24px; padding:0 32px; border-radius:16px; }
-  .store-band .breadcrumbs { position:absolute; inset-block-start:16px; inset-inline:calc(var(--store-logo) + 64px) 32px; padding-top:0; font-size:15px; }
-  .catalog-page--store .store-band .store-overview { padding:16px 0; }
-  .catalog-page--store .store-band .store-overview .store-overview-copy { padding-top:34px; }
+  /* The breadcrumb runs above the logo inside the band; the logo is sized to keep the band 220px tall on computers. */
+  .store-band { --store-logo:clamp(124px,12.2vw,156px); margin-top:24px; padding:0 32px; border-radius:16px; }
+  .store-band .breadcrumbs { padding-top:12px; font-size:15px; }
+  .catalog-page--store .store-band .store-overview { padding:10px 0 16px; }
   .catalog-page--store .store-band .store-overview .store-profile-logo { width:var(--store-logo); height:var(--store-logo); border-radius:24px; }
   .catalog-page--store .store-band .store-overview h1 { font-size:22px; }
   .catalog-page--store .store-section-title { margin-bottom:16px; }
@@ -1299,10 +1298,10 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
 .store-tabs button:focus-visible { outline:3px solid var(--apricot); outline-offset:-3px; }
 @media (hover:hover) { .store-tabs button:not(:disabled):not([aria-pressed="true"]):hover { background:rgba(255,255,255,.12); } }
 @media (min-width:701px) {
-  .catalog-page--store .store-band .store-overview:has(.store-tabs) { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; align-content:space-between; gap:10px 32px; }
+  .catalog-page--store .store-band .store-overview:has(.store-tabs) { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; gap:16px 32px; }
   .store-overview:has(.store-tabs) .store-profile-logo { grid-row:1 / 3; }
-  .store-overview:has(.store-tabs) .store-overview-copy { align-self:start; }
-  .store-overview .store-tabs { align-self:end; width:min(100%,480px); }
+  .store-overview:has(.store-tabs) .store-overview-copy { align-self:end; }
+  .store-overview .store-tabs { align-self:start; width:min(100%,480px); }
 }
 /* Phones have no empty space in the band, so the coupon stays high on the first screen. */
 @media (max-width:700px) { .store-tabs { display:none; } }
