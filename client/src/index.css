@@ -1303,14 +1303,16 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
   .store-overview:has(.store-tabs) .store-overview-copy { align-self:end; }
   .store-overview .store-tabs { align-self:start; width:min(100%,480px); }
 }
-/* Phones: no breadcrumb in the band, and the boxes run its full width under the logo and title. */
+/* Phones: coponsa.com's order and spacing (owner's request). The logo is centred on top, then the title, one line of
+   status, and the filter boxes across the band; no breadcrumb. */
 @media (max-width:700px) {
-  .store-band .breadcrumbs { display:none; }
   .store-band { margin-bottom:28px; }
-  .catalog-page--store .store-band .store-overview { padding:24px 0 28px; gap:24px 16px; }
-  .catalog-page--store .store-band .store-overview h1 { margin-bottom:12px; }
-  .store-band .store-overview-category { margin-top:6px; }
-  .catalog-page--store .store-band .store-overview .store-overview-reviewed { row-gap:8px; line-height:1.6; }
-  .store-overview .store-tabs { grid-column:1 / -1; }
+  .store-band .breadcrumbs { display:none; }
+  .catalog-page--store .store-band .store-overview { grid-template-columns:minmax(0,1fr); gap:0; padding:24px 0 52px; }
+  .catalog-page--store .store-band .store-overview .store-profile-logo { justify-self:center; width:150px; height:150px; margin-bottom:40px; }
+  .catalog-page--store .store-band .store-overview h1 { margin:0 0 12px; font-size:clamp(20px,6.2vw,24px); line-height:35px; }
+  .store-band .store-overview-category { margin-top:0; font-size:16px; line-height:35px; }
+  .catalog-page--store .store-band .store-overview .store-overview-reviewed { justify-content:space-between; gap:4px 12px; font-size:13px; line-height:24px; }
+  .store-overview .store-tabs { margin-top:26px; }
   .store-tabs button { font-size:14px; }
 }
