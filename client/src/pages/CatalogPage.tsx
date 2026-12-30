@@ -426,7 +426,6 @@ export default function CatalogPage({
               <CouponCard
                 key={couponKey(c)}
                 coupon={c}
-                best={couponKey(c) === bestKey}
                 favorite={favorites.includes(couponKey(c))}
                 onFavorite={() => onFavorite(couponKey(c))}
                 onReveal={onReveal}

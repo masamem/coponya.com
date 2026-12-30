@@ -1278,3 +1278,27 @@ html { scroll-padding-top:142px; }
   .home-tagline { margin-block:16px 0; }
   .section.coupons-section { padding-block:18px 24px; }
 }
+
+/* Store page: the coupons heading runs into a line, and each text section is a frame with its title in a
+   green strip, exactly as wide as the coupon card above it. */
+.catalog-page--store .store-section-title { display:flex; align-items:center; gap:18px; font-weight:500; }
+.catalog-page--store .store-section-title::after { content:""; flex:1; min-width:24px; height:2px; background:#5b6864; }
+.store-layout .store-guide-layout { margin-top:24px; }
+.store-layout .store-article { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
+.store-layout .store-article > section { overflow:hidden; margin:0; padding:0 24px 24px; border:1px solid #dadada; border-radius:12px; background:#fff; }
+.store-layout .store-article > section > h2 { margin:0 -24px 20px; padding:10px 24px; color:#fff; background:var(--olive-dark); font-size:17px; font-weight:600; line-height:1.6; }
+.store-layout .store-side--info { gap:0; padding:0 18px; border-color:#dadada; border-radius:12px; }
+.store-layout .store-side--info section { padding:18px 0; }
+.store-layout .store-side--info section + section { border-top:1px solid #dadada; }
+.store-layout .store-side--info h2 { font-weight:600; }
+@media (min-width:901px) {
+  /* The green band repeats no discount here: the coupon right below it shows the figure. */
+  .catalog-page--store .store-band .store-overview .store-overview-deal { display:none; }
+  .catalog-page--store .store-section-title { font-size:21px; }
+  .store-layout { grid-template-columns:minmax(240px,1fr) minmax(0,852px); column-gap:24px; }
+}
+@media (max-width:700px) {
+  .store-layout .store-article > section { padding:0 16px 18px; }
+  .store-layout .store-article > section > h2 { margin:0 -16px 16px; padding:9px 16px; font-size:16px; }
+  .catalog-page--store .store-section-title { gap:12px; }
+}
