@@ -3,22 +3,23 @@ import { storePath, storeSlug } from "@/lib/storeSlug";
 import { outboundPath } from "@/lib/outbound";
 import { storeFaq } from "@/lib/storeSeo";
 import { timeAgo } from "@/lib/couponTime";
-import { benefitLabel, discountRank } from "@/lib/couponValue";
+import { discountRank } from "@/lib/couponValue";
 import { StoreLogo } from "./StoreLogo";
+import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { BadgeCheck, Clock3, Plus } from "lucide-react";
 import type { Coupon, Store } from "@/lib/catalog";
 import { RichText, hasSteps, renderInline, type CodeLinker } from "@/lib/richText";
 
 /** The store page's heading: "كود خصم أريج 2027 - الهدايا", with the title year (see titleYear) and
- * the category of its best coupon. The figure is in the badge beside it. */
+ * the category of its best coupon. The figure is on the coupon card. */
 export function storeHeading(store: Pick<Store, "name">, best?: Pick<Coupon, "code" | "category">, now = Date.now()): string {
   const name = storeShortName(store.name);
   if (!best) return `دليل متجر ${name}`;
   return `${best.code ? "كود خصم" : "عروض"} ${name} ${titleYear(now)}${best.category ? ` - ${best.category}` : ""}`;
 }
 
-export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: Store; couponCount: number; coupons?: Coupon[]; lastVerified?: string | null}) {
+export function StoreOverview({store,couponCount,coupons,lastVerified,children}: {store: Store; couponCount: number; coupons?: Coupon[]; lastVerified?: string | null; children?: ReactNode}) {
   const checked = timeAgo(lastVerified);
   const clicked = timeAgo((coupons || []).map(c => c.lastClickAt || "").sort().pop());
   const best = (coupons || []).reduce<Coupon | undefined>((top, c) => !top || discountRank(c.discount) > discountRank(top.discount) ? c : top, undefined);
@@ -30,8 +31,17 @@ export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: 
     <div className="store-overview-copy"><h1>{title}{category && <span className="store-overview-category"><span className="store-overview-dash"> - </span>{category}</span>}</h1>
       <p className="store-overview-reviewed"><span><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `تم التحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</span>{clicked && <>{" "}<span className="store-overview-clicked"><Clock3 size={16} aria-hidden="true"/> {`آخر نقرة ${clicked}`}</span></>}</p>
     </div>
-    {best?.discount && <p className="store-overview-deal">{couponCount > 1 && <small>حتى</small>}<strong>{best.discount}</strong><span>{benefitLabel(best)}</span></p>}
+    {children}
   </header>;
+}
+
+export type StoreTab = "all" | "codes" | "offers";
+/** The three joined boxes in the store band: all, coupons with a code, and offers without one. */
+export function StoreTabs({codes,offers,selected,onSelect}: {codes: number; offers: number; selected: StoreTab; onSelect: (tab: StoreTab) => void}) {
+  const tabs: [StoreTab, string, number][] = [["all", "الكل", codes + offers], ["codes", "كوبونات", codes], ["offers", "عروض", offers]];
+  return <div className="store-tabs" role="group" aria-label="تصفية الكوبونات والعروض">
+    {tabs.map(([id, label, count]) => <button key={id} type="button" aria-pressed={selected === id} disabled={!count} onClick={() => onSelect(id)}>{`${label} (${count})`}</button>)}
+  </div>;
 }
 /** Links every coupon code written in the store text: a click opens that coupon's window and
  * the tracked store link, exactly like the "عرض الكوبون" button. */

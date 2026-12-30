@@ -1,6 +1,6 @@
 import { storeShortName } from "@/lib/storeName";
 import { useState } from "react";
-import { Heart, Check, User, Clock3, Share2, ChevronDown, Award, Trophy, BadgeCheck } from "lucide-react";
+import { Heart, Check, User, Clock3, Share2, ChevronDown, Award, BadgeCheck } from "lucide-react";
 import { StoreLogo } from "@/components/StoreLogo";
 import type { Coupon } from "@/lib/catalog";
 import { couponCopyOpensUrl } from "@/lib/couponAffiliate";
@@ -17,8 +17,8 @@ import "./CouponCard.css";
  * "عرض الكوبون" button on the left, and a footer bar with "عرض التفاصيل", the verified mark,
  * the users count (when known) and the save/share icons.
  */
-export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = false }: {
-  coupon: Coupon; onReveal: (coupon: Coupon) => void; favorite: boolean; onFavorite: () => void; best?: boolean;
+export function CouponCard({ coupon, onReveal, favorite, onFavorite }: {
+  coupon: Coupon; onReveal: (coupon: Coupon) => void; favorite: boolean; onFavorite: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [shared, setShared] = useState(false);
@@ -50,8 +50,8 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite, best = fals
     {expiry && <span><Clock3 size={13} aria-hidden="true"/> {expiry}</span>}
   </>;
 
-  return <article className={`cpn ${best ? "cpn--best" : featured ? "cpn--featured" : ""}`}>
-    {best ? <div className="cpn__banner"><Trophy size={14} aria-hidden="true"/> أفضل عرض في {storeName}{demo ? " · تجريبي" : ""}</div> : featured && <div className="cpn__banner"><Award size={14} aria-hidden="true"/> عرض بارز{demo ? " · تجريبي" : ""}</div>}
+  return <article className={`cpn ${featured ? "cpn--featured" : ""}`}>
+    {featured && <div className="cpn__banner"><Award size={14} aria-hidden="true"/> عرض بارز{demo ? " · تجريبي" : ""}</div>}
     <div className="cpn__inner">
     <div className="cpn__body">
       <div className="cpn__discount"><strong dir="auto">{coupon.discount || "عرض"}</strong>{" "}<span>{coupon.discount ? benefit : "خاص"}</span></div>

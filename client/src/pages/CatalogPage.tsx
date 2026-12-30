@@ -26,7 +26,7 @@ import {
   saveLocal,
 } from "@/lib/catalog";
 import { CouponCard } from "@/components/CouponCard";
-import { StoreOverview, StoreArticle } from "@/components/StoreProfile";
+import { StoreOverview, StoreArticle, StoreTabs, type StoreTab } from "@/components/StoreProfile";
 import { bestCoupon as pictureCoupon } from "@/lib/storeImage";
 import { Directory } from "@/components/Directory";
 import { StoreFilterPanel, StoreInfoPanel } from "@/components/StoreSidebar";
@@ -240,10 +240,13 @@ export default function CatalogPage({
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("default");
   const [storeCats, setStoreCats] = useState<string[]>([]);
+  const [storeTab, setStoreTab] = useState<StoreTab>("all");
   useEffect(() => {
     setQuery("");
     setCategory("all");
     setSort("default");
+    setStoreCats([]);
+    setStoreTab("all");
   }, [location]);
   let detail = "";
   try {
@@ -291,12 +294,13 @@ export default function CatalogPage({
     !!categoryDetail;
   // The toolbar's category list starts on the page's own category; picking another one opens its page.
   const pageCategory = categoryDetail?.[0];
-  const hasFilters = !!query.trim() || category !== "all" || storeCats.length > 0;
+  const hasFilters = !!query.trim() || category !== "all" || storeCats.length > 0 || storeTab !== "all";
   const filtered = coupons
     .filter(
       (c) =>
         (location !== "/favorites" || favorites.includes(couponKey(c))) &&
         (!store || c.store === store.name) &&
+        (!store || storeTab === "all" || (storeTab === "codes") === !!c.code) &&
         (!categoryDetail || c.category === categoryDetail[0]) &&
         (category === "all" || c.category === category) &&
         (!store || !storeCats.length || storeCats.includes(c.category)) &&
@@ -351,7 +355,9 @@ export default function CatalogPage({
           <span>/</span>
           <span>{info?.[0]}</span>
         </nav>
-        <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}/>
+        <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}>
+          {storeCoupons.length > 0 && <StoreTabs codes={storeCodes} offers={storeCoupons.length - storeCodes} selected={storeTab} onSelect={setStoreTab}/>}
+        </StoreOverview>
       </div> : <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
         <span>/</span>
@@ -426,7 +432,6 @@ export default function CatalogPage({
               <CouponCard
                 key={couponKey(c)}
                 coupon={c}
-                best={couponKey(c) === bestKey}
                 favorite={favorites.includes(couponKey(c))}
                 onFavorite={() => onFavorite(couponKey(c))}
                 onReveal={onReveal}
@@ -452,6 +457,7 @@ export default function CatalogPage({
                   setQuery("");
                   setCategory("all");
                   setStoreCats([]);
+                  setStoreTab("all");
                 }}
               >
                 مسح البحث والفلاتر

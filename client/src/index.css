@@ -1121,21 +1121,14 @@ html { scroll-padding-top:142px; }
 .discovery-columns .discovery-links small { margin-inline-start:auto; color:var(--muted); font-size:13px; white-space:nowrap; }
 .mobile-bottom-nav a:not([aria-current="page"]) { color:var(--muted); }
 
-/* Store page header: compact, with the best discount on its free side. */
+/* Store page header: compact. */
 .catalog-page .store-overview { align-items:center; gap:24px; padding:24px 28px; margin-bottom:28px; }
 .catalog-page .store-overview h1 { margin:0 0 8px; font-size:clamp(22px,2.5vw,31px); line-height:1.45; }
 .catalog-page .store-overview .store-overview-reviewed { margin:0 0 8px; }
 .catalog-page .store-overview p { margin-bottom:0; line-height:1.8; }
-.catalog-page .store-overview .store-overview-deal { flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:150px; margin:0; padding:18px 20px; border:1.5px dashed var(--olive); border-radius:18px; color:var(--olive-dark); background:var(--olive-soft); line-height:1.3; }
-.store-overview-deal strong { font-size:38px; font-weight:800; white-space:nowrap; }
-.store-overview-deal span { font-size:16px; font-weight:700; white-space:nowrap; }
-.store-overview-deal small { font-size:13px; }
 @media (max-width:700px) {
   .catalog-page .store-overview { display:grid; grid-template-columns:auto 1fr; gap:14px; padding:18px; }
   .catalog-page .store-overview .store-profile-logo { width:64px; height:64px; }
-  .catalog-page .store-overview .store-overview-copy { grid-column:1 / -1; grid-row:2; }
-  .catalog-page .store-overview .store-overview-deal { grid-column:2; grid-row:1; justify-self:end; flex-direction:row; gap:8px; min-width:0; min-height:52px; padding:6px 16px; border-radius:14px; }
-  .store-overview-deal strong { font-size:24px; }
 }
 
 /* Store page hero: a full-width dark green band behind the path and the store header. */
@@ -1156,7 +1149,6 @@ html { scroll-padding-top:142px; }
 .store-overview-reviewed span { display:inline-flex; align-items:center; gap:6px; }
 .store-overview .store-overview-clicked { font-weight:400; }
 .store-overview .store-overview-reviewed .store-overview-clicked svg { color:inherit; }
-.catalog-page--store .store-band .store-overview .store-overview-deal { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.1); color:#fff; }
 @media(max-width:700px) {
   .store-band .breadcrumbs { padding-top:14px; }
   .catalog-page--store .store-band .store-overview .store-overview-reviewed { gap:4px 12px; font-size:12.5px; }
@@ -1165,8 +1157,6 @@ html { scroll-padding-top:142px; }
   /* Phones keep the full-width band. */
   .store-band { margin-bottom:24px; box-shadow:0 0 0 100vmax var(--olive-dark); clip-path:inset(-1px -100vmax); }
   .catalog-page--store .store-band .store-overview .store-profile-logo { width:104px; height:104px; border-radius:18px; }
-  .catalog-page--store .store-band .store-overview .store-overview-deal { align-self:center; min-height:60px; padding:8px 20px; }
-  .catalog-page--store .store-band .store-overview .store-overview-deal strong { font-size:30px; }
 }
 
 /* Home page: every section heading matches «اكتشف حسب التصنيف», and card titles sit one step below. */
@@ -1204,20 +1194,15 @@ html { scroll-padding-top:142px; }
   .category-directory__totals dt { font-size:13px; }
 }
 
-/* Phones: a large logo with the title above the discount box beside it, short enough for the coupon to fit on the first screen. */
+/* Phones: a large logo with the title and last check beside it, short enough for the coupon to fit on the first screen. */
 @media (max-width:700px) {
   .store-band { margin-bottom:16px; }
   .store-band .breadcrumbs { padding-top:12px; }
-  .catalog-page--store .store-band .store-overview { grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; align-items:center; gap:10px 14px; padding:12px 0 16px; }
-  .catalog-page--store .store-band .store-overview .store-profile-logo { grid-column:1; grid-row:1 / 3; width:clamp(108px,34vw,136px); height:clamp(108px,34vw,136px); border-radius:20px; }
-  .catalog-page--store .store-band .store-overview .store-overview-copy { display:contents; }
-  .catalog-page--store .store-band .store-overview h1 { grid-column:2; grid-row:1; align-self:end; margin:0; font-size:clamp(15px,4.3vw,18px); line-height:1.5; text-wrap:balance; }
+  .catalog-page--store .store-band .store-overview { grid-template-columns:auto minmax(0,1fr); align-items:center; gap:14px; padding:12px 0 16px; }
+  .catalog-page--store .store-band .store-overview .store-profile-logo { width:clamp(108px,34vw,136px); height:clamp(108px,34vw,136px); border-radius:20px; }
+  .catalog-page--store .store-band .store-overview h1 { margin:0 0 8px; font-size:clamp(15px,4.6vw,20px); line-height:1.5; text-wrap:balance; }
   .store-band .store-overview-category { display:block; margin-top:2px; color:#d4e8e0; font-size:14px; font-weight:500; }
   .store-band .store-overview-dash { display:none; }
-  .catalog-page--store .store-band .store-overview .store-overview-deal { grid-column:2; grid-row:2; align-self:start; justify-self:stretch; min-height:48px; padding:4px 12px; }
-  .catalog-page--store .store-band .store-overview .store-overview-deal strong { font-size:26px; }
-  .catalog-page--store .store-band .store-overview:not(:has(.store-overview-deal)) h1 { grid-row:1 / 3; align-self:center; }
-  .catalog-page--store .store-band .store-overview .store-overview-reviewed { grid-column:1 / -1; grid-row:3; }
   .catalog-page--store .store-section-title { margin-bottom:10px; font-size:20px; }
 }
 /* Wider screens: the store band is as wide as the header content, with a one-line title and a larger logo. */
@@ -1278,3 +1263,43 @@ html { scroll-padding-top:142px; }
   .home-tagline { margin-block:16px 0; }
   .section.coupons-section { padding-block:18px 24px; }
 }
+
+/* Store page: the coupons heading runs into a line, and each text section is a frame with its title in a
+   green strip, exactly as wide as the coupon card above it. */
+.catalog-page--store .store-section-title { display:flex; align-items:center; gap:18px; font-weight:500; }
+.catalog-page--store .store-section-title::after { content:""; flex:1; min-width:24px; height:2px; background:#5b6864; }
+.store-layout .store-guide-layout { margin-top:24px; }
+.store-layout .store-article { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
+.store-layout .store-article > section { overflow:hidden; margin:0; padding:0 24px 24px; border:1px solid #dadada; border-radius:12px; background:#fff; }
+.store-layout .store-article > section > h2 { margin:0 -24px 20px; padding:10px 24px; color:#fff; background:var(--olive-dark); font-size:17px; font-weight:600; line-height:1.6; }
+.store-layout .store-side--info { gap:0; padding:0 18px; border-color:#dadada; border-radius:12px; }
+.store-layout .store-side--info section { padding:18px 0; }
+.store-layout .store-side--info section + section { border-top:1px solid #dadada; }
+.store-layout .store-side--info h2 { font-weight:600; }
+@media (min-width:901px) {
+  .catalog-page--store .store-section-title { font-size:21px; }
+  .store-layout { grid-template-columns:minmax(240px,1fr) minmax(0,852px); column-gap:24px; }
+}
+@media (max-width:700px) {
+  .store-layout .store-article > section { padding:0 16px 18px; }
+  .store-layout .store-article > section > h2 { margin:0 -16px 16px; padding:9px 16px; font-size:16px; }
+  .catalog-page--store .store-section-title { gap:12px; }
+}
+
+/* Store band: "all / coupons / offers" boxes that filter the coupon list, under the title. */
+.catalog-page--store .store-band .store-overview { flex-wrap:wrap; }
+.store-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:hidden; border:1px solid rgba(255,255,255,.4); border-radius:6px; }
+.store-tabs button { min-height:44px; padding:0 8px; border:0; color:#fff; background:transparent; font:inherit; font-size:15px; font-weight:500; white-space:nowrap; cursor:pointer; }
+.store-tabs button + button { border-inline-start:1px solid rgba(255,255,255,.4); }
+.store-tabs button[aria-pressed="true"] { color:var(--olive-dark); background:#fff; font-weight:700; }
+.store-tabs button:disabled { color:#a9c4bb; cursor:default; }
+.store-tabs button:focus-visible { outline:3px solid var(--apricot); outline-offset:-3px; }
+@media (hover:hover) { .store-tabs button:not(:disabled):not([aria-pressed="true"]):hover { background:rgba(255,255,255,.12); } }
+@media (min-width:701px) {
+  .catalog-page--store .store-band .store-overview:has(.store-tabs) { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:1fr 1fr; gap:16px 32px; }
+  .store-overview:has(.store-tabs) .store-profile-logo { grid-row:1 / 3; }
+  .store-overview:has(.store-tabs) .store-overview-copy { align-self:end; }
+  .store-overview .store-tabs { align-self:start; width:min(100%,480px); }
+}
+/* Phones have no empty space in the band, so the coupon stays high on the first screen. */
+@media (max-width:700px) { .store-tabs { display:none; } }
