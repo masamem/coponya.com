@@ -3,7 +3,7 @@ import { storePath, storeSlug } from "@/lib/storeSlug";
 import { outboundPath } from "@/lib/outbound";
 import { storeFaq } from "@/lib/storeSeo";
 import { timeAgo } from "@/lib/couponTime";
-import { benefitLabel, discountRank } from "@/lib/couponValue";
+import { discountRank } from "@/lib/couponValue";
 import { StoreLogo } from "./StoreLogo";
 import { Link } from "wouter";
 import { BadgeCheck, Clock3, Plus } from "lucide-react";
@@ -11,7 +11,7 @@ import type { Coupon, Store } from "@/lib/catalog";
 import { RichText, hasSteps, renderInline, type CodeLinker } from "@/lib/richText";
 
 /** The store page's heading: "كود خصم أريج 2027 - الهدايا", with the title year (see titleYear) and
- * the category of its best coupon. The figure is in the badge beside it. */
+ * the category of its best coupon. The figure is on the coupon card. */
 export function storeHeading(store: Pick<Store, "name">, best?: Pick<Coupon, "code" | "category">, now = Date.now()): string {
   const name = storeShortName(store.name);
   if (!best) return `دليل متجر ${name}`;
@@ -30,7 +30,6 @@ export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: 
     <div className="store-overview-copy"><h1>{title}{category && <span className="store-overview-category"><span className="store-overview-dash"> - </span>{category}</span>}</h1>
       <p className="store-overview-reviewed"><span><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `تم التحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</span>{clicked && <>{" "}<span className="store-overview-clicked"><Clock3 size={16} aria-hidden="true"/> {`آخر نقرة ${clicked}`}</span></>}</p>
     </div>
-    {best?.discount && <p className="store-overview-deal">{couponCount > 1 && <small>حتى</small>}<strong>{best.discount}</strong><span>{benefitLabel(best)}</span></p>}
   </header>;
 }
 /** Links every coupon code written in the store text: a click opens that coupon's window and
