@@ -535,7 +535,8 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 /* Proportional header and footer branding, sized to the reference's visual footprint. */
 .brand-mark__logo, .brand-mark--compact .brand-mark__logo { width:145px; height:auto; max-width:100%; }
 .footer-brand .brand-mark__logo { width:170px; height:auto; }
-@media(max-width:980px) { .site-header .brand-mark__logo { width:125px; height:auto; } }
+/* Header logo: same visible size on desktop and phones (about 105 x 32px). */
+.site-header .brand-mark__logo { width:110px; height:auto; }
 @media(max-width:700px) { .brand-mark__logo, .brand-mark--compact .brand-mark__logo { width:125px; height:auto; }.footer-brand .brand-mark__logo { width:150px; height:auto; } }
 
 /* Icon-only social links with accessible names and touch-friendly targets. */
