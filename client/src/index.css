@@ -1303,5 +1303,10 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
   .store-overview:has(.store-tabs) .store-overview-copy { align-self:end; }
   .store-overview .store-tabs { align-self:start; width:min(100%,480px); }
 }
-/* Phones have no empty space in the band, so the coupon stays high on the first screen. */
-@media (max-width:700px) { .store-tabs { display:none; } }
+/* Phones: no breadcrumb in the band, and the boxes run its full width under the logo and title. */
+@media (max-width:700px) {
+  .store-band .breadcrumbs { display:none; }
+  .catalog-page--store .store-band .store-overview { padding:16px 0; }
+  .store-overview .store-tabs { grid-column:1 / -1; }
+  .store-tabs button { font-size:14px; }
+}
