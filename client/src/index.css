@@ -934,7 +934,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .results-summary { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin:0 0 12px; color:var(--ink); font-size:13px; }
 .results-summary span { display:inline-flex; align-items:center; gap:6px; }
 
-/* Store page: best offer, reviewed line, FAQ accordion, similar stores */
+/* Store page: best offer, reviewed line, FAQ accordion */
 .coupon-card.coupon-ticket--best { background:var(--olive); border:4px solid var(--olive)!important; }
 .coupon-ticket__banner--best { color:#fff; font-weight:700; }
 .coupon-ticket--best .coupon-ticket__body { border-radius:12px; }
@@ -948,12 +948,6 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .faq-accordion summary svg { flex:none; color:var(--olive); transition:transform .2s ease; }
 .faq-accordion details[open] summary svg { transform:rotate(45deg); }
 .faq-accordion details p { margin:0; padding:0 20px 20px; }
-.store-article .store-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-.store-article .store-related-card { flex-direction:column; justify-content:center; text-align:center; gap:8px; padding:16px 10px; text-decoration:none; color:inherit; }
-.store-article .store-related-card .store-logo, .store-article .store-related-card img { width:56px; height:56px; }
-.store-article .store-related-card strong { font-size:14px; line-height:1.5; }
-@media (hover:hover) { .store-article .store-related-card:hover { border-color:var(--olive); } }
-@media(max-width:700px){ .store-article .store-related { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .store-article .store-related-card { padding:12px 6px; } .store-article .store-related-card>span:last-child { font-size:12px; } }
 
 /* Coupons/categories directory (coponsa.com style) */
 .category-directory__search { display:flex; align-items:center; gap:10px; max-width:500px; height:52px; padding:0 16px; margin:0 auto 22px; border:1px solid #DCE5E0; border-radius:12px; background:#fff; box-shadow:0 6px 16px rgba(72,102,92,.07); color:var(--muted); }
@@ -1274,8 +1268,10 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
 .store-layout .store-article { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
 .store-layout .store-article > section { overflow:hidden; margin:0; padding:0 24px 24px; border:1px solid #dadada; border-radius:12px; background:#fff; }
 .store-layout .store-article > section > h2 { margin:0 -24px 20px; padding:10px 24px; color:var(--olive-dark); background:var(--olive-soft); font-size:17px; font-weight:600; line-height:1.6; }
-.store-layout .store-side--info { gap:0; padding:0 18px; border-color:#dadada; border-radius:12px; }
+/* No frame around the facts and link lists (owner's request); thin lines still part them. */
+.store-layout .store-side--info { gap:0; padding:0; border:0; border-radius:0; }
 .store-layout .store-side--info section { padding:18px 0; }
+.store-layout .store-side--info section:first-child { padding-top:0; }
 .store-layout .store-side--info section + section { border-top:1px solid #dadada; }
 .store-layout .store-side--info h2 { font-weight:600; }
 @media (min-width:901px) {
@@ -1314,5 +1310,5 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
   .store-overview .store-tabs { grid-column:1 / -1; }
   .store-tabs button { font-size:14px; }
 }
-/* Phones end the store page with its questions (owner's request); the similar stores and the facts box stay on wider screens. */
-@media (max-width:700px) { .store-side--info,.store-article #store-similar { display:none; } }
+/* Phones end the store page with its questions (owner's request); the facts box stays on wider screens. */
+@media (max-width:700px) { .store-side--info { display:none; } }

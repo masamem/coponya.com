@@ -6,7 +6,7 @@ import { StoreArticle, StoreOverview } from "./StoreProfile";
 const store = { name: "Areej - متجر أريج", initial: "A", tone: "", count: "" } as unknown as Store;
 const coupon = { id: "1", code: "ABC10", discount: "10%" } as unknown as Coupon;
 const render = (about: string, coupons: Coupon[] = [coupon]) =>
-  renderToStaticMarkup(<StoreArticle store={{ ...store, about }} related={[]} coupon={coupons[0]} coupons={coupons} onReveal={() => {}} />);
+  renderToStaticMarkup(<StoreArticle store={{ ...store, about }} coupon={coupons[0]} coupons={coupons} onReveal={() => {}} />);
 const ticket = 'id="store-code-card"';
 
 describe("store article ticket", () => {
