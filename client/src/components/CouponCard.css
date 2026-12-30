@@ -66,11 +66,19 @@
 .store-layout .cpn { border:1px solid #dadada; border-radius:12px; background:#fff; box-shadow:none; }
 .store-layout .cpn__banner { display:none; }
 .store-layout .cpn__inner { border-radius:11px; }
-@media (min-width:901px) {
-  .store-layout .cpn__inner { display:flex; flex-direction:column; min-height:178px; }
-  .store-layout .cpn__body { flex:1; align-content:center; padding:14px 18px; }
-  .store-layout .cpn__side { width:246px; margin-inline-end:18px; }
-  .store-layout .cpn__bar { padding-block:0; border-top-color:#dadada; }
-  .store-layout .cpn__more { min-height:40px; font-size:14px; font-weight:600; }
+/* Wider screens: the owner's ticket sketch. Green rounded sides, the button centred in its own part behind a dotted line,
+   and the footer line under the text part only. */
+@media (min-width:701px) {
+  .store-layout .cpn { border-width:1px 12px; border-color:#dadada var(--olive); border-radius:36px; }
+  .store-layout .cpn__inner { display:grid; grid-template-columns:minmax(0,1fr) max(196px,32.4%); grid-template-rows:minmax(14px,1fr) auto auto auto minmax(12px,1fr) auto auto; grid-template-areas:"top side" "discount side" "meta side" "title side" "gap side" "bar side" "details side"; min-height:178px; border-radius:24px; }
+  .store-layout .cpn__body { display:contents; }
+  .store-layout .cpn__discount,.store-layout .cpn__meta,.store-layout .cpn__title { margin-inline:26px 24px; }
+  .store-layout .cpn__meta { margin-block:4px; }
+  .store-layout .cpn__side { justify-content:center; width:auto; padding:14px 16px; border-inline-start:4px dotted #6f7774; }
+  .store-layout .cpn__stats--top { justify-content:center; }
+  .store-layout .cpn__stats--top:not(:has(span)) { display:none; }
+  .store-layout .cpn__bar { grid-area:bar; margin-inline:14px 40px; padding:0 12px 0 0; border-top-color:#dadada; }
+  .store-layout .cpn__details { grid-area:details; padding:0 26px 14px 24px; }
+  .store-layout .cpn__more { min-height:42px; font-size:14px; font-weight:600; }
   .store-layout .cpn__icons button { width:40px; height:40px; }
 }
