@@ -15,7 +15,7 @@ import CouponDialog from "@/components/CouponDialog";
 import { logoUrl } from "@/lib/brandLogo";
 import WelcomeTicket from "@/components/WelcomeTicket";
 import { copyCouponCode } from "@/lib/couponAffiliate";
-import type { CouponReveal } from "@/lib/couponReveal";
+import { readCouponLink, revealInNewTab, type CouponReveal } from "@/lib/couponReveal";
 import { applyPageMetadata } from "@/lib/pageMetadata";
 import { StoreLogo } from "@/components/StoreLogo";
 import { RiyalAmount } from "@/components/RiyalAmount";
@@ -282,10 +282,12 @@ export default function Home() {
     setRevealResult(result);
     setModalCoupon(coupon);
   };
-  // Works like coponsa.com (owner's request, 2026-12-26): "عرض الكوبون" only opens the coupon's
-  // window here; "نسخ" inside it copies the code and opens the store in a new tab. Offers
-  // without a code have nothing to copy, so their click still opens the store.
+  // Works like coupons.com and coponsa.com (owner's request, 2026-12-30): this tab goes to the
+  // store and the coupon's window opens in a new tab in front. When that isn't possible (demo
+  // coupon, no store link, blocked tab) the window opens here, and "نسخ" opens the store;
+  // offers without a code have nothing to copy, so their click still tries to open it.
   const openCoupon = (coupon: (typeof coupons)[number]) => {
+    if (revealInNewTab(coupon)) return;
     couponTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     showCoupon(coupon, null);
     if (coupon.isDemo === false && !coupon.code) {
@@ -303,17 +305,18 @@ export default function Home() {
       window.history.replaceState(window.history.state, "", url);
     }
   };
-  // /stores/<store>?coupon=<id>, from a shared link, opens that coupon's
-  // window once the catalog is loaded.
+  // ?coupon=<id>, from "عرض الكوبون" or a shared link, opens that coupon's window once the
+  // catalog is loaded. After a click the store is already open in the other tab.
   const linkedCouponOpened = useRef(false);
   useEffect(() => {
     if (linkedCouponOpened.current || typeof window === "undefined") return;
-    const id = new URLSearchParams(window.location.search).get("coupon");
+    const { id, opened, url } = readCouponLink(window.location.href);
     if (!id) return;
     const linked = coupons.find((c) => c.id === id);
     if (!linked) return;
     linkedCouponOpened.current = true;
-    showCoupon(linked, null);
+    if (opened) window.history.replaceState(window.history.state, "", url);
+    showCoupon(linked, opened ? { copied: false, opened: true } : null);
   }, [coupons]);
   const goSearch = () => {
     navigate("/search");
