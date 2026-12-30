@@ -1306,7 +1306,11 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
 /* Phones: no breadcrumb in the band, and the boxes run its full width under the logo and title. */
 @media (max-width:700px) {
   .store-band .breadcrumbs { display:none; }
-  .catalog-page--store .store-band .store-overview { padding:16px 0; }
+  .store-band { margin-bottom:28px; }
+  .catalog-page--store .store-band .store-overview { padding:24px 0 28px; gap:24px 16px; }
+  .catalog-page--store .store-band .store-overview h1 { margin-bottom:12px; }
+  .store-band .store-overview-category { margin-top:6px; }
+  .catalog-page--store .store-band .store-overview .store-overview-reviewed { row-gap:8px; line-height:1.6; }
   .store-overview .store-tabs { grid-column:1 / -1; }
   .store-tabs button { font-size:14px; }
 }
