@@ -79,6 +79,8 @@
 .store-layout .cpn__discount--long span { font-size:20px; }
 .store-layout .cpn__meta,.store-layout .cpn__title,.store-layout .cpn__bar { margin-inline:28px 12px; }
 .store-layout .cpn__title { margin-block:6px 14px; }
+/* The full title is shown here ("خصم 15% على ..."); other pages keep its repeated start for screen readers only. */
+.store-layout .cpn__lead { position:static; width:auto; height:auto; margin:0; overflow:visible; clip:auto; clip-path:none; white-space:normal; }
 .store-layout .cpn__side { justify-content:center; width:auto; padding:14px 12px 14px 28px; }
 .store-layout .cpn__stats--top { display:none; }
 .store-layout .cpn__icons { margin-inline-end:-10px; }
@@ -86,7 +88,7 @@
 .store-layout .cpn__stats--bar { display:flex; font-size:13px; }
 .store-layout .cpn__stats--bar:not(:has(span)) { display:none; }
 .store-layout .cpn__bar { grid-area:bar; padding:0; border-top-color:#dadada; }
-.store-layout .cpn__more { min-height:44px; font-size:14px; font-weight:600; }
+.store-layout .cpn__more { min-height:44px; font-size:14px; font-weight:600; color:var(--olive); }
 .store-layout .cpn__details { grid-area:details; padding:4px 28px 16px; border-top:1px solid #e4ece8; }
 /* Phones: the discount part stays on the right; the button goes under the title, as wide as the text. */
 @media (max-width:700px) {

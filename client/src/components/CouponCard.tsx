@@ -56,7 +56,7 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite }: {
     <div className="cpn__body">
       <div className={`cpn__discount ${/^[\d.]+%$/.test(coupon.discount) && benefit === "خصم" ? "" : "cpn__discount--long"}`}><strong dir="auto">{coupon.discount || "عرض"}</strong>{" "}<span>{coupon.discount ? benefit : "خاص"}</span></div>
       <div className="cpn__meta"><span className="cpn__brand"><StoreLogo initial={coupon.initial} tone={coupon.tone} logoUrl={coupon.logoUrl}/>{storeName}</span>{" "}{demo ? <span>عرض تجريبي</span> : verified ? <span><BadgeCheck size={14} aria-hidden="true"/> {`تم التحقق ${verified}`}</span> : coupon.verifiedAt ? <span><BadgeCheck size={14} aria-hidden="true"/> تم التحقق</span> : null}</div>
-      <h3 className="cpn__title">{lead && <span className="sr-only">{lead}</span>}{rest}</h3>
+      <h3 className="cpn__title">{lead && <span className="cpn__lead sr-only">{lead}</span>}{rest}</h3>
       <div className="cpn__side">
         <div className="cpn__stats cpn__stats--top">{stats}</div>
         {coupon.code
