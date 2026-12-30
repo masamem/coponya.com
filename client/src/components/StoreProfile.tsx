@@ -22,9 +22,12 @@ export function StoreOverview({store,couponCount,coupons,lastVerified}: {store: 
   const checked = timeAgo(lastVerified);
   const clicked = timeAgo((coupons || []).map(c => c.lastClickAt || "").sort().pop());
   const best = (coupons || []).reduce<Coupon | undefined>((top, c) => !top || discountRank(c.discount) > discountRank(top.discount) ? c : top, undefined);
+  // The category is its own element so that phones can give it a smaller second line.
+  const category = best?.category || "";
+  const title = storeHeading(store, best && { code: best.code, category: "" });
   return <header className="store-overview">
     <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"/>
-    <div className="store-overview-copy"><h1>{storeHeading(store, best)}</h1>
+    <div className="store-overview-copy"><h1>{title}{category && <span className="store-overview-category"><span className="store-overview-dash"> - </span>{category}</span>}</h1>
       <p className="store-overview-reviewed"><span><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `تم التحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</span>{clicked && <>{" "}<span className="store-overview-clicked"><Clock3 size={16} aria-hidden="true"/> {`آخر نقرة ${clicked}`}</span></>}</p>
     </div>
     {best?.discount && <p className="store-overview-deal">{couponCount > 1 && <small>حتى</small>}<strong>{best.discount}</strong><span>{benefitLabel(best)}</span></p>}

@@ -1203,6 +1203,19 @@ html { scroll-padding-top:142px; }
   .category-directory__totals dt { font-size:13px; }
 }
 
+/* Phones: a short band (logo beside the title, no discount badge because the coupon below shows it) so the coupon fits on the first screen. */
+@media (max-width:700px) {
+  .store-band { margin-bottom:16px; }
+  .store-band .breadcrumbs { padding-top:12px; }
+  .catalog-page--store .store-band .store-overview { grid-template-columns:88px minmax(0,1fr); align-items:center; gap:12px 14px; padding:12px 0 16px; }
+  .catalog-page--store .store-band .store-overview .store-profile-logo { width:88px; height:88px; border-radius:16px; }
+  .catalog-page--store .store-band .store-overview .store-overview-copy { display:contents; }
+  .catalog-page--store .store-band .store-overview h1 { margin:0; font-size:20px; line-height:1.5; text-wrap:balance; }
+  .store-band .store-overview-category { display:block; margin-top:2px; color:#d4e8e0; font-size:15px; font-weight:500; }
+  .store-band .store-overview-dash,.catalog-page--store .store-band .store-overview .store-overview-deal { display:none; }
+  .catalog-page--store .store-band .store-overview .store-overview-reviewed { grid-column:1 / -1; }
+  .catalog-page--store .store-section-title { margin-bottom:10px; font-size:20px; }
+}
 /* Wider screens: the store band is as wide as the header content, with a one-line title and a larger logo. */
 @media (min-width:701px) {
   .store-band { margin-top:24px; padding:0 32px; border-radius:16px; }
