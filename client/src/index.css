@@ -998,7 +998,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 
 /* Store page sidebar (coponsa.com style) */
 .catalog-body { display:contents; }
-.store-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; grid-template-areas:"main filter" "main info"; grid-template-rows:auto 1fr; gap:20px 32px; align-items:start; }
+.store-layout { display:grid; grid-template-columns:300px minmax(0,1fr); grid-template-areas:"filter main" "info main"; grid-template-rows:auto 1fr; gap:20px 32px; align-items:start; }
 .store-layout__main { grid-area:main; min-width:0; }
 .store-side--filter { grid-area:filter; }
 .store-side--info { grid-area:info; }
@@ -1029,7 +1029,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .store-side fieldset { border-top:0; padding-top:0; }
 .store-side legend { float:inline-start; width:100%; padding:14px 0 8px; border-top:1px solid var(--line); }
 .store-side__checks { clear:both; display:grid; gap:8px; }
-.store-layout:not(:has(.store-side--filter)) { grid-template-areas:"main info" "main info"; }
+.store-layout:not(:has(.store-side--filter)) { grid-template-areas:"info main" "info main"; }
 @media (max-width:900px) {
   .store-layout:not(:has(.store-side--filter)) { grid-template-areas:"main" "info"; }
   .store-side--filter { padding:0; border:0; gap:10px; background:none; }
@@ -1144,25 +1144,28 @@ html { scroll-padding-top:142px; }
 .store-overview .store-overview-reviewed svg { color:var(--apricot); }
 .store-overview .store-profile-logo { background:#fff; border:4px solid #fff; box-shadow:0 10px 28px rgba(0,0,0,.22); }
 .catalog-page--store { padding-top:0; }
-.catalog-page--store > .breadcrumbs,.catalog-page--store > .store-overview { background:var(--olive-dark); box-shadow:0 0 0 100vmax var(--olive-dark); clip-path:inset(-1px -100vmax); }
-.catalog-page--store > .breadcrumbs { flex-wrap:wrap; margin:0; padding-top:20px; color:#d4e8e0; }
-.catalog-page--store > .breadcrumbs a { color:#fff; }
-.catalog-page--store > .store-overview { border:0; border-radius:0; padding:22px 0 34px; gap:32px; margin-bottom:32px; }
-.catalog-page--store > .store-overview .store-profile-logo { width:148px; height:148px; border-radius:22px; }
-.catalog-page--store > .store-overview h1 { font-size:clamp(23px,3vw,36px); font-weight:700; }
-.catalog-page--store > .store-overview .store-overview-reviewed { flex-wrap:wrap; gap:4px 18px; margin:0; }
+.store-band { background:var(--olive-dark); }
+.store-band .breadcrumbs { flex-wrap:wrap; margin:0; padding-top:20px; color:#d4e8e0; }
+.store-band .breadcrumbs a { color:#fff; }
+.catalog-page--store .store-band .store-overview { border:0; border-radius:0; padding:22px 0 34px; gap:32px; margin-bottom:0; }
+.store-band { margin-bottom:32px; }
+.catalog-page--store .store-band .store-overview .store-profile-logo { width:148px; height:148px; border-radius:22px; }
+.catalog-page--store .store-band .store-overview h1 { font-size:clamp(23px,3vw,36px); font-weight:700; }
+.catalog-page--store .store-band .store-overview .store-overview-reviewed { flex-wrap:wrap; gap:4px 18px; margin:0; }
 .store-overview-reviewed span { display:inline-flex; align-items:center; gap:6px; }
 .store-overview .store-overview-clicked { font-weight:400; }
 .store-overview .store-overview-reviewed .store-overview-clicked svg { color:inherit; }
-.catalog-page--store > .store-overview .store-overview-deal { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.1); color:#fff; }
+.catalog-page--store .store-band .store-overview .store-overview-deal { border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.1); color:#fff; }
 @media(max-width:700px) {
-  .catalog-page--store > .breadcrumbs { padding-top:14px; }
-  .catalog-page--store > .store-overview .store-overview-reviewed { gap:4px 12px; font-size:12.5px; }
+  .store-band .breadcrumbs { padding-top:14px; }
+  .catalog-page--store .store-band .store-overview .store-overview-reviewed { gap:4px 12px; font-size:12.5px; }
   .store-overview-reviewed span { gap:4px; }
-  .catalog-page--store > .store-overview { gap:16px; padding:16px 0 24px; margin-bottom:24px; }
-  .catalog-page--store > .store-overview .store-profile-logo { width:104px; height:104px; border-radius:18px; }
-  .catalog-page--store > .store-overview .store-overview-deal { align-self:center; min-height:60px; padding:8px 20px; }
-  .catalog-page--store > .store-overview .store-overview-deal strong { font-size:30px; }
+  .catalog-page--store .store-band .store-overview { gap:16px; padding:16px 0 24px; }
+  /* Phones keep the full-width band. */
+  .store-band { margin-bottom:24px; box-shadow:0 0 0 100vmax var(--olive-dark); clip-path:inset(-1px -100vmax); }
+  .catalog-page--store .store-band .store-overview .store-profile-logo { width:104px; height:104px; border-radius:18px; }
+  .catalog-page--store .store-band .store-overview .store-overview-deal { align-self:center; min-height:60px; padding:8px 20px; }
+  .catalog-page--store .store-band .store-overview .store-overview-deal strong { font-size:30px; }
 }
 
 /* Home page: every section heading matches «اكتشف حسب التصنيف», and card titles sit one step below. */
@@ -1200,6 +1203,20 @@ html { scroll-padding-top:142px; }
   .category-directory__totals dt { font-size:13px; }
 }
 
+/* Wider screens: the store band is as wide as the header content, with a one-line title and a larger logo. */
+@media (min-width:701px) {
+  .store-band { margin-top:24px; padding:0 32px; border-radius:16px; }
+  .store-band .breadcrumbs { font-size:15px; }
+  .catalog-page--store .store-band .store-overview { padding:18px 0 30px; }
+  .catalog-page--store .store-band .store-overview .store-profile-logo { width:clamp(148px,15vw,188px); height:clamp(148px,15vw,188px); border-radius:24px; }
+  .catalog-page--store .store-band .store-overview h1 { font-size:22px; }
+  .catalog-page--store .store-section-title { margin-bottom:16px; }
+}
+@media (min-width:1000px) {
+  .store-band { container-type:inline-size; }
+  .catalog-page--store .store-band .store-overview h1 { font-size:clamp(18px,calc(3.3cqw - 12.8px),26px); }
+  .store-layout .store-article { max-width:none; }
+}
 /* Categories, stores, deals and Ramadan page header: a full-width green band with the breadcrumb and title. */
 .catalog-page:has(> .directory-hero) { padding-top:0; }
 .directory-hero { margin-bottom:32px; padding:26px 0 44px; color:#fff; }

@@ -343,10 +343,18 @@ export default function CatalogPage({
         </nav>
         <h1>{bandTitle}</h1>
         {location === RAMADAN_PATH && <p>{info?.[1]}</p>}
-      </header> : <nav className="breadcrumbs" aria-label="مسار التصفح">
+      </header> : store ? <div className="store-band">
+        <nav className="breadcrumbs" aria-label="مسار التصفح">
+          <Link href="/">الرئيسية</Link>
+          <span>/</span>
+          <Link href="/stores">المتاجر</Link>
+          <span>/</span>
+          <span>{info?.[0]}</span>
+        </nav>
+        <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}/>
+      </div> : <nav className="breadcrumbs" aria-label="مسار التصفح">
         <Link href="/">الرئيسية</Link>
         <span>/</span>
-        {store&&<><Link href="/stores">المتاجر</Link><span>/</span></>}
         <span>{info?.[0] || "الصفحة غير موجودة"}</span>
       </nav>}
       {styledLegalIcons[location] || location === "/submit-coupon" || location === "/contact" ? <div className="about-hero">
@@ -356,7 +364,7 @@ export default function CatalogPage({
         </div>
         
         
-      </div> : bandTitle ? null : store ? <StoreOverview store={store} couponCount={storeCoupons.length} coupons={storeCoupons} lastVerified={lastVerified}/> : <div className="page-heading">
+      </div> : bandTitle || store ? null : <div className="page-heading">
         {location !== "/about" && <span className="eyebrow">كوبونيا · أوفر لك، أسرع لك</span>}
         <h1>{info?.[0] || "الصفحة غير موجودة"}</h1>
         {location !== "/about" && <p>
@@ -373,7 +381,7 @@ export default function CatalogPage({
       <div className={store ? "store-layout__main" : "catalog-body"}>
       {isCoupons && (
         <>
-          {store&&<h2 id="store-coupons" className="store-section-title">كوبونات {storeShortName(store.name)}</h2>}
+          {store&&<h2 id="store-coupons" className="store-section-title">{storeCodes ? "أكواد خصم" : storeCoupons.length ? "عروض" : "كوبونات"} {storeShortName(store.name)}</h2>}
           {!store && !emptyCategory && <div className="catalog-toolbar">
             <label className="catalog-search">
               <Search size={20} />
@@ -408,7 +416,8 @@ export default function CatalogPage({
               </select>
             </label>
           </div>}
-          <p className="results-count results-summary" aria-live="polite" hidden={!filtered.length}>
+          {/* The store page shows no count; its filter still announces the number of results. */}
+          <p className={store ? "sr-only" : "results-count results-summary"} aria-live="polite" hidden={!filtered.length || (!!store && storeCoupons.length < 4)}>
             <span><BadgeCheck size={16} aria-hidden="true" /> {offerCount(filtered.length)}</span>
             {addedThisWeek > 0 && <span><CalendarCheck size={16} aria-hidden="true" /> {`${newOfferCount(addedThisWeek)} هذا الأسبوع`}</span>}
           </p>
