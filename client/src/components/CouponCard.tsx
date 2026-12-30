@@ -24,12 +24,12 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite }: {
   const [shared, setShared] = useState(false);
   const featured = coupon.state === "featured";
   const demo = coupon.isDemo !== false;
-  const opensStore = !coupon.code && !!couponCopyOpensUrl(coupon);
+  const opensStore = !!couponCopyOpensUrl(coupon);
   const expiry = endsIn(coupon.expiresAt);
   const verified = demo ? "" : timeAgo(coupon.verifiedAt);
   const uses = coupon.uses.replace(/\s*شخص$/, "");
   const storeName = storeShortName(coupon.store);
-  const label = `إظهار ${coupon.code ? "كود" : "تفاصيل عرض"} ${storeName}: ${coupon.title}${opensStore ? `، مع فتح ${storeName} في تبويب جديد` : ""}`;
+  const label = `إظهار ${coupon.code ? "كود" : "تفاصيل عرض"} ${storeName}: ${coupon.title}${opensStore ? ` في تبويب جديد، مع فتح ${storeName}` : ""}`;
   const benefit = benefitLabel(coupon);
   // Every coupon with a code gets the same "how to use" line, with the code shown in full.
   const howTo = coupon.code ? <>استخدم كود <bdi dir="ltr" className="cpn__code">{coupon.code}</bdi> للحصول على {coupon.discount ? `${benefit} ${coupon.discount}` : "هذا العرض"} على طلبك من {storeName}.</> : null;
