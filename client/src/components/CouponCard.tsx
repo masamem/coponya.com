@@ -32,7 +32,7 @@ export function CouponCard({ coupon, onReveal, favorite, onFavorite }: {
   const label = `إظهار ${coupon.code ? "كود" : "تفاصيل عرض"} ${storeName}: ${coupon.title}${opensStore ? `، مع فتح ${storeName} في تبويب جديد` : ""}`;
   const benefit = benefitLabel(coupon);
   // Every coupon with a code gets the same "how to use" line, with the code shown in full.
-  const howTo = coupon.code ? <>استخدم كود <a href={couponCopyOpensUrl(coupon) || storePath(coupon.store)} rel="nofollow sponsored" className="cpn__code" onClick={e => { e.preventDefault(); onReveal(coupon); }}><bdi dir="ltr">{coupon.code}</bdi></a> للحصول على {coupon.discount ? `${benefit} ${coupon.discount}` : "هذا العرض"} على طلبك من {storeName}.</> : null;
+  const howTo = coupon.code ? <>استخدم كود <bdi dir="ltr" className="cpn__code">{coupon.code}</bdi> للحصول على {coupon.discount ? `${benefit} ${coupon.discount}` : "هذا العرض"} على طلبك من {storeName}.</> : null;
   const { lead, rest } = splitTitle(coupon);
   const showDescription = coupon.description && !(howTo && coupon.description.includes(MASKED_CODE));
   const detailsId = `cpn-details-${(coupon.id || coupon.title).replace(/[^\w-]/g, "").slice(0, 40) || "x"}`;

@@ -1,6 +1,6 @@
 import { storeShortName, titleYear } from "@/lib/storeName";
 import { storePath, storeSlug } from "@/lib/storeSlug";
-import { outboundPath } from "@/lib/outbound";
+import { outboundPath, safeOutboundUrl } from "@/lib/outbound";
 import { storeFaq } from "@/lib/storeSeo";
 import { timeAgo } from "@/lib/couponTime";
 import { discountRank } from "@/lib/couponValue";
@@ -27,7 +27,8 @@ export function StoreOverview({store,couponCount,coupons,lastVerified,children}:
   const category = best?.category || "";
   const title = storeHeading(store, best && { code: best.code, category: "" });
   return <header className="store-overview">
-    <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"/>
+    <StoreLogo initial={store.initial} tone={store.tone} logoUrl={store.logoUrl} className="store-profile-logo"
+      href={safeOutboundUrl(store.websiteUrl) ? outboundPath(store.name) : undefined} label={`زيارة متجر ${storeShortName(store.name)} (يفتح في تبويب جديد)`}/>
     <div className="store-overview-copy"><h1>{title}{category && <span className="store-overview-category"><span className="store-overview-dash"> - </span>{category}</span>}</h1>
       <p className="store-overview-reviewed"><span><BadgeCheck size={16} aria-hidden="true"/> {!couponCount ? "الكوبونات قريباً: نضيفها هنا فور توفرها" : checked ? `تم التحقق ${checked}` : "راجع الشروط وتاريخ الانتهاء قبل الاستخدام"}</span>{clicked && <>{" "}<span className="store-overview-clicked"><Clock3 size={16} aria-hidden="true"/> {`آخر نقرة ${clicked}`}</span></>}</p>
     </div>
@@ -43,18 +44,15 @@ export function StoreTabs({codes,offers,selected,onSelect}: {codes: number; offe
     {tabs.map(([id, label, count]) => <button key={id} type="button" aria-pressed={selected === id} disabled={!count} onClick={() => onSelect(id)}>{`${label} (${count})`}</button>)}
   </div>;
 }
-/** Links every coupon code written in the store text: a click opens that coupon's window and
- * the tracked store link, exactly like the "عرض الكوبون" button. */
-function codeLinker(store: Store, coupons: Coupon[] | undefined, onReveal: ((coupon: Coupon) => void) | undefined): CodeLinker | undefined {
-  const withCode = (coupons || []).filter(c => c.code);
-  if (!onReveal || !withCode.length) return undefined;
-  return { codes: withCode.map(c => c.code), render: (code, key) => {
-    const coupon = withCode.find(c => c.code.toLowerCase() === code.toLowerCase())!;
-    return <a key={key} href={outboundPath(store.name, coupon.id)} rel="nofollow sponsored" className="cpn__code store-code-link" onClick={e => { e.preventDefault(); onReveal(coupon); }}><bdi dir="ltr">{coupon.code}</bdi></a>;
-  } };
+/** Marks every coupon code written in the store text in bold. The codes are not links (owner's
+ * choice): the "عرض الكوبون" button is what opens the coupon. */
+function codeMarker(coupons: Coupon[] | undefined): CodeLinker | undefined {
+  const codes = (coupons || []).map(c => c.code).filter(Boolean);
+  if (!codes.length) return undefined;
+  return { codes, render: (code, key) => <bdi key={key} dir="ltr" className="cpn__code">{codes.find(c => c.toLowerCase() === code.toLowerCase())}</bdi> };
 }
 export function StoreArticle({store,related,coupon,coupons,onReveal}: {store: Store; related: Store[]; coupon?: Coupon; coupons?: Coupon[]; onReveal?: (coupon: Coupon) => void}) {
-  const linker = codeLinker(store, coupons, onReveal);
+  const linker = codeMarker(coupons);
   const faq = storeFaq(store);
   // Without a coupon the code picture and the "how to use it" steps would promise something that isn't there.
   const hasCoupons = !coupons || coupons.length > 0;

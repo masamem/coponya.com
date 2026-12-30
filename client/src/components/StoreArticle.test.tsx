@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { Coupon, Store } from "@/lib/catalog";
-import { StoreArticle } from "./StoreProfile";
+import { StoreArticle, StoreOverview } from "./StoreProfile";
 
 const store = { name: "Areej - متجر أريج", initial: "A", tone: "", count: "" } as unknown as Store;
 const coupon = { id: "1", code: "ABC10", discount: "10%" } as unknown as Coupon;
@@ -31,5 +31,17 @@ describe("store article ticket", () => {
     const html = render("نص\n\n1. خطوة", []);
     expect(html).not.toContain(ticket);
     expect(html).toContain("تفاصيل حول أريج");
+  });
+});
+
+describe("store links", () => {
+  it("shows the code in the text in bold, without a link", () => {
+    expect(render("الكود هو ABC10 الآن")).toContain('هو <bdi dir="ltr" class="cpn__code">ABC10</bdi> الآن');
+  });
+
+  it("opens the store from its logo only when the store has a safe link", () => {
+    const overview = (websiteUrl?: string) => renderToStaticMarkup(<StoreOverview store={{ ...store, websiteUrl }} couponCount={1}/>);
+    expect(overview("https://example.com/?ref=1")).toMatch(/<a class="[^"]*store-profile-logo" href="\/go\/areej" target="_blank" rel="nofollow sponsored/);
+    expect(overview()).not.toContain("<a ");
   });
 });

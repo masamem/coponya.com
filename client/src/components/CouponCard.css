@@ -61,8 +61,6 @@
 }
 @media (prefers-reduced-motion:reduce) { .cpn,.cpn__more svg { transition:none; } }
 .cpn__code { font-weight:800; color:var(--olive-dark); letter-spacing:.03em; user-select:all; }
-a.cpn__code { text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
-a.cpn__code:hover { color:var(--olive); }
 
 /* Store page: the plain framed card of couponava.com (852 x 180px on computers), without coloured strips. */
 .store-layout .cpn { border:1px solid #dadada; border-radius:12px; background:#fff; box-shadow:none; }
