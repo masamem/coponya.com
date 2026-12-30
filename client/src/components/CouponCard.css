@@ -66,41 +66,52 @@
 .store-layout .cpn { border:1px solid #dadada; border-radius:12px; background:#fff; box-shadow:none; }
 .store-layout .cpn__banner { display:none; }
 .store-layout .cpn__inner { border-radius:11px; }
-/* The owner's ticket sketch: green rounded sides, the button centred in its own part behind a dotted line, and the footer
-   line under the text part only. */
-/* Each green side keeps one width around the corner, so the white panel has the card's own radius. No top or bottom line. */
-.store-layout .cpn { --cap:13px; --curve:22px; padding:0 var(--cap); border:0; border-radius:var(--curve); box-shadow:none; background:linear-gradient(var(--olive) 0 0) left/calc(var(--cap) + var(--curve)) 100% no-repeat,linear-gradient(var(--olive) 0 0) right/calc(var(--cap) + var(--curve)) 100% no-repeat; }
-.store-layout .cpn__inner { display:grid; grid-template-columns:minmax(0,1fr) max(196px,32.4%); grid-template-rows:minmax(14px,1fr) auto auto auto minmax(12px,1fr) auto auto; grid-template-areas:"top side" "discount side" "meta side" "title side" "gap side" "bar side" "details side"; min-height:179px; border-radius:var(--curve); background:#fff; }
+/* The owner's own drawing (SVG, 845 x 178px): a thick rounded green edge on the right, a thin square one on the left, the
+   discount in its own part before a dashed line, then the text, then the button. The save and share icons sit at the end of the details line. */
+.store-layout .cpn { --cap:10px; --edge:4px; --curve:24px; padding:0 var(--cap) 0 var(--edge); border:0; border-radius:0 var(--curve) var(--curve) 0; box-shadow:none; background:linear-gradient(var(--olive) 0 0) right/calc(var(--cap) + var(--curve)) 100% no-repeat,linear-gradient(var(--olive) 0 0) left/var(--edge) 100% no-repeat; }
+.store-layout .cpn__inner { display:grid; grid-template-columns:20% minmax(0,1fr) 32%; grid-template-rows:minmax(28px,1fr) auto auto auto minmax(12px,1fr) auto; grid-template-areas:"discount . side" "discount meta side" "discount title side" "discount bar side" "discount . side" "details details details"; min-height:180px; border:1px solid #e4ece8; border-left:0; border-radius:0 var(--curve) var(--curve) 0; background:#fff; }
 .store-layout .cpn__body { display:contents; }
-.store-layout .cpn__discount,.store-layout .cpn__meta,.store-layout .cpn__title { margin-inline:26px 24px; }
-.store-layout .cpn__meta { margin-block:4px; }
-.store-layout .cpn__side { justify-content:center; width:auto; padding:14px 16px; border-inline-start:4px dotted #6f7774; }
-.store-layout .cpn__stats--top { display:flex; justify-content:center; }
-.store-layout .cpn__stats--top:not(:has(span)),.store-layout .cpn__stats--bar { display:none; }
-.store-layout .cpn__bar { grid-area:bar; margin-inline:14px 40px; padding:0 12px 0 0; border-top-color:#dadada; }
-.store-layout .cpn__details { grid-area:details; padding:0 26px 14px 24px; }
-.store-layout .cpn__more { min-height:42px; font-size:14px; font-weight:600; }
-.store-layout .cpn__icons button { width:40px; height:40px; }
+.store-layout .cpn__discount { position:relative; flex-direction:column; align-items:center; justify-content:center; gap:0; padding:12px 10px; text-align:center; line-height:1.25; }
+.store-layout .cpn__discount::after { content:""; position:absolute; inset-block:10px; inset-inline-end:0; width:1px; background:repeating-linear-gradient(#aab6c8 0 4px,transparent 4px 8px); }
+.store-layout .cpn__discount strong { font-size:46px; }
+.store-layout .cpn__discount span { font-size:27px; }
+.store-layout .cpn__discount--long strong { font-size:28px; }
+.store-layout .cpn__discount--long span { font-size:20px; }
+.store-layout .cpn__meta,.store-layout .cpn__title,.store-layout .cpn__bar { margin-inline:28px 12px; }
+.store-layout .cpn__title { margin-block:6px 14px; }
+.store-layout .cpn__side { justify-content:center; width:auto; padding:14px 12px 14px 28px; }
+.store-layout .cpn__stats--top { display:none; }
+.store-layout .cpn__icons { margin-inline-end:-10px; }
+.store-layout .cpn__icons button { width:40px; height:42px; }
+.store-layout .cpn__stats--bar { display:flex; font-size:13px; }
+.store-layout .cpn__stats--bar:not(:has(span)) { display:none; }
+.store-layout .cpn__bar { grid-area:bar; padding:0; border-top-color:#dadada; }
+.store-layout .cpn__more { min-height:44px; font-size:14px; font-weight:600; }
+.store-layout .cpn__details { grid-area:details; padding:4px 28px 16px; border-top:1px solid #e4ece8; }
+/* Phones: the discount part stays on the right; the button goes under the title, as wide as the text. */
 @media (max-width:700px) {
-  .store-layout .cpn { --cap:9px; --curve:18px; }
-  .store-layout .cpn__inner { grid-template-columns:minmax(0,1fr) clamp(136px,41%,156px); grid-template-areas:"top side" "discount side" "meta side" "title side" "gap side" "bar side" "details details"; min-height:168px; }
-  .store-layout .cpn__discount,.store-layout .cpn__meta,.store-layout .cpn__title { margin-inline:12px 8px; }
-  .store-layout .cpn__meta { gap:2px 8px; }
-  .store-layout .cpn__title { font-size:15px; }
-  .store-layout .cpn__side { padding:12px 7px; }
-  .store-layout .cpn__stats--top { font-size:12px; }
-  .store-layout .cpn__cta.code-peek { width:100%; min-height:44px; }
-  .store-layout .cpn__cta.code-peek .code-peek__code { width:26px; font-size:14px; }
-  .store-layout .cpn__cta.code-peek .code-peek__cover { left:16px; padding:0 6px 0 14px; font-size:12.5px; white-space:nowrap; clip-path:polygon(14px 0,100% 0,100% 100%,0 100%); }
-  .store-layout .cpn__cta--plain { width:100%; min-height:44px; padding:0 6px; }
-  .store-layout .cpn__bar { gap:2px; margin-inline:6px 8px; padding:0 6px 0 0; }
-  .store-layout .cpn__more { min-height:44px; font-size:12.5px; white-space:nowrap; }
-  .store-layout .cpn__icons { gap:0; }
-  .store-layout .cpn__icons button { width:32px; height:44px; }
-  .store-layout .cpn__details { padding:2px 14px 14px; border-top:1px solid #dadada; }
+  .store-layout .cpn { --cap:8px; --edge:3px; --curve:20px; }
+  .store-layout .cpn__inner { grid-template-columns:clamp(78px,27%,104px) minmax(0,1fr); grid-template-rows:auto; grid-template-areas:"discount meta" "discount title" "discount side" "discount bar" "details details"; min-height:0; }
+  .store-layout .cpn__discount { padding:10px 6px; }
+  .store-layout .cpn__discount strong { font-size:32px; }
+  .store-layout .cpn__discount span { font-size:20px; }
+  .store-layout .cpn__discount--long strong { font-size:20px; }
+  .store-layout .cpn__discount--long span { font-size:15px; }
+  .store-layout .cpn__meta,.store-layout .cpn__title,.store-layout .cpn__bar { margin-inline:12px; }
+  .store-layout .cpn__meta { gap:2px 10px; margin-top:14px; }
+  .store-layout .cpn__title { margin-block:6px 10px; font-size:16px; }
+  .store-layout .cpn__side { padding:0 12px 12px; }
+  .store-layout .cpn__cta.code-peek,.store-layout .cpn__cta--plain { width:100%; min-height:44px; }
+  .store-layout .cpn__more { min-height:44px; font-size:13px; white-space:nowrap; }
+  .store-layout .cpn__bar { flex-wrap:wrap; gap:0 8px; }
+  .store-layout .cpn__icons button { width:38px; height:44px; }
+  .store-layout .cpn__stats--bar { order:3; flex-basis:100%; padding-bottom:10px; font-size:12px; }
+  .store-layout .cpn__details { padding:2px 14px 14px; }
 }
-/* Narrow phones: the footer needs the whole width for its link and icons. */
-@media (max-width:379px) {
-  .store-layout .cpn__inner { grid-template-areas:"top side" "discount side" "meta side" "title side" "gap side" "bar bar" "details details"; }
-  .store-layout .cpn__bar { margin-inline:0; padding-inline:12px 8px; }
+@media (max-width:359px) {
+  .store-layout .cpn__discount strong { font-size:28px; }
+  .store-layout .cpn__discount--long strong { font-size:19px; }
+  .store-layout .cpn__bar { gap:0 2px; }
+  .store-layout .cpn__icons { gap:0; }
+  .store-layout .cpn__icons button { width:34px; }
 }
