@@ -34,9 +34,8 @@ export default function CouponDialog({ coupon: openCoupon, revealed: openReveal,
     return () => window.clearTimeout(timer);
   }, [copied]);
 
-  // Opened by "عرض الكوبون", the store is already in the other tab, so "نسخ" only copies.
-  // Otherwise "نسخ" copies the code and opens the store in a
-  // new tab. It is a real link whenever there is a store to open: browsers that block pop-ups also block window.open,
+  // "نسخ" always copies the code and takes the shopper to the store in a new tab, also when
+  // "عرض الكوبون" already opened it behind this one (owner's request, 2026-12-30). It is a real link whenever there is a store to open: browsers that block pop-ups also block window.open,
   // even on a click, but they still follow a link. So the copy itself opens nothing.
   const copy = async () => {
     if (!coupon?.code) return;
@@ -94,13 +93,13 @@ export default function CouponDialog({ coupon: openCoupon, revealed: openReveal,
       {coupon.code ? <div className="cm2__code-wrap">
         <div className="cm2__code">
           <strong dir="ltr" tabIndex={0} aria-label={`كود الخصم ${coupon.code}`}>{coupon.code}</strong>
-          {storeUrl && !revealed?.opened
+          {storeUrl
             ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__copy" onClick={copy} aria-label={`نسخ الكود وفتح ${storeName} في تبويب جديد`}>{copied ? "تم النسخ" : "نسخ"}</a>
             : <button type="button" className="cm2__copy" onClick={copy}>{copied ? "تم النسخ" : "نسخ"}</button>}
         </div>
       </div> : <p className="cm2__note">لا يحتاج هذا العرض إلى كود، يُطبَّق الخصم لدى المتجر.</p>}
 
-      <p className="cm2__note" role="status">{used?.copied ? <strong className="cm2__copied"><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</strong> : revealed?.opened ? (coupon.code ? `فتحنا لك ${storeName} في التبويب الآخر. انسخ الكود والصقه عند الدفع` : `فتحنا لك ${storeName} في التبويب الآخر. إن لم يظهر لك، استخدم الزر التالي.`) : used?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${storeName}" لتحصل على العرض`}</p>
+      <p className="cm2__note" role="status">{used?.copied ? <strong className="cm2__copied"><Check size={16} aria-hidden="true"/> تم نسخ الكود، الصقه في خانة الخصم عند الدفع</strong> : revealed?.opened ? (coupon.code ? `فتحنا لك ${storeName} في التبويب الآخر. اضغط نسخ لننسخ الكود ونأخذك إليه` : `فتحنا لك ${storeName} في التبويب الآخر. إن لم يظهر لك، استخدم الزر التالي.`) : used?.opened ? `فتحنا ${storeName} في تبويب آخر. إن لم يظهر لك، اضغط نسخ مرة أخرى.` : coupon.code ? (storeUrl ? `اضغط نسخ وسنفتح لك ${storeName} في تبويب جديد` : "انسخ الكود والصقه في خانة الخصم عند الدفع") : `اذهب إلى "${storeName}" لتحصل على العرض`}</p>
 
       {/* Only offers without a code need this button (owner's request, 2026-12-30). */}
       {!coupon.code && (storeUrl ? <a href={storeUrl} target="_blank" rel="noopener noreferrer sponsored" className="cm2__shop">اذهب إلى المتجر<span className="sr-only"> (يفتح في نافذة جديدة)</span></a>
