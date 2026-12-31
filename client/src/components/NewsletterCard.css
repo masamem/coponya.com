@@ -1,4 +1,4 @@
-/* Email signup card above the home page footer. Phones: the envelope stub is a slim strip at the bottom; from 701px it is the left part. */
+/* Email signup card above the home page footer. Phones: everything is centred, with the form first and a large envelope under it; from 701px the envelope is the left part. */
 .nl-section { padding:12px 0 44px; }
 .nl-card { --nl-edge:#b9d8cc; position:relative; border:1.5px solid var(--nl-edge); border-radius:22px; color:var(--ink); background:
   radial-gradient(90% 90% at 0% 100%, rgba(245,155,82,.3), transparent 70%),
@@ -36,6 +36,20 @@
   .nl-card__stub { flex-direction:column; gap:10px; padding:16px 20px 20px; }
   .nl-env { width:172px; }
   .nl-card__stub strong { font-size:16px; }
+}
+@media (max-width:700px) {
+  .nl-card { display:flex; flex-direction:column; border-radius:26px; text-align:center; background:
+    radial-gradient(75% 46% at 50% 0%, #bfe9d8, transparent 100%),
+    radial-gradient(95% 50% at 0% 100%, rgba(245,155,82,.28), transparent 72%),
+    radial-gradient(80% 50% at 100% 100%, #d5eee2, transparent 75%),
+    var(--paper); background-origin:border-box; }
+  .nl-card__stub { flex-direction:column; gap:14px; padding:0 20px 26px; }
+  .nl-card__stub strong { font-size:16px; }
+  .nl-env { width:min(210px,58vw); filter:drop-shadow(0 12px 16px rgba(13,78,67,.16)); }
+  .nl-card__main { padding:32px 20px 20px; }
+  .nl-card h2 { margin-bottom:6px; font-size:clamp(23px,7.2vw,29px); }
+  .nl-card__lead { max-width:300px; margin-inline:auto!important; text-wrap:balance; }
+  .nl-card .nl-card__done { justify-content:center; }
 }
 
 /* Envelope loop, 5.5s: flap opens, coupon slides out and sways, goes back in, flap closes. */
