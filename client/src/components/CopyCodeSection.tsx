@@ -1,12 +1,22 @@
 import { Check, Copy, Store } from "lucide-react";
 import { Link } from "wouter";
+import type { ReactNode } from "react";
 import "./CopyCodeSection.css";
 
-/** The word in the drawing is the site's own name, not a working code, and no discount number is shown, so it can't be read as an offer.
+/** The word in the drawing is the site's own name, not a working code, and the sums are marked «مثال», so it can't be read as an offer.
     The phone shows a general store on purpose: no real store's name or logo. */
 const SAMPLE_CODE = "COPONYA";
 
-/** Home page section that explains the site in one look: show the coupon, copy the code, get the discount.
+function Riyal({ children }: { children: ReactNode }) {
+  return <b className="riyal-amount" dir="ltr"><i className="riyal-symbol" />{children}</b>;
+}
+
+/** One digit of the saved amount: a strip of digits that rolls up and stops on its last one. */
+function Reel({ digits }: { digits: string }) {
+  return <span className="ccs__reel"><span>{[...digits].map((digit, index) => <i key={index}>{digit}</i>)}</span></span>;
+}
+
+/** Home page section that explains the site in one look: show the coupon, copy the code, see what was saved.
     The picture is drawn in HTML and moves with CSS only; the text beside it says the same, so it is hidden from screen readers. */
 export default function CopyCodeSection() {
   return (
@@ -46,9 +56,13 @@ export default function CopyCodeSection() {
                 </span>
               </div>
               <div className="ccs__step ccs__step--done">
-                <span className="ccs__check"><Check /></span>
-                <span className="ccs__result">تم تطبيق الخصم</span>
-                <span className="ccs__label">في صفحة الدفع</span>
+                <span className="ccs__sample">مثال</span>
+                <span className="ccs__line ccs__line--price"><span>السعر</span><Riyal>200</Riyal></span>
+                <span className="ccs__line ccs__line--code"><span>كود الخصم</span><Riyal>-40</Riyal></span>
+                <span className="ccs__saved">
+                  <span>وفّرت</span>
+                  <Riyal><Reel digits="01234" /><Reel digits="01234567890" /></Riyal>
+                </span>
               </div>
             </div>
           </div>
