@@ -1,0 +1,87 @@
+/* Home banner with moving store cards. It keeps the size of the picture banners beside it (2712x632, phones 1500x840).
+   Every length is a multiple of --u, one unit of the drawing, so the whole banner scales like a picture. */
+.scb { display:block; container-type:inline-size; direction:rtl; }
+.scb__stage { --u:calc(100cqw / 1356); --scb-step:1.6667s; position:relative; display:block; overflow:hidden; aspect-ratio:2712 / 632; color:var(--ink); background:
+  radial-gradient(60% 120% at 0% 100%, rgba(245,155,82,.42), transparent 70%),
+  radial-gradient(50% 130% at 48% 0%, #aee3cf, transparent 75%),
+  radial-gradient(45% 110% at 100% 100%, #d0ecdf, transparent 75%),
+  var(--paper); }
+.scb__column { --card:136; position:absolute; top:0; left:calc(var(--x) * var(--u)); --move:scb-down; }
+.scb__column:nth-child(1) { --x:22; }
+.scb__column:nth-child(2) { --x:186; --move:scb-up; }
+.scb__column:nth-child(3) { --x:352; }
+.scb__column:nth-child(4) { --x:520; --move:scb-up; }
+.scb__card { position:absolute; top:0; left:0; display:grid; place-items:center; overflow:hidden; width:calc(var(--card) * var(--u)); height:calc(var(--card) * var(--u)); border-radius:16%; box-shadow:0 calc(10 * var(--u)) calc(22 * var(--u)) rgba(13,60,48,.13); animation:var(--move) calc(5 * var(--scb-step)) infinite; }
+.scb__text { position:absolute; top:50%; right:calc(92 * var(--u)); display:block; transform:translateY(-50%); }
+.scb__title { display:block; font-size:calc(60 * var(--u)); font-weight:750; line-height:1.28; white-space:nowrap; }
+.scb__title em { font-style:normal; color:var(--olive); }
+.scb__lead { display:block; margin-top:calc(8 * var(--u)); color:#3f4d49; font-size:calc(23 * var(--u)); font-weight:450; line-height:1.6; }
+.scb__cta { display:inline-block; margin-top:calc(20 * var(--u)); padding:calc(13 * var(--u)) calc(32 * var(--u)); border-radius:calc(15 * var(--u)); color:#fff; background:var(--olive); font-size:calc(22 * var(--u)); font-weight:650; line-height:1.5; }
+/* Hidden slides rest, and visitors who ask for less motion see the cards standing still. */
+.promo-banner__link[data-active="false"] .scb__card { animation-play-state:paused; }
+/* !important because the site-wide reduced motion rule shortens every animation, which would send the cards out of view. */
+@media (prefers-reduced-motion:reduce) { .scb__card { animation-play-state:paused!important; animation-duration:calc(5 * var(--scb-step))!important; animation-iteration-count:infinite!important; } }
+@media (max-width:700px) {
+  .scb__stage { --u:calc(100cqw / 750); aspect-ratio:1500 / 840; }
+  .scb__column { --card:120; --move:scb-down-phone; }
+  .scb__column:nth-child(1) { --x:4; }
+  .scb__column:nth-child(2) { --x:136; --move:scb-up-phone; }
+  .scb__column:nth-child(3) { --x:268; }
+  .scb__column:nth-child(4) { display:none; }
+  .scb__text { right:calc(44 * var(--u)); }
+  .scb__title { line-height:1.26; }
+  .scb__title > span { display:block; }
+  .scb__lead { margin-top:calc(10 * var(--u)); font-size:calc(26.5 * var(--u)); line-height:1.55; }
+  .scb__wide { display:none; }
+  .scb__cta { padding:calc(13 * var(--u)) calc(30 * var(--u)); border-radius:calc(18 * var(--u)); font-size:calc(28 * var(--u)); }
+}
+
+/* Five places per column. A step is a 1s jump with a turn, then a 0.67s rest; the way back happens outside the banner. */
+@keyframes scb-up {
+  0% { transform:translate(-50%,-50%) translateY(calc(470 * var(--u))) rotate(-24deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  12% { transform:translate(-50%,-50%) translateY(calc(300 * var(--u))) rotate(10deg); }
+  20% { transform:translate(-50%,-50%) translateY(calc(300 * var(--u))) rotate(10deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  32% { transform:translate(-50%,-50%) translateY(calc(135 * var(--u))) rotate(-15deg); }
+  40% { transform:translate(-50%,-50%) translateY(calc(135 * var(--u))) rotate(-15deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  52% { transform:translate(-50%,-50%) translateY(calc(-30 * var(--u))) rotate(31deg); }
+  60% { transform:translate(-50%,-50%) translateY(calc(-30 * var(--u))) rotate(31deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  72% { transform:translate(-50%,-50%) translateY(calc(-200 * var(--u))) rotate(-24deg); }
+  80% { transform:translate(-50%,-50%) translateY(calc(-200 * var(--u))) rotate(-24deg); animation-timing-function:step-start; }
+  80.01%,100% { transform:translate(-50%,-50%) translateY(calc(470 * var(--u))) rotate(-24deg); }
+}
+@keyframes scb-down {
+  0% { transform:translate(-50%,-50%) translateY(calc(-110 * var(--u))) rotate(-22deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  12% { transform:translate(-50%,-50%) translateY(calc(60 * var(--u))) rotate(11deg); }
+  20% { transform:translate(-50%,-50%) translateY(calc(60 * var(--u))) rotate(11deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  32% { transform:translate(-50%,-50%) translateY(calc(225 * var(--u))) rotate(-12deg); }
+  40% { transform:translate(-50%,-50%) translateY(calc(225 * var(--u))) rotate(-12deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  52% { transform:translate(-50%,-50%) translateY(calc(395 * var(--u))) rotate(28deg); }
+  60% { transform:translate(-50%,-50%) translateY(calc(395 * var(--u))) rotate(28deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  72% { transform:translate(-50%,-50%) translateY(calc(560 * var(--u))) rotate(20deg); }
+  80% { transform:translate(-50%,-50%) translateY(calc(560 * var(--u))) rotate(20deg); animation-timing-function:step-start; }
+  80.01%,100% { transform:translate(-50%,-50%) translateY(calc(-110 * var(--u))) rotate(-22deg); }
+}
+@keyframes scb-up-phone {
+  0% { transform:translate(-50%,-50%) translateY(calc(510 * var(--u))) rotate(-24deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  12% { transform:translate(-50%,-50%) translateY(calc(362 * var(--u))) rotate(10deg); }
+  20% { transform:translate(-50%,-50%) translateY(calc(362 * var(--u))) rotate(10deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  32% { transform:translate(-50%,-50%) translateY(calc(212 * var(--u))) rotate(-15deg); }
+  40% { transform:translate(-50%,-50%) translateY(calc(212 * var(--u))) rotate(-15deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  52% { transform:translate(-50%,-50%) translateY(calc(62 * var(--u))) rotate(13deg); }
+  60% { transform:translate(-50%,-50%) translateY(calc(62 * var(--u))) rotate(13deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  72% { transform:translate(-50%,-50%) translateY(calc(-92 * var(--u))) rotate(-24deg); }
+  80% { transform:translate(-50%,-50%) translateY(calc(-92 * var(--u))) rotate(-24deg); animation-timing-function:step-start; }
+  80.01%,100% { transform:translate(-50%,-50%) translateY(calc(510 * var(--u))) rotate(-24deg); }
+}
+@keyframes scb-down-phone {
+  0% { transform:translate(-50%,-50%) translateY(calc(-92 * var(--u))) rotate(-22deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  12% { transform:translate(-50%,-50%) translateY(calc(56 * var(--u))) rotate(11deg); }
+  20% { transform:translate(-50%,-50%) translateY(calc(56 * var(--u))) rotate(11deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  32% { transform:translate(-50%,-50%) translateY(calc(204 * var(--u))) rotate(-12deg); }
+  40% { transform:translate(-50%,-50%) translateY(calc(204 * var(--u))) rotate(-12deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  52% { transform:translate(-50%,-50%) translateY(calc(352 * var(--u))) rotate(14deg); }
+  60% { transform:translate(-50%,-50%) translateY(calc(352 * var(--u))) rotate(14deg); animation-timing-function:cubic-bezier(.44,0,.005,1); }
+  72% { transform:translate(-50%,-50%) translateY(calc(512 * var(--u))) rotate(20deg); }
+  80% { transform:translate(-50%,-50%) translateY(calc(512 * var(--u))) rotate(20deg); animation-timing-function:step-start; }
+  80.01%,100% { transform:translate(-50%,-50%) translateY(calc(-92 * var(--u))) rotate(-22deg); }
+}

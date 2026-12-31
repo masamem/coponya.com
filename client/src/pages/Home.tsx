@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import CatalogPage from "./CatalogPage";
 import { CodePeekButton } from "@/components/CodePeekButton";
 import { CouponCard } from "@/components/CouponCard";
+import StoreCardsBanner from "@/components/StoreCardsBanner";
 import { useCatalog } from "@/contexts/CatalogContext";
 const Admin = lazy(() => import("./Admin"));
 import { readSaved, saveLocal, searchItems, type Coupon } from "@/lib/catalog";
@@ -128,13 +129,12 @@ function OfferGrid({ coupons, onReveal, showExpiry = false }: { coupons: Coupon[
 }
 
 /** The homepage promo banners, one at a time: each shows for 5 seconds, pauses while hovered
- * or focused, and stays put for visitors who ask for reduced motion. */
-const promoBanners = [
+ * or focused, and stays put for visitors who ask for reduced motion.
+ * The first banner has no pictures: it is drawn by StoreCardsBanner. */
+const promoBanners: { href: string; desktop?: string; mobile?: string; alt: string }[] = [
   {
     href: "/coupons",
-    desktop: "/brand/banners/coponya-banner-desktop.webp?v=2",
-    mobile: "/brand/banners/coponya-banner-mobile.webp?v=2",
-    alt: "كل توفير يبدأ بكوبونيا — ليش تدفع السعر كامل؟ كودك جاهز، انسخه ووفّر في ثوانٍ. اكتشف كوبونك الآن",
+    alt: "كل توفير يبدأ بكوبونيا — كودك جاهز، انسخه ووفّر في ثوانٍ. اكتشف كوبونك الآن",
   },
   {
     href: "/stores/noon",
@@ -165,11 +165,11 @@ function PromoBanners() {
       onFocus={() => setPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
       <div className="promo-slider__track">
       {promoBanners.map((banner, index) => (
-        <Link key={banner.href} href={banner.href} className="promo-banner__link" data-active={active === index ? "true" : "false"} aria-hidden={active !== index} tabIndex={active === index ? undefined : -1}>
-          <picture>
+        <Link key={banner.href} href={banner.href} className="promo-banner__link" data-active={active === index ? "true" : "false"} aria-hidden={active !== index} tabIndex={active === index ? undefined : -1} aria-label={banner.desktop ? undefined : banner.alt}>
+          {!banner.desktop ? <StoreCardsBanner /> : <picture>
             <source media="(max-width: 700px)" srcSet={banner.mobile} width={1500} height={840} />
             <img src={banner.desktop} width={2712} height={632} fetchPriority={index === 0 ? "high" : "low"} loading={index === 0 ? "eager" : "lazy"} decoding="async" alt={banner.alt} />
-          </picture>
+          </picture>}
         </Link>
       ))}
       </div>
