@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import CatalogPage from "./CatalogPage";
 import { CodePeekButton } from "@/components/CodePeekButton";
 import { CouponCard } from "@/components/CouponCard";
+import CopyCodeSection from "@/components/CopyCodeSection";
 import StoreCardsBanner from "@/components/StoreCardsBanner";
 import { useCatalog } from "@/contexts/CatalogContext";
 const Admin = lazy(() => import("./Admin"));
@@ -702,6 +703,8 @@ export default function Home() {
                 </ol>
               </div>
             </section>}
+
+            <CopyCodeSection />
 
             <section className="section"><div className="container"><SectionHeading title="اقرأ قبل أن تتسوق" eyebrow="المدونة" href="/blog" link="كل الأدلة"/><ArticleCards limit={3} heading="h3"/></div></section>
             <NewsletterCard />
