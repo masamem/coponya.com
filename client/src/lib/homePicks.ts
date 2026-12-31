@@ -2,7 +2,7 @@ import type { Coupon } from "./catalog";
 import { daysLeft } from "./couponTime";
 import { discountRank } from "./couponValue";
 
-export const BEST_COUPONS = 8;
+export const BEST_COUPONS = 6;
 export const LATEST_COUPONS = 6;
 const ENDING_WITHIN_DAYS = 14;
 /** One coupon on its own does not make a section. */
