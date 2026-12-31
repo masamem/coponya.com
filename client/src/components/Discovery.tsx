@@ -68,11 +68,15 @@ export default function Discovery({ location, favorites, onFavorite, onReveal }:
   const foundArticles = searchItems(articles, query, a => a.title, a => `${a.description} ${a.category}`);
   const couponsOf = (name: string) => coupons.filter(c => c.store === name).length;
   const count = foundStores.length + foundCoupons.length + foundCategories.length + (query.trim() ? foundArticles.length : 0);
-  return <section className={article ? "editorial-page" : "catalog-page container"}>
-    <div className={article ? "editorial-hero" : "discovery-heading"}><div className={article ? "container editorial-hero__inner" : ""}>
-      <nav className="breadcrumbs" aria-label="مسار التصفح"><Link href="/">الرئيسية</Link><span>/</span>{article && <><Link href="/blog">المدونة</Link><span>/</span></>}<span aria-current="page">{title}</span></nav>
-      <div className="page-heading"><span className="eyebrow">{article ? `${article.category} · مدونة كوبونيا` : "كوبونيا · اختيارات أوضح"}</span><h1>{title}</h1>{!article && <p>{description}</p>}</div>
-    </div></div>
+  return <section className="catalog-page container">
+    {/* Guides carry the same boxed green band as /deals (owner's request, 2026-12-31). */}
+    {article ? <header className="directory-hero directory-hero--boxed">
+      <nav className="breadcrumbs" aria-label="مسار التصفح"><Link href="/">الرئيسية</Link><span>/</span><Link href="/blog">المدونة</Link><span>/</span><span aria-current="page">{title}</span></nav>
+      <h1>{title}</h1>
+    </header> : <div className="discovery-heading">
+      <nav className="breadcrumbs" aria-label="مسار التصفح"><Link href="/">الرئيسية</Link><span>/</span><span aria-current="page">{title}</span></nav>
+      <div className="page-heading"><span className="eyebrow">كوبونيا · اختيارات أوضح</span><h1>{title}</h1><p>{description}</p></div>
+    </div>}
     {search ? <>
       <form role="search" onSubmit={e => { e.preventDefault(); window.history.replaceState(null, "", `/search${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ""}`); }}>
         <label className="catalog-search"><input id="discovery-search" type="search" aria-label="البحث الشامل" placeholder="اسم متجر، كود، تصنيف أو دليل" value={query} onChange={e => setQuery(e.target.value)} maxLength={120}/><button className="button button--primary">بحث</button></label>
@@ -86,7 +90,7 @@ export default function Discovery({ location, favorites, onFavorite, onReveal }:
       {query.trim() && foundArticles.length > 0 && <><h2>الأدلة</h2><ArticleCards items={foundArticles} heading="h3"/></>}
       {query.trim() && count === 0 && <div className="catalog-empty"><h2>لا توجد نتائج مطابقة</h2><p>جرّب اسم المتجر أو كلمة أقصر.</p><button className="button button--outline" onClick={() => { setQuery(""); window.history.replaceState(null, "", "/search"); }}>مسح البحث</button></div>}
     </> : article ? <>
-      <div className="container editorial-body"><article className="guide-article">
+      <div className="editorial-body"><article className="guide-article">
         <ArticleByline date={article.published}/>
         <p className="article-lead">{description} هنا نجمع الخطوات التي تساعدك على اختيار العرض المناسب، ومراجعة التفاصيل قبل إتمام طلبك.</p>
         <ArticleCover category={article.category} large/>
