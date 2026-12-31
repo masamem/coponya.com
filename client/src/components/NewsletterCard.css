@@ -1,6 +1,10 @@
 /* Ticket-shaped email signup above the home page footer. Phones: the envelope stub is a slim strip at the bottom; from 701px it is the left part. */
 .nl-section { padding:12px 0 44px; }
-.nl-card { --nl-edge:#b9d8cc; position:relative; border:1.5px solid var(--nl-edge); border-radius:22px; color:var(--ink); background:var(--olive-soft); }
+.nl-card { --nl-edge:#b9d8cc; position:relative; border:1.5px solid var(--nl-edge); border-radius:22px; color:var(--ink); background:
+  radial-gradient(90% 90% at 0% 100%, rgba(245,155,82,.3), transparent 70%),
+  radial-gradient(80% 110% at 60% 0%, #bfe9d8, transparent 72%),
+  radial-gradient(70% 100% at 100% 100%, #d9f0e4, transparent 75%),
+  var(--paper); background-origin:border-box; }
 .nl-card__main { padding:28px 20px 24px; }
 .nl-card h2 { margin:0 0 8px; font-size:23px; font-weight:600; line-height:1.5; text-wrap:balance; }
 .nl-card p { margin:0; }
