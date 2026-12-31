@@ -6,6 +6,7 @@ import { storePath } from "@/lib/storeSlug";
 import { RAMADAN_PATH, showRamadanLink } from "@/lib/season";
 import PopularStores from "@/components/PopularStores";
 import CategoryStrip from "@/components/CategoryStrip";
+import NewsletterCard from "@/components/NewsletterCard";
 import OperatorFooter from "@/components/OperatorFooter";
 import { footerStoreLinks } from "@/lib/footerStores";
 import { operatorAddress } from "@/lib/legal";
@@ -703,20 +704,7 @@ export default function Home() {
             </section>}
 
             <section className="section"><div className="container"><SectionHeading title="اقرأ قبل أن تتسوق" eyebrow="المدونة" href="/blog" link="كل الأدلة"/><ArticleCards limit={3} heading="h3"/></div></section>
-            <section className="newsletter-section" data-nosnippet>
-              <div className="container newsletter-inner">
-                <div>
-                  <span className="eyebrow">عروضك في مكان واحد</span>
-                  <h2>احتفظ بالكوبونات التي تهمك</h2>
-                  <p>
-                    اضغط على القلب للعودة إلى اختياراتك لاحقاً من هذا الجهاز.
-                  </p>
-                </div>
-                <Link href="/favorites" className="button button--primary">
-                  المفضلة <Heart size={18} />
-                </Link>
-              </div>
-            </section>
+            <NewsletterCard />
           </>
         )}
       </main>

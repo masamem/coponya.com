@@ -1,0 +1,32 @@
+/* Email signup card above the home page footer. Mobile first: headline, note and field stack. */
+.nl-section { padding:12px 0 44px; }
+.nl-card { padding:32px 20px 28px; border-radius:24px; color:var(--ink); background:
+  radial-gradient(90% 90% at 0% 100%, rgba(245,155,82,.3), transparent 70%),
+  radial-gradient(80% 110% at 60% 0%, #bfe9d8, transparent 72%),
+  radial-gradient(70% 100% at 100% 100%, #d9f0e4, transparent 75%),
+  var(--paper); }
+.nl-card h2 { margin:0 0 14px; font-size:27px; font-weight:600; line-height:1.5; }
+.nl-card p { margin:0; }
+.nl-card__note { color:#3f4d49; font-size:14px; line-height:1.9; }
+.nl-card__action { margin-top:20px; }
+.nl-card__field { display:flex; align-items:center; gap:10px; padding:6px; padding-inline-start:14px; border:1px solid rgba(20,107,91,.18); border-radius:16px; background:#fff; }
+.nl-card__field:focus-within { border-color:var(--olive); box-shadow:0 0 0 3px rgba(20,107,91,.2); }
+.nl-card__icon { flex:0 0 auto; color:var(--olive); }
+.nl-card__field input { flex:1; min-width:0; height:48px; padding:0; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:16px; text-align:left; }
+.nl-card__field input::placeholder { font-size:14px; }
+.nl-card__field button { flex:0 0 auto; min-width:92px; height:48px; padding:0 20px; border:0; border-radius:11px; background:var(--olive-dark); color:#fff; font:inherit; font-size:15px; font-weight:600; cursor:pointer; transition:background-color .15s; }
+.nl-card__field button:hover { background:var(--olive); }
+.nl-card__field button:focus-visible { outline:3px solid var(--apricot); outline-offset:2px; }
+.nl-card__field button:disabled { opacity:.7; cursor:progress; }
+.nl-card .nl-card__error { margin-top:8px; color:#a12a14; font-size:14px; }
+.nl-card__done { display:flex; align-items:center; gap:10px; min-height:62px; color:var(--olive-dark); font-size:17px; font-weight:600; }
+.nl-card__trap { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+.nl-favorites { display:flex; align-items:center; justify-content:center; gap:8px; width:fit-content; min-height:44px; margin:14px auto 0; color:var(--olive); font-size:14px; }
+.nl-favorites:hover { text-decoration:underline; text-underline-offset:4px; }
+@media (min-width:901px) {
+  .nl-section { padding:16px 0 48px; }
+  .nl-card { padding:56px 72px 60px; border-radius:28px; }
+  .nl-card h2 { margin-bottom:22px; font-size:40px; }
+  .nl-card__row { display:grid; grid-template-columns:minmax(0,340px) minmax(0,520px); justify-content:space-between; align-items:start; gap:48px; }
+  .nl-card__action { margin-top:0; }
+}
