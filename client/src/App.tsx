@@ -8,6 +8,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import CookieConsent from "./components/CookieConsent";
+import { hasOptionalTools } from "./lib/tracking";
 
 function Router() {
   return <Home />;
@@ -25,7 +26,7 @@ export default function App({ ssrPath, ssrSearch, initialCatalog }: { ssrPath: s
         <TooltipProvider>
           <Toaster />
           <CatalogProvider initial={initialCatalog}><WouterRouter ssrPath={ssrPath} ssrSearch={ssrSearch}><Router /></WouterRouter></CatalogProvider>
-          <CookieConsent />
+          {hasOptionalTools && <CookieConsent />}
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

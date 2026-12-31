@@ -9,7 +9,7 @@ import type { Coupon } from "@/lib/catalog";
 import { copyCouponCode, couponCopyOpensUrl } from "@/lib/couponAffiliate";
 import { benefitLabel } from "@/lib/couponValue";
 import { storeShortName } from "@/lib/storeName";
-import { CONSENT_EVENT, readConsent } from "@/lib/tracking";
+import { CONSENT_EVENT, hasOptionalTools, readConsent } from "@/lib/tracking";
 import { WELCOME_DELAY_MS, WELCOME_KEY, WELCOME_SHRINK_MS, couponOfTheDay, dailyCandidates, welcomeDue, welcomeTerms } from "@/lib/welcomeTicket";
 
 /** Phones, and any window too short for the hanging ticket, get the small card at the bottom. */
@@ -25,7 +25,7 @@ const isBusy = () => document.hidden
 /**
  * A ticket that swings in and tears along its dotted line. The first one introduces Coponya and leads
  * to the search; later ones hold the code of the day. Once a week per
- * browser, a few seconds after the privacy message is answered, never over another window
+ * browser, a few seconds after the page opens (or after the privacy message, when there is one, is answered), never over another window
  * (`blocked`: a coupon window, the menu or a search). The phone card then shrinks to a small tab
  * at the edge of the screen, which opens it again.
  */
@@ -33,7 +33,7 @@ export default function WelcomeTicket({ coupons, blocked, onSearch }: { coupons:
   const [view, setView] = useState<"hanging" | "card" | "tab" | null>(null);
   const [consented, setConsented] = useState(false);
   useEffect(() => {
-    const update = () => setConsented(!!readConsent());
+    const update = () => setConsented(!hasOptionalTools || !!readConsent());
     update();
     window.addEventListener(CONSENT_EVENT, update);
     return () => window.removeEventListener(CONSENT_EVENT, update);

@@ -10,6 +10,8 @@ When accounts are ready, add the public IDs to the hosting project's environment
 
 Rebuild/redeploy after adding IDs. These are browser-visible identifiers, not passwords or secret access tokens. Do not add Meta Conversions API tokens to VITE variables.
 
+The privacy message (and its settings window) is shown only when at least one of these IDs is set; it was hidden for visitors on 2026-12-31 because none is. When you add an ID, the message comes back by itself with that deploy, the welcome popup waits for the answer again, and the Cookies section of the privacy policy (`client/src/lib/legal.ts`) must be updated in the same change.
+
 The visitor can accept all, reject optional tools, or independently select analytics and marketing. Google and Meta scripts are requested only after the corresponding permission and only when a valid ID exists. Consent preferences are stored locally for 180 days. Withdrawing permission reloads the page to stop already loaded tools and removes known first-party Google/Meta cookies accessible to this origin; third-party cookies cannot be deleted by this site. Other tabs reload when the saved preference changes.
 
 Google uses basic consent mode with four denied defaults before any measurement configuration. GA receives public page views only after analytics consent; Meta receives public page views only after marketing consent. Private/search routes are excluded from these explicit events. GA page URLs omit query strings/fragments; Meta page events are skipped when the current URL has a query or fragment. Providers may collect additional browser/request metadata, so this is not a guarantee that they receive no personal data. Vercel retains its existing independent behavior.
