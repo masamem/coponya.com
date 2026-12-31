@@ -381,15 +381,6 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
 
 /* Coponya editorial pages: generous reading space and original brand artwork. */
-.editorial-hero { background:linear-gradient(120deg,#105747,#197762); color:#fff; padding-block:2rem 5.5rem; position:relative; overflow:hidden; }
-.editorial-hero::after { content:""; position:absolute; width:280px; height:280px; border:50px solid #f79b41; border-radius:50%; opacity:.12; inset-inline-end:-150px; top:-120px; pointer-events:none; }
-.editorial-hero__inner { position:relative; z-index:1; }
-.editorial-hero .breadcrumbs { color:#dcf0e7; flex-wrap:wrap; line-height:1.8; margin-bottom:1.8rem; font-size:.85rem; }
-.editorial-hero .breadcrumbs a { color:#fff; }
-.editorial-hero .page-heading { max-width:960px; padding:0; margin:0; }
-.editorial-hero .page-heading h1 { color:#fff; font-size:clamp(1.7rem,3.4vw,2.8rem); line-height:1.65; margin-block:.65rem 1rem; }
-.editorial-hero .eyebrow { color:#ffd4a5; }
-.editorial-body { position:relative; margin-top:-3rem; }
 .editorial-body .guide-article { max-width:none; background:#fff; border:1px solid #e3eae5; border-radius:1.25rem; padding:1.4rem; box-shadow:0 12px 32px #123a2610; margin:0 auto 2.75rem; }
 .article-lead { font-size:1.05rem; line-height:2.2; color:#42534b; margin-bottom:1.5rem; }
 .article-figure { margin-block:1.5rem 2rem; }
@@ -409,7 +400,7 @@ textarea:focus-visible { outline:3px solid var(--olive); outline-offset:3px; }
 .article-card__cover { display:block; margin:-1.5rem -1.5rem 1.2rem; }
 .article-card__cover img { width:100%; height:auto; display:block; aspect-ratio:1200/560; object-fit:cover; }
 .article-card h2 a:hover { color:#146b5b; text-decoration:underline; }
-@media(min-width:768px) { .editorial-hero { padding-block:3rem 7rem; } .editorial-body { margin-top:-4rem; } .editorial-body .guide-article { padding:2.5rem 3rem; } .article-next-step { flex-direction:row; align-items:center; justify-content:space-between; } }
+@media(min-width:768px) { .editorial-body .guide-article { padding:2.5rem 3rem; } .article-next-step { flex-direction:row; align-items:center; justify-content:space-between; } }
 @media(min-width:1024px) { .main-nav a, .submit-nav-link { white-space:nowrap; } }
 .cookie-banner { position:fixed; z-index:80; inset-inline:1rem; bottom:5.5rem; max-width:1120px; margin-inline:auto; padding:1.25rem; border:1px solid #cfdfd4; border-radius:1.25rem; background:#fff; box-shadow:0 8px 48px #123a2630; max-height:70dvh; overflow:auto; }
 /* The coupon window goes first: on phones this message covered the code, and the first tap on it only closed the window. It comes back when the window closes. */
@@ -1223,6 +1214,9 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
 .directory-hero:not(.directory-hero--boxed) { border-image:linear-gradient(180deg,var(--olive),var(--olive-dark)) fill 0 / / 0 100vmax; }
 .directory-hero .breadcrumbs { margin-bottom:14px; color:#d4e8e0; font-size:14px; }
 .directory-hero .breadcrumbs a { color:#fff; }
+/* A long guide title stays on one line in the path; the heading below shows it in full. */
+.directory-hero .breadcrumbs > * { flex:none; }
+.directory-hero .breadcrumbs > :last-child { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .directory-hero h1 { margin:0; color:#fff; font-size:clamp(26px,3vw,36px); font-weight:500; line-height:1.5; }
 @media (max-width:700px) { .directory-hero { margin-bottom:24px; padding:18px 0 28px; } .directory-hero .breadcrumbs { margin-bottom:8px; font-size:13px; } }
 /* Categories and stores pages: the band stays as wide as the header content. */
