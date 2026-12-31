@@ -20,7 +20,7 @@ export default function CopyCodeSection() {
               <div className="ccs__phone">
                 <div className="ccs__screen">
                   <span className="ccs__island" />
-                  <img className="ccs__site" src="/brand/coponya-main-v6.svg" alt="" loading="lazy" />
+                  <img className="ccs__site" src="/brand/coponya-logo.svg?v=20261030-colors" alt="" loading="lazy" />
                   <span className="ccs__store"><Store /></span>
                   <strong>متجرك المفضل</strong>
                   {[0, 1, 2].map((row) => (
