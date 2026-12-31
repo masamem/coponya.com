@@ -15,6 +15,8 @@ declare global { interface Window { dataLayer?: unknown[]; gtag?: Queue; fbq?: Q
 const ga = /^G-[A-Z0-9]+$/.test(process.env.VITE_GA_MEASUREMENT_ID || "") ? process.env.VITE_GA_MEASUREMENT_ID : "";
 const ads = /^AW-\d+$/.test(process.env.VITE_GOOGLE_ADS_ID || "") ? process.env.VITE_GOOGLE_ADS_ID : "";
 const meta = /^\d+$/.test(process.env.VITE_META_PIXEL_ID || "") ? process.env.VITE_META_PIXEL_ID : "";
+/** The privacy message only asks about these tools, so it is shown only when at least one is set up (owner's request, 2026-12-31). */
+export const hasOptionalTools = !!(ga || ads || meta);
 let googleStarted = false, metaStarted = false;
 let lastPage = "";
 function loadScript(id: string, src: string) {

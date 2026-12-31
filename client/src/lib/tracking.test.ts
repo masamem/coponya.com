@@ -36,6 +36,16 @@ describe("optional tag loading", () => {
     expect(await setup(null)).not.toHaveBeenCalled();
     expect(await setup({version:1, analytics:false, marketing:false, savedAt:Date.now()})).not.toHaveBeenCalled();
   });
+  it("asks for permission only when an optional tool is set up", async () => {
+    for (const id of ["VITE_GA_MEASUREMENT_ID", "VITE_GOOGLE_ADS_ID", "VITE_META_PIXEL_ID"]) vi.stubEnv(id, "");
+    vi.resetModules();
+    expect((await import("./tracking")).hasOptionalTools).toBe(false);
+    for (const [id, value] of [["VITE_GA_MEASUREMENT_ID", "G-TEST123"], ["VITE_GOOGLE_ADS_ID", "AW-123456"], ["VITE_META_PIXEL_ID", "123456789"]]) {
+      vi.stubEnv(id, value); vi.resetModules();
+      expect((await import("./tracking")).hasOptionalTools).toBe(true);
+      vi.stubEnv(id, "");
+    }
+  });
   it("loads Google only for analytics-only consent", async () => {
     const append = await setup({version:1, analytics:true, marketing:false, savedAt:Date.now()});
     expect(append).toHaveBeenCalledTimes(1);

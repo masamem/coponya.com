@@ -3,7 +3,7 @@ import { termLines } from "./couponTerms";
 import { discountRank } from "./couponValue";
 import { safeOutboundUrl } from "./outbound";
 
-/** How long after the visitor becomes free (privacy message answered, no window open) it appears. */
+/** How long after the visitor becomes free (no window open, and any privacy message answered) it appears. */
 export const WELCOME_DELAY_MS = 4000;
 /** How long the open phone card stays before it shrinks to the small tab. */
 export const WELCOME_SHRINK_MS = 8000;
