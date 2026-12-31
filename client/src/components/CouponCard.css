@@ -79,8 +79,6 @@
 .store-layout .cpn__discount--long span { font-size:20px; }
 .store-layout .cpn__meta,.store-layout .cpn__title,.store-layout .cpn__bar { margin-inline:28px 12px; }
 .store-layout .cpn__title { margin-block:6px 14px; }
-/* The full title is shown here ("خصم 15% على ..."); other pages keep its repeated start for screen readers only. */
-.store-layout .cpn__lead { position:static; width:auto; height:auto; margin:0; overflow:visible; clip:auto; clip-path:none; white-space:normal; }
 .store-layout .cpn__side { justify-content:center; width:auto; padding:14px 12px 14px 28px; }
 .store-layout .cpn__stats--top { display:none; }
 .store-layout .cpn__icons { margin-inline-end:-10px; }
