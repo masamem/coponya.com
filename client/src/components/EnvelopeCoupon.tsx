@@ -1,4 +1,4 @@
-/** The envelope of the newsletter ticket: it opens and a coupon slides out, in a loop (motion in NewsletterCard.css).
+/** The envelope of the newsletter card: it opens and a coupon slides out, in a loop (motion in NewsletterCard.css).
     Without animation it rests open with the coupon showing. */
 export default function EnvelopeCoupon() {
   return (

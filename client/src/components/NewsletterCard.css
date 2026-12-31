@@ -1,49 +1,42 @@
-/* Ticket-shaped email signup above the home page footer. Phones: the envelope stub is a slim strip at the bottom; from 701px it is the left part. */
+/* Email signup card above the home page footer. Phones: headline beside the envelope, then the note and the field. */
 .nl-section { padding:12px 0 44px; }
-.nl-card { --nl-edge:#b9d8cc; position:relative; border:1.5px solid var(--nl-edge); border-radius:22px; color:var(--ink); background:
+.nl-card { display:grid; grid-template:"title gift" "note note" "action action" / minmax(0,1fr) auto; column-gap:8px; align-items:center; padding:28px 20px; border-radius:24px; color:var(--ink); background:
   radial-gradient(90% 90% at 0% 100%, rgba(245,155,82,.3), transparent 70%),
   radial-gradient(80% 110% at 60% 0%, #bfe9d8, transparent 72%),
   radial-gradient(70% 100% at 100% 100%, #d9f0e4, transparent 75%),
-  var(--paper); background-origin:border-box; }
-.nl-card__main { padding:28px 20px 24px; }
-.nl-card h2 { margin:0 0 8px; font-size:23px; font-weight:600; line-height:1.5; text-wrap:balance; }
+  var(--paper); }
+.nl-card h2 { grid-area:title; margin:0; font-size:clamp(20px,6.7vw,27px); font-weight:600; line-height:1.5; white-space:nowrap; }
 .nl-card p { margin:0; }
-.nl-card__lead { color:#3f4d49; font-size:15px; line-height:1.8; }
-.nl-card__row { display:grid; gap:10px; margin-top:18px; }
-.nl-card__row input { width:100%; min-width:0; height:52px; padding:0 16px; border:1px solid var(--nl-edge); border-radius:13px; outline:0; background:#fff; color:var(--ink); font:inherit; font-size:16px; line-height:2; text-align:left; }
-.nl-card__row input:placeholder-shown { direction:rtl; text-align:right; }
-.nl-card__row input::placeholder { color:#6b7a75; opacity:1; line-height:2; overflow:visible; }
-.nl-card__row input:focus { border-color:var(--olive); box-shadow:0 0 0 3px rgba(20,107,91,.2); }
-.nl-card__row button { height:52px; padding:0 30px; border:0; border-radius:13px; background:var(--olive); color:#fff; font:inherit; font-size:16px; font-weight:600; cursor:pointer; transition:background-color .15s; }
-.nl-card__row button:hover { background:var(--olive-dark); }
-.nl-card__row button:focus-visible { outline:3px solid var(--apricot); outline-offset:2px; }
-.nl-card__row button:disabled { opacity:.7; cursor:progress; }
+.nl-card__gift { grid-area:gift; }
+.nl-card__gift strong { display:none; }
+.nl-env { display:block; width:clamp(60px,calc(40vw - 68px),86px); height:auto; }
+.nl-card .nl-card__note { grid-area:note; margin-top:14px; color:#3f4d49; font-size:14px; line-height:1.9; }
+.nl-card__action { grid-area:action; margin-top:20px; }
+.nl-card__field { display:flex; align-items:center; gap:10px; padding:6px; padding-inline-start:14px; border:1px solid rgba(20,107,91,.18); border-radius:16px; background:#fff; }
+.nl-card__field:focus-within { border-color:var(--olive); box-shadow:0 0 0 3px rgba(20,107,91,.2); }
+.nl-card__icon { flex:0 0 auto; color:var(--olive); }
+.nl-card__field input { flex:1; min-width:0; height:48px; padding:0; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; font-size:16px; text-align:left; }
+.nl-card__field input::placeholder { font-size:14px; }
+.nl-card__field button { flex:0 0 auto; min-width:92px; height:48px; padding:0 20px; border:0; border-radius:11px; background:var(--olive-dark); color:#fff; font:inherit; font-size:15px; font-weight:600; cursor:pointer; transition:background-color .15s; }
+.nl-card__field button:hover { background:var(--olive); }
+.nl-card__field button:focus-visible { outline:3px solid var(--apricot); outline-offset:2px; }
+.nl-card__field button:disabled { opacity:.7; cursor:progress; }
 .nl-card .nl-card__error { margin-top:8px; color:#a12a14; font-size:14px; }
-.nl-card .nl-card__note { margin-top:12px; color:var(--muted); font-size:13px; }
-.nl-card .nl-card__done { display:flex; align-items:center; gap:10px; min-height:52px; margin-top:18px; color:var(--olive-dark); font-size:17px; font-weight:600; }
+.nl-card__done { display:flex; align-items:center; gap:10px; min-height:62px; color:var(--olive-dark); font-size:17px; font-weight:600; }
 .nl-card__trap { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
-.nl-card__stub { position:relative; display:flex; align-items:center; justify-content:center; gap:14px; padding:12px 20px 14px; border-top:2px dashed #8fbfae; color:var(--olive); text-align:center; }
-.nl-env { flex:none; width:84px; height:auto; }
-.nl-card__stub strong { color:var(--ink); font-size:15px; font-weight:600; line-height:1.7; text-wrap:balance; }
-/* Half-circle notches where the ticket tears; the page background is white here. */
-.nl-card__stub::before,.nl-card__stub::after { content:""; position:absolute; top:-14px; width:13px; height:26px; box-sizing:border-box; border:1.5px solid var(--nl-edge); background:#fff; }
-.nl-card__stub::before { right:-1.5px; border-right:0; border-radius:13px 0 0 13px; }
-.nl-card__stub::after { left:-1.5px; border-left:0; border-radius:0 13px 13px 0; }
 .nl-favorites { display:flex; align-items:center; justify-content:center; gap:8px; width:fit-content; min-height:44px; margin:14px auto 0; color:var(--olive); font-size:14px; }
 .nl-favorites:hover { text-decoration:underline; text-underline-offset:4px; }
-@media (min-width:701px) {
+@media (max-width:359px) { .nl-card__icon { display:none; } }
+@media (min-width:901px) {
   .nl-section { padding:16px 0 48px; }
-  .nl-card { display:grid; grid-template-columns:minmax(0,1fr) 29%; }
-  .nl-card__main { padding:44px 48px 38px; }
-  .nl-card h2 { font-size:clamp(25px,2.6vw,34px); }
-  .nl-card__row { grid-template-columns:minmax(0,1fr) auto; margin-top:24px; }
-  .nl-card__stub { flex-direction:column; gap:12px; padding:20px; border-top:0; border-inline-start:2px dashed #8fbfae; }
-  .nl-env { width:150px; }
-  .nl-card__stub strong { font-size:16px; }
-  .nl-card__stub::before,.nl-card__stub::after { right:-14px; left:auto; width:26px; height:13px; border:1.5px solid var(--nl-edge); }
-  .nl-card__stub::before { top:-1.5px; border-top:0; border-radius:0 0 13px 13px; }
-  .nl-card__stub::after { top:auto; bottom:-1.5px; border-bottom:0; border-radius:13px 13px 0 0; }
+  .nl-card { grid-template:"title gift" "note action" / minmax(0,340px) minmax(0,520px); justify-content:space-between; gap:22px 48px; padding:48px 72px 52px; border-radius:28px; }
+  .nl-card h2 { font-size:40px; }
+  .nl-card__gift { display:flex; align-items:center; justify-content:center; gap:20px; }
+  .nl-card__gift strong { display:block; font-size:17px; font-weight:600; line-height:1.7; }
+  .nl-env { width:140px; }
+  .nl-card .nl-card__note,.nl-card__action { align-self:start; margin-top:0; }
 }
+@media (min-width:901px) and (max-width:1099px) { .nl-card { padding-inline:44px; } .nl-card__gift strong { display:none; } }
 
 /* Envelope loop, 5.5s: flap opens, coupon slides out and sways, goes back in, flap closes. */
 .nl-env__flap-closed,.nl-env__flap-open { transform-origin:80px 62px; }
