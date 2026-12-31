@@ -61,6 +61,10 @@ import {
 const SHOW_LEGACY_HEADER = false;
 /** The earlier homepage hero is hidden for now; flip to true to restore it. */
 const SHOW_LEGACY_HERO = false;
+/** The "أحدث العروض" section is hidden for now; flip to true to restore it. */
+const SHOW_LATEST_OFFERS = false;
+/** The "كيف تساعدك كوبونيا في التوفير؟" section is hidden for now; flip to true to restore it. */
+const SHOW_SAVINGS_GUIDE = false;
 
 const heroUrl = "/brand/seasonal/merchant-gifts-2026.webp";
 
@@ -619,14 +623,14 @@ export default function Home() {
               </div>
             </section>}
 
-            {isLive && picks.latest.length > 0 && <section className="section deals-section">
+            {SHOW_LATEST_OFFERS && isLive && picks.latest.length > 0 && <section className="section deals-section">
               <div className="container">
                 <SectionHeading eyebrow="أضيفت مؤخراً" title="أحدث العروض" link="مشاهدة كل العروض" href="/deals" />
                 <OfferGrid coupons={picks.latest} onReveal={openCoupon} />
               </div>
             </section>}
 
-            {deals.length > 0 && <section className="section deals-section">
+            {SHOW_LATEST_OFFERS && deals.length > 0 && <section className="section deals-section">
               <div className="container">
                 <SectionHeading
                   eyebrow="فرص لا تفوّت"
@@ -672,7 +676,7 @@ export default function Home() {
               </div>
             </section>}
 
-            <section className="savings-guide" aria-labelledby="savings-guide-title">
+            {SHOW_SAVINGS_GUIDE && <section className="savings-guide" aria-labelledby="savings-guide-title">
               <div className="container">
                 <header className="savings-guide__heading">
                   <h2 id="savings-guide-title">كيف تساعدك كوبونيا في التوفير؟</h2>
@@ -696,7 +700,7 @@ export default function Home() {
                   </li>
                 </ol>
               </div>
-            </section>
+            </section>}
 
             <section className="section"><div className="container"><SectionHeading title="اقرأ قبل أن تتسوق" eyebrow="المدونة" href="/blog" link="كل الأدلة"/><ArticleCards limit={3} heading="h3"/></div></section>
             <section className="newsletter-section" data-nosnippet>
