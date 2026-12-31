@@ -46,3 +46,15 @@ export function splitTitle(coupon: { title: string; description?: string; discou
     ? { lead, rest: coupon.title.slice(lead.length) }
     : { lead: "", rest: coupon.title };
 }
+
+/**
+ * The coupon card's title. The card shows the figure once, as the big number, so the title
+ * leaves it out and starts with a verb instead of reading as cut off (owner's request, 2026-12-31).
+ */
+export function cardTitle(coupon: { title: string; description?: string; discount: string }): string {
+  const { lead, rest } = splitTitle(coupon);
+  if (!lead) return rest;
+  if (rest.startsWith("على ")) return `${isCashback(coupon) ? "استردّ جزءًا مما تدفعه" : "وفّر"} ${rest}`;
+  if (rest.startsWith("من ")) return `${isCashback(coupon) ? "استردّ جزءًا من مشترياتك" : "وفّر على مشترياتك"} ${rest}`;
+  return rest;
+}

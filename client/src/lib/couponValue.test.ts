@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { benefitLabel, splitTitle, bestDiscount, couponKey, discountRank, isValidDiscount } from "./couponValue";
+import { benefitLabel, cardTitle, splitTitle, bestDiscount, couponKey, discountRank, isValidDiscount } from "./couponValue";
 
 describe("coupon discount values", () => {
   it("accepts percents, fixed riyal amounts and an empty discount", () => {
@@ -32,5 +32,11 @@ describe("cashback and repeated titles", () => {
     expect(splitTitle(siraj)).toEqual({ lead: "خصم 10% ", rest: "على مشترياتك من سراج" });
     expect(splitTitle(noon).rest).toBe("من نون بحد أقصى 75 ريال");
     expect(splitTitle({ title: "تسوّق من مفتاحي", discount: "" }).rest).toBe("تسوّق من مفتاحي");
+  });
+  it("writes the card title without the figure, as a full phrase", () => {
+    expect(cardTitle(siraj)).toBe("وفّر على مشترياتك من سراج");
+    expect(cardTitle({ title: "خصم 10 ريال على دورات معهد هدف", discount: "10 ريال" })).toBe("وفّر على دورات معهد هدف");
+    expect(cardTitle(noon)).toBe("استردّ جزءًا من مشترياتك من نون بحد أقصى 75 ريال");
+    expect(cardTitle({ title: "تسوّق من مفتاحي", discount: "" })).toBe("تسوّق من مفتاحي");
   });
 });
