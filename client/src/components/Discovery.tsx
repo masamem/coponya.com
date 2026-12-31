@@ -1,10 +1,12 @@
 import { storeShortName } from "@/lib/storeName";
 import { couponKey } from "@/lib/couponValue";
 import { storePath } from "@/lib/storeSlug";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { articles, articleAuthor } from "@/lib/articles";
 import { arabicDate, couponCount, resultCount } from "@/lib/arabicCount";
+import { seasonalOrder } from "@/lib/articlePicks";
+import { ArticleCategoryLinks, ArticleCoupons } from "./ArticleCoupons";
 import { ArticleCover } from "./ArticleCover";
 import { StoreLogo } from "./StoreLogo";
 import { applyPageMetadata } from "@/lib/pageMetadata";
@@ -16,13 +18,30 @@ function ArticleByline({ date }: { date: string }) {
   return <p className="article-byline">{`${articleAuthor} · `}<time dateTime={date}>{arabicDate(date)}</time></p>;
 }
 
-export function ArticleCards({ items = articles, limit, heading: Heading = "h2" }: { items?: typeof articles; limit?: number; heading?: "h2" | "h3" }) {
-  return <div className="article-grid">{items.slice(0,limit).map(a => <article className="article-card" key={a.slug}>
+/** The coupons sit after this many sections of a guide. */
+const COUPONS_AFTER = 2;
+
+/** `compact` makes the cards short rows on phones. */
+export function ArticleCards({ items = seasonalOrder(articles), limit, heading: Heading = "h2", compact = false }: { items?: typeof articles; limit?: number; heading?: "h2" | "h3"; compact?: boolean }) {
+  return <div className={`article-grid${compact ? " article-grid--compact" : ""}`}>{items.slice(0,limit).map(a => <article className="article-card" key={a.slug}>
     <Link href={`/blog/${a.slug}`} className="article-card__cover" tabIndex={-1} aria-hidden="true"><ArticleCover category={a.category}/></Link>
     <span className="eyebrow">{a.category} · دليل كوبونيا</span><Heading><Link href={`/blog/${a.slug}`}>{a.title}</Link></Heading>
     <ArticleByline date={a.published}/>
-    <p>{a.description}</p><Link className="text-link" href={`/blog/${a.slug}`}>اقرأ الدليل</Link>
+    <p className="article-card__more">{a.description}</p><Link className="text-link article-card__more" href={`/blog/${a.slug}`}>اقرأ الدليل</Link>
   </article>)}</div>;
+}
+
+/** The blog's list with a button for each topic. */
+function BlogList() {
+  const [topic, setTopic] = useState("");
+  const ordered = seasonalOrder(articles);
+  const topics = Array.from(new Set(ordered.map(a => a.category)));
+  return <>
+    <div className="blog-topics" role="group" aria-label="تصفية المقالات حسب الموضوع">
+      {["", ...topics].map(name => <button key={name} type="button" aria-pressed={topic === name} onClick={() => setTopic(name)}>{name || "الكل"}</button>)}
+    </div>
+    <ArticleCards items={topic ? ordered.filter(a => a.category === topic) : ordered} compact/>
+  </>;
 }
 
 export default function Discovery({ location, favorites, onFavorite, onReveal }: {
@@ -72,9 +91,13 @@ export default function Discovery({ location, favorites, onFavorite, onReveal }:
         <p className="article-lead">{description} هنا نجمع الخطوات التي تساعدك على اختيار العرض المناسب، ومراجعة التفاصيل قبل إتمام طلبك.</p>
         <ArticleCover category={article.category} large/>
         <details className="article-contents"><summary>محتويات المقال</summary><nav aria-label="محتويات المقال">{article.sections.map(([heading], i) => <a key={heading} href={`#section-${i}`}>{heading}</a>)}</nav></details>
-        {article.sections.map(([heading, body], i) => <section id={`section-${i}`} key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
+        {article.sections.map(([heading, body], i) => <Fragment key={heading}>
+          <section id={`section-${i}`}><h2>{heading}</h2><p>{body}</p></section>
+          {i === COUPONS_AFTER - 1 && <ArticleCoupons slug={article.slug} onReveal={onReveal}/>}
+        </Fragment>)}
+        <ArticleCategoryLinks slug={article.slug}/>
         <div className="article-next-step"><div><h2>اختر كوبونك التالي</h2><p>اقرأ شروط الكوبون وتأكد من ظهور الخصم لدى المتجر قبل الدفع.</p></div><Link className="button button--primary" href="/coupons">تصفح الكوبونات</Link></div>
-      </article><div className="article-related"><h2>مقالات ذات صلة</h2><ArticleCards items={articles.filter(a => a.slug !== article.slug).sort((a,b) => Number(b.category === article.category) - Number(a.category === article.category)).slice(0,3)} heading="h3"/></div></div>
-    </> : location === "/blog" ? <ArticleCards/> : <Link href="/blog" className="button button--primary">تصفح الأدلة</Link>}
+      </article><div className="article-related"><h2>مقالات ذات صلة</h2><ArticleCards compact items={seasonalOrder(articles).filter(a => a.slug !== article.slug).sort((a,b) => Number(b.category === article.category) - Number(a.category === article.category)).slice(0,3)} heading="h3"/></div></div>
+    </> : location === "/blog" ? <BlogList/> : <Link href="/blog" className="button button--primary">تصفح الأدلة</Link>}
   </section>;
 }

@@ -1,0 +1,43 @@
+.article-coupons { margin-block:2rem; padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--mist); }
+.article-coupons h2 { margin:0 0 12px; color:var(--olive); font-size:18px; line-height:1.7; }
+.article-coupons ul { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.article-coupons li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.article-coupons__store { display:flex; align-items:center; gap:12px; min-width:0; }
+.article-coupons__store .store-logo { flex:none; width:52px; height:52px; margin:0; }
+.article-coupons__store > span:last-child { display:grid; min-width:0; }
+.article-coupons__store strong { overflow-wrap:anywhere; color:var(--ink); font-size:15px; line-height:1.6; }
+.article-coupons__store:hover strong { color:var(--olive); text-decoration:underline; }
+.article-coupons__store small { color:var(--apricot-text); font-size:14px; font-weight:700; line-height:1.6; }
+.article-coupons__cta { flex:none; width:168px; min-height:44px; }
+.article-categories { display:flex; flex-wrap:wrap; gap:8px; margin-block:0 1.5rem; }
+.guide-article .article-categories { padding:0; background:none; }
+.guide-article .article-categories a,.blog-topics button { display:inline-flex; align-items:center; min-height:44px; padding:6px 16px; border:1px solid #c6dcd2; border-radius:999px; color:var(--olive-dark); background:#fff; font-size:14px; line-height:1.6; text-decoration:none; cursor:pointer; }
+.guide-article .article-categories a:hover,.blog-topics button:hover { border-color:var(--olive); background:var(--olive-soft); }
+.blog-topics { display:flex; flex-wrap:wrap; gap:8px; }
+.blog-topics button[aria-pressed="true"] { border-color:var(--olive); color:#fff; background:var(--olive); }
+@media (max-width:700px) {
+  .article-coupons { margin-inline:-10px; padding:14px 10px; }
+  .article-coupons li { gap:8px; padding:10px; }
+  .article-coupons__store { gap:10px; }
+  .article-coupons__store .store-logo { width:44px; height:44px; }
+  .article-coupons__store strong { font-size:14px; }
+  .article-coupons__store small { font-size:13px; }
+  .article-coupons__cta { width:126px; }
+  .article-coupons__cta.button { padding-inline:8px; font-size:13px; }
+  .article-coupons__cta .code-peek__code { width:28px; font-size:15px; }
+  .article-coupons__cta .code-peek__cover { left:18px; padding:0 6px 0 14px; font-size:12px; white-space:nowrap; clip-path:polygon(16px 0,100% 0,100% 100%,0 100%); }
+  .blog-topics { gap:6px; }
+  .blog-topics button { padding-inline:13px; }
+  /* Blog lists on phones: a small cover beside the title, so several guides fit on one screen. */
+  .article-grid--compact { gap:10px; margin-block:16px 28px; }
+  .article-grid--compact .article-card { position:relative; display:grid; grid-template-columns:88px minmax(0,1fr); column-gap:12px; align-content:center; padding:10px; border-radius:14px; }
+  .article-grid--compact .article-card__cover { grid-row:1 / span 3; align-self:stretch; margin:0; }
+  .article-grid--compact .article-cover { height:100%; min-height:88px; aspect-ratio:auto; border-radius:10px; }
+  .article-grid--compact .article-cover__disc { width:48px; height:48px; }
+  .article-grid--compact .article-cover__disc svg { width:24px; height:24px; }
+  .article-grid--compact .eyebrow { margin:0; }
+  .article-grid--compact .article-card :is(h2,h3) { margin:0; font-size:15px; line-height:1.65; }
+  .article-grid--compact .article-card :is(h2,h3) a::after { content:""; position:absolute; inset:0; }
+  .article-grid--compact .article-byline { margin:2px 0 0 !important; font-size:12px; }
+  .article-grid--compact .article-card__more { display:none; }
+}
