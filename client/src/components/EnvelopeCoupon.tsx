@@ -1,19 +1,35 @@
-/** The envelope of the newsletter card: it opens and a coupon slides out, in a loop (motion in NewsletterCard.css).
-    Without animation it rests open with the coupon showing. */
+/** The frosted envelope of the newsletter card: it opens and a coupon slides out, in a loop (motion in NewsletterCard.css).
+    Without animation it rests open with the coupon showing. The blurred copy of the coupon, clipped to the front
+    pocket, is what makes the front look like frosted glass. */
+const POCKET = "M20 97 Q20 89 27 93.5 L93 137 Q100 141.5 107 137 L173 93.5 Q180 89 180 97 V180 Q180 188 172 188 H28 Q20 188 20 180 Z";
+
 export default function EnvelopeCoupon() {
   return (
-    <svg className="nl-env" viewBox="0 0 160 148" aria-hidden="true" focusable="false">
-      <g strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-        <path className="nl-env__flap-open" d="M21 62 L74 20 Q80 15 86 20 L139 62 Z" fill="#cfe7dc" stroke="#146B5B" />
-        <rect x="20" y="62" width="120" height="82" rx="10" fill="#a9d3c3" stroke="#146B5B" />
+    <svg className="nl-env" viewBox="14 6 172 186" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="nl-env-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dcefe5" /><stop offset=".5" stopColor="#a9d3c0" /><stop offset="1" stopColor="#3f8f78" /></linearGradient>
+        <linearGradient id="nl-env-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b5d8c8" /><stop offset="1" stopColor="#7fb7a2" /></linearGradient>
+        <filter id="nl-env-blur" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="3.2" /></filter>
+        <clipPath id="nl-env-pocket"><path d={POCKET} /></clipPath>
+        <clipPath id="nl-env-above"><path d="M0 0 H200 V184 H0 Z" /></clipPath>
+      </defs>
+      <path className="nl-env__flap-open" d="M21 92 L92 42 Q100 36.5 108 42 L179 92 Z" fill="url(#nl-env-back)" />
+      <path d="M20 96 Q20 91 25 91 H175 Q180 91 180 96 V180 Q180 188 172 188 H28 Q20 188 20 180 Z" fill="url(#nl-env-back)" />
+      <g clipPath="url(#nl-env-above)">
         <g className="nl-env__coupon">
-          <path d="M44 10 H116 Q122 10 122 16 V32 A7 7 0 0 0 122 46 V62 Q122 68 116 68 H44 Q38 68 38 62 V46 A7 7 0 0 0 38 32 V16 Q38 10 44 10 Z" fill="#F59B52" />
-          <path d="M63 17 V62" stroke="#fff" strokeWidth="2.2" strokeDasharray="1 6" />
-          <g stroke="#2b1700" strokeWidth="4.5" fill="none"><path d="M103 26 L82 52" /><circle cx="83" cy="29" r="4.6" /><circle cx="102" cy="49" r="4.6" /></g>
+          <rect x="40" y="12" width="120" height="158" rx="3" fill="#fff" />
+          <text x="100" y="33" textAnchor="middle" fontSize="13.5" fontWeight="600" fill="#1E2A28">كود خصم</text>
+          <path d="M50 43 H150" stroke="#9fb3ab" strokeWidth="1" strokeDasharray="3 2.5" />
+          <text x="100" y="94" textAnchor="middle" fontSize="50" fontWeight="600" fill="#146B5B">%</text>
+          <text x="100" y="115" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="#A5560F">من كوبونيا</text>
         </g>
-        <path d="M20 72 Q20 64 27 69 L74 104 Q80 108 86 104 L133 69 Q140 64 140 72 V134 Q140 144 130 144 H30 Q20 144 20 134 Z" fill="#fff" stroke="#146B5B" />
-        <path className="nl-env__flap-closed" d="M22 64 Q24 62 28 62 H132 Q136 62 138 64 L86 106 Q80 111 74 106 Z" fill="#fff" stroke="#146B5B" />
       </g>
+      <path d={POCKET} fill="url(#nl-env-front)" />
+      <g clipPath="url(#nl-env-pocket)">
+        <g className="nl-env__coupon"><rect x="41" y="12" width="118" height="158" fill="#fff" opacity=".78" filter="url(#nl-env-blur)" /></g>
+      </g>
+      <path d={POCKET} fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="1" />
+      <path className="nl-env__flap-closed" d="M21 92 Q23 91 26 91 H174 Q177 91 179 92 L107 140 Q100 144.5 93 140 Z" fill="#cfe7db" stroke="#fff" strokeOpacity=".9" strokeWidth="1" />
     </svg>
   );
 }

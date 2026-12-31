@@ -23,7 +23,7 @@
 .nl-card .nl-card__done { display:flex; align-items:center; gap:10px; min-height:52px; margin-top:18px; color:var(--olive-dark); font-size:17px; font-weight:600; }
 .nl-card__trap { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
 .nl-card__stub { position:relative; display:flex; align-items:center; justify-content:center; gap:14px; padding:0 20px 22px; color:var(--olive); text-align:center; }
-.nl-env { flex:none; width:84px; height:auto; }
+.nl-env { flex:none; width:116px; height:auto; }
 .nl-card__stub strong { color:var(--ink); font-size:15px; font-weight:600; line-height:1.7; text-wrap:balance; }
 .nl-favorites { display:flex; align-items:center; justify-content:center; gap:8px; width:fit-content; min-height:44px; margin:14px auto 0; color:var(--olive); font-size:14px; }
 .nl-favorites:hover { text-decoration:underline; text-underline-offset:4px; }
@@ -33,15 +33,15 @@
   .nl-card__main { padding:44px 48px 38px; }
   .nl-card h2 { font-size:clamp(25px,2.6vw,34px); }
   .nl-card__row { grid-template-columns:minmax(0,1fr) auto; margin-top:24px; }
-  .nl-card__stub { flex-direction:column; gap:12px; padding:20px; }
-  .nl-env { width:150px; }
+  .nl-card__stub { flex-direction:column; gap:10px; padding:16px 20px 20px; }
+  .nl-env { width:172px; }
   .nl-card__stub strong { font-size:16px; }
 }
 
 /* Envelope loop, 5.5s: flap opens, coupon slides out and sways, goes back in, flap closes. */
-.nl-env__flap-closed,.nl-env__flap-open { transform-origin:80px 62px; }
+.nl-env__flap-closed,.nl-env__flap-open { transform-origin:100px 91px; }
 .nl-env__flap-closed { transform:scaleY(0); }
-.nl-env__coupon { transform:translateY(12px); transform-origin:80px 68px; }
+.nl-env__coupon { transform-origin:100px 140px; }
 @media (prefers-reduced-motion:no-preference) {
   .nl-env__flap-closed { animation:nl-flap-closed 5.5s linear infinite; }
   .nl-env__flap-open { animation:nl-flap-open 5.5s linear infinite; }
@@ -50,11 +50,11 @@
 @keyframes nl-flap-closed { 0%,10% { transform:scaleY(1); animation-timing-function:ease-in; } 14%,93% { transform:scaleY(0); animation-timing-function:ease-out; } 97%,100% { transform:scaleY(1); } }
 @keyframes nl-flap-open { 0%,14% { transform:scaleY(0); animation-timing-function:ease-out; } 19%,88% { transform:scaleY(1); animation-timing-function:ease-in; } 93%,100% { transform:scaleY(0); } }
 @keyframes nl-coupon {
-  0%,17% { transform:translateY(66px); animation-timing-function:cubic-bezier(.23,1,.32,1); }
-  32% { transform:translateY(5px); animation-timing-function:ease-in-out; }
-  37% { transform:translateY(12px); animation-timing-function:ease-in-out; }
-  46% { transform:translateY(12px) rotate(-4deg); animation-timing-function:ease-in-out; }
-  56% { transform:translateY(12px) rotate(4deg); animation-timing-function:ease-in-out; }
-  65%,77% { transform:translateY(12px); animation-timing-function:cubic-bezier(.6,0,.8,.3); }
-  88%,100% { transform:translateY(66px); }
+  0%,17% { transform:translateY(94px); animation-timing-function:cubic-bezier(.23,1,.32,1); }
+  32% { transform:translateY(-5px); animation-timing-function:ease-in-out; }
+  37% { transform:none; animation-timing-function:ease-in-out; }
+  46% { transform:rotate(-1.5deg); animation-timing-function:ease-in-out; }
+  56% { transform:rotate(1.5deg); animation-timing-function:ease-in-out; }
+  65%,77% { transform:none; animation-timing-function:cubic-bezier(.6,0,.8,.3); }
+  88%,100% { transform:translateY(94px); }
 }
