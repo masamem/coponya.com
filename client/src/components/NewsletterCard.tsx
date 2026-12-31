@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { CheckCircle2, Heart, Mail } from "lucide-react";
+import { CheckCircle2, Heart } from "lucide-react";
 import { Link } from "wouter";
 import { normalizeNewsletterEmail, subscribeToNewsletter } from "@/lib/newsletter";
+import EnvelopeCoupon from "./EnvelopeCoupon";
 import "./NewsletterCard.css";
 
 /** Ticket-shaped email signup above the home page footer, with the link to the saved coupons under it. */
@@ -45,7 +46,7 @@ export default function NewsletterCard() {
             )}
             <p className="nl-card__note">مجاني، وتقدر تلغي الاشتراك في أي وقت.</p>
           </div>
-          <div className="nl-card__stub"><Mail aria-hidden="true" /><strong>كود خصم داخل كل رسالة</strong></div>
+          <div className="nl-card__stub"><EnvelopeCoupon /><strong>كود خصم داخل كل رسالة</strong></div>
         </div>
         <Link href="/favorites" className="nl-favorites"><Heart size={17} aria-hidden="true" /> كوبوناتك المحفوظة في المفضلة</Link>
       </div>
