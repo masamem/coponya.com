@@ -1,8 +1,9 @@
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Store } from "lucide-react";
 import { Link } from "wouter";
 import "./CopyCodeSection.css";
 
-/** The word in the drawing is the site's own name, not a working code, and no discount number is shown, so it can't be read as an offer. */
+/** The word in the drawing is the site's own name, not a working code, and no discount number is shown, so it can't be read as an offer.
+    The phone shows a general store on purpose: no real store's name or logo. */
 const SAMPLE_CODE = "COPONYA";
 
 /** Home page section that explains the site in one look: show the coupon, copy the code, get the discount.
@@ -20,8 +21,8 @@ export default function CopyCodeSection() {
                 <div className="ccs__screen">
                   <span className="ccs__island" />
                   <img className="ccs__site" src="/brand/coponya-main-v6.svg" alt="" loading="lazy" />
-                  <span className="ccs__store"><img src="/brand/banners/cards/areej.webp" alt="" loading="lazy" /></span>
-                  <strong>كوبونات أريج</strong>
+                  <span className="ccs__store"><Store /></span>
+                  <strong>متجرك المفضل</strong>
                   {[0, 1, 2].map((row) => (
                     <span className="ccs__row" key={row}><i /><i /><b>عرض الكوبون</b></span>
                   ))}

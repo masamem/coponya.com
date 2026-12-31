@@ -13,7 +13,7 @@
 .ccs__island { position:absolute; top:calc(10 * var(--u)); width:calc(58 * var(--u)); height:calc(15 * var(--u)); border-radius:99px; background:#173832; }
 .ccs__site { width:calc(82 * var(--u)); height:auto; }
 .ccs__store { display:grid; place-items:center; width:100%; height:calc(84 * var(--u)); margin-top:calc(12 * var(--u)); border-radius:calc(14 * var(--u)); background:#ffd9b8; }
-.ccs__store img { width:62%; mix-blend-mode:multiply; }
+.ccs__store svg { width:calc(50 * var(--u)); height:calc(50 * var(--u)); color:var(--olive); stroke-width:1.6; }
 .ccs__screen strong { align-self:flex-start; margin:calc(12 * var(--u)) 0 calc(4 * var(--u)); font-size:calc(15 * var(--u)); font-weight:700; }
 .ccs__row { position:relative; display:grid; gap:calc(7 * var(--u)); width:100%; margin-top:calc(7 * var(--u)); padding:calc(11 * var(--u)); border:1px solid #dfe9e4; border-radius:calc(12 * var(--u)); }
 .ccs__row i { width:72%; height:calc(7 * var(--u)); border-radius:9px; background:#d3e2db; }
