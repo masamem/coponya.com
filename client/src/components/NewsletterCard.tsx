@@ -31,7 +31,7 @@ export default function NewsletterCard() {
         <div className="nl-card">
           <div className="nl-card__main">
             <h2 id="nl-title">أقوى الأكواد تصلك على بريدك</h2>
-            <p className="nl-card__lead">رسالة قصيرة بأفضل الكوبونات الجديدة من متاجر السعودية.</p>
+            <p className="nl-card__lead">اشترك الآن ويصلك أول كود على بريدك.</p>
             {state === "done" ? (
               <p className="nl-card__done" role="status"><CheckCircle2 size={22} aria-hidden="true" /> تم اشتراكك، شكراً لك!</p>
             ) : (
@@ -44,7 +44,7 @@ export default function NewsletterCard() {
                 {error && <p className="nl-card__error" id="nl-error" role="alert">{error}</p>}
               </form>
             )}
-            <p className="nl-card__note">مجاني، وتقدر تلغي الاشتراك في أي وقت.</p>
+            <p className="nl-card__note">مجاني، وتقدر تلغي الاشتراك في أي وقت. <span>باشتراكك توافق على <Link href="/privacy">سياسة الخصوصية</Link>.</span></p>
           </div>
           <div className="nl-card__stub"><EnvelopeCoupon /><strong>كود خصم داخل كل رسالة</strong></div>
         </div>
