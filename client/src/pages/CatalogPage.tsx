@@ -471,7 +471,7 @@ export default function CatalogPage({
       )}
       {store&&<StoreArticle store={store} coupon={pictureCoupon(storeCoupons)} coupons={storeCoupons} onReveal={onReveal}/>}
       </div>
-      {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores} popular={popularStores} coupons={storeCoupons} onReveal={onReveal} />}
+      {store && <StoreInfoPanel store={store} codes={storeCodes} offers={storeCoupons.length - storeCodes} similar={similarStores} popular={popularStores} />}
       </div>
       {location === "/stores" && <Directory key="stores" page="stores" total={coupons.length} entries={stores
         .map((s) => ({ key: s.name, name: storeShortName(s.name), href: storePath(s.name), coupons: coupons.filter((c) => c.store === s.name) }))

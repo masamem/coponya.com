@@ -1011,9 +1011,7 @@ body:has(.cm2) .cookie-banner { display:none; }
 @media (max-width:900px) {
   .store-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"filter" "main" "info"; grid-template-rows:auto; }
 }
-.store-side ul a,.store-side ul button { display:flex; align-items:center; width:100%; min-height:40px; padding:0; border:0; background:none; font:inherit; font-size:15px; line-height:1.6; color:var(--olive); text-align:start; text-decoration:none; cursor:pointer; }
-.store-side ul li + li { border-top:1px solid #eef2f0; }
-@media (hover:hover) { .store-side ul button:hover { text-decoration:underline; } }
+.store-side ul a { display:flex; align-items:center; width:100%; min-height:40px; padding:0; border:0; background:none; font:inherit; font-size:15px; line-height:1.6; color:var(--olive); text-align:start; text-decoration:none; cursor:pointer; }
 .store-side fieldset { border-top:0; padding-top:0; }
 .store-side legend { float:inline-start; width:100%; padding:14px 0 8px; border-top:1px solid var(--line); }
 .store-side__checks { clear:both; display:grid; gap:8px; }
@@ -1268,7 +1266,6 @@ a.store-profile-logo:focus-visible { outline:3px solid var(--apricot); outline-o
 .store-layout .store-side--info { gap:0; padding:0; border:0; border-radius:0; }
 .store-layout .store-side--info section { padding:18px 0; }
 .store-layout .store-side--info section:first-child { padding-top:0; }
-.store-layout .store-side--info section + section { border-top:1px solid #dadada; }
 .store-layout .store-side--info h2 { font-weight:600; }
 @media (min-width:901px) {
   .catalog-page--store .store-section-title { font-size:21px; }
