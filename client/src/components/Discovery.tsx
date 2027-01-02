@@ -69,9 +69,9 @@ export default function Discovery({ location, favorites, onFavorite, onReveal }:
   const couponsOf = (name: string) => coupons.filter(c => c.store === name).length;
   const count = foundStores.length + foundCoupons.length + foundCategories.length + (query.trim() ? foundArticles.length : 0);
   return <section className="catalog-page container">
-    {/* Guides carry the same boxed green band as /deals (owner's request, 2026-12-31). */}
-    {article ? <header className="directory-hero directory-hero--boxed">
-      <nav className="breadcrumbs" aria-label="مسار التصفح"><Link href="/">الرئيسية</Link><span>/</span><Link href="/blog">المدونة</Link><span>/</span><span aria-current="page">{title}</span></nav>
+    {/* The blog and its guides carry the same boxed green band as /deals (owner's requests, 2026-12-31 and 2027-01-02). */}
+    {article || location === "/blog" ? <header className="directory-hero directory-hero--boxed">
+      <nav className="breadcrumbs" aria-label="مسار التصفح"><Link href="/">الرئيسية</Link><span>/</span>{article && <><Link href="/blog">المدونة</Link><span>/</span></>}<span aria-current="page">{title}</span></nav>
       <h1>{title}</h1>
     </header> : <div className="discovery-heading">
       <nav className="breadcrumbs" aria-label="مسار التصفح"><Link href="/">الرئيسية</Link><span>/</span><span aria-current="page">{title}</span></nav>
