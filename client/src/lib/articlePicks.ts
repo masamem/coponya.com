@@ -5,6 +5,8 @@ export const ARTICLE_COUPONS = 3;
 
 /** Coupon categories that suit each guide, best match first. A guide that isn't listed is about shopping in general. */
 export const articleCategories: Record<string, string[]> = {
+  "winter-camping-essentials": ["الكشتات والرحلات"],
+  "ramadan-shopping-guide": ["الغذاء", "البخور والعود", "العطور"],
   "summer-travel-essentials": ["السفر والفنادق", "الكشتات والرحلات"],
   "split-ac-shopping-guide": ["التسوق الشامل", "الإلكترونيات والأجهزة"],
   "online-clothing-stores-saudi": ["الأزياء والملابس", "الأحذية", "الكماليات"],
@@ -34,8 +36,10 @@ export function articleCoupons(slug: string, coupons: Coupon[]): Coupon[] {
 }
 
 type Season = { months: number[]; calendar: "gregorian" | "hijri" };
-/** Guides tied to a time of year. Eid moves every year, so its months are Hijri: Shaban, Ramadan, Dhu al-Qadah and Dhu al-Hijjah. */
+/** Guides tied to a time of year. Ramadan and Eid move every year, so their months are Hijri; the Ramadan guide is about buying ahead, so it leads in Rajab and Shaban. */
 const seasons: Record<string, Season> = {
+  "winter-camping-essentials": { calendar: "gregorian", months: [11, 12, 1] },
+  "ramadan-shopping-guide": { calendar: "hijri", months: [7, 8] },
   "summer-travel-essentials": { calendar: "gregorian", months: [5, 6, 7, 8] },
   "split-ac-shopping-guide": { calendar: "gregorian", months: [4, 5, 6, 7, 8, 9] },
   "eid-beauty-shopping": { calendar: "hijri", months: [8, 9, 11, 12] },

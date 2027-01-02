@@ -13,6 +13,7 @@ import { applyPageMetadata } from "@/lib/pageMetadata";
 import { useCatalog } from "@/contexts/CatalogContext";
 import { searchItems, type Coupon } from "@/lib/catalog";
 import { CouponCard } from "./CouponCard";
+import { RichText, renderInline } from "@/lib/richText";
 
 function ArticleByline({ date }: { date: string }) {
   return <p className="article-byline">{`${articleAuthor} · `}<time dateTime={date}>{arabicDate(date)}</time></p>;
@@ -92,11 +93,11 @@ export default function Discovery({ location, favorites, onFavorite, onReveal }:
     </> : article ? <>
       <div className="editorial-body"><article className="guide-article">
         <ArticleByline date={article.published}/>
-        <p className="article-lead">{description} هنا نجمع الخطوات التي تساعدك على اختيار العرض المناسب، ومراجعة التفاصيل قبل إتمام طلبك.</p>
+        <p className="article-lead">{article.intro ? renderInline(article.intro) : `${description} هنا نجمع الخطوات التي تساعدك على اختيار العرض المناسب، ومراجعة التفاصيل قبل إتمام طلبك.`}</p>
         <ArticleCover category={article.category} large/>
         <details className="article-contents"><summary>محتويات المقال</summary><nav aria-label="محتويات المقال">{article.sections.map(([heading], i) => <a key={heading} href={`#section-${i}`}>{heading}</a>)}</nav></details>
         {article.sections.map(([heading, body], i) => <Fragment key={heading}>
-          <section id={`section-${i}`}><h2>{heading}</h2><p>{body}</p></section>
+          <section id={`section-${i}`}><h2>{heading}</h2><RichText text={body}/></section>
           {i === COUPONS_AFTER - 1 && <ArticleCoupons slug={article.slug} onReveal={onReveal}/>}
         </Fragment>)}
         <ArticleCategoryLinks slug={article.slug}/>

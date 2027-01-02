@@ -1,5 +1,10 @@
+import { seasonalArticles } from "./seasonalArticles";
 import { shoppingArticles } from "./shoppingArticles";
-const guides = [
+
+/** `intro` replaces the standard opening line. `published` is for guides added after the first batch. */
+type Guide = { slug: string; title: string; category: string; description: string; intro?: string; published?: string; sections: string[][] };
+const guides: Guide[] = [
+  ...seasonalArticles,
   ...shoppingArticles,
   {
     slug: "use-coupon", title: "من الكود إلى الخصم: خطوات بسيطة قبل الدفع", category: "الكوبونات",
@@ -33,7 +38,7 @@ const guides = [
   },
 ];
 
-/** All the guides went live on this day; give an article its own date when a new one is added. */
+/** The first batch went live on this day; later guides carry their own date. */
 const FIRST_PUBLISHED = "2026-10-12";
 export const articleAuthor = "فريق كوبونيا";
-export const articles = guides.map(guide => ({ ...guide, published: FIRST_PUBLISHED }));
+export const articles = guides.map(guide => ({ ...guide, published: guide.published ?? FIRST_PUBLISHED }));

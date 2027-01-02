@@ -34,6 +34,8 @@ describe("guide order", () => {
   });
   it("brings each one first in its season", () => {
     expect(slugs("2027-07-01T12:00:00Z").slice(0, 2)).toEqual(["summer-travel-essentials", "split-ac-shopping-guide"]);
+    // Winter, and Rajab 1448
+    expect(slugs("2027-01-02T12:00:00Z").slice(0, 2)).toEqual(["winter-camping-essentials", "ramadan-shopping-guide"]);
     // Ramadan 1448
     expect(slugs("2027-02-20T12:00:00Z")[0]).toBe("eid-beauty-shopping");
   });
